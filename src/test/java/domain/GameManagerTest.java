@@ -1821,4 +1821,22 @@ class GameManagerTest {
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, manager.getTurnsRemaining());
     }
+
+    @Test
+    void playCatPair_randomLast_stealsTargetsLastCard() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        Player a = manager.getPlayers().get(0);
+        removeAllOfType(a, CardType.Tacocat);
+        removeAllOfType(b, CardType.Tacocat);
+        b.addCard(new Card(CardType.Tacocat));
+        b.addCard(new Card(CardType.Tacocat));
+        List<Card> handA = a.getHand();
+        final CardType lastType = handA.get(handA.size() - 1).getTypeofCard();
+
+        Optional<Card> stolen = manager.playCatPair(CardType.Tacocat, a);
+
+        assertEquals(lastType, stolen.get().getTypeofCard());
+    }
 }
