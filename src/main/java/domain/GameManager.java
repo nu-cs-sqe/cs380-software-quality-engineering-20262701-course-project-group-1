@@ -37,6 +37,8 @@ public class GameManager {
     private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
     private static final String NOPE_ELIMINATED = "gameManager.nope.eliminated";
     private static final String NOT_A_CAT = "gameManager.cat.notACat";
+    private static final String NEED_TWO_CATS = "gameManager.catPair.needTwo";
+    private static final int PAIR = 2;
     private static final List<CardType> REGULAR_CATS = List.of(
             CardType.Tacocat,
             CardType.Cattermelon,
@@ -346,6 +348,7 @@ public class GameManager {
     public Optional<Card> playCatPair(CardType cat, Player target) {
         requireStarted();
         requireRegularCat(cat);
+        requireCats(getCurrentPlayer(), cat, PAIR, NEED_TWO_CATS);
         return Optional.empty();
     }
 
@@ -436,6 +439,22 @@ public class GameManager {
         if (!REGULAR_CATS.contains(cat)) {
             throw new IllegalArgumentException(NOT_A_CAT);
         }
+    }
+
+    private static void requireCats(Player player, CardType cat, int needed, String message) {
+        if (countOf(player, cat) < needed) {
+            throw new IllegalStateException(message);
+        }
+    }
+
+    private static int countOf(Player player, CardType type) {
+        int count = 0;
+        for (Card card : player.getHand()) {
+            if (card.getTypeofCard() == type) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private List<Player> alivePlayers() {
