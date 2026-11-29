@@ -2,6 +2,7 @@ package domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 
 /**
@@ -326,6 +327,19 @@ public class GameManager {
 
     public boolean isNoped() {
         return noped;
+    }
+
+    /**
+     * Plays two matching regular cats to steal a random card from another living player.
+     *
+     * @param cat the cat type to play
+     * @param target the player to steal from
+     * @return the stolen card, or empty if nothing was stolen
+     * @throws IllegalStateException if the game has not started
+     */
+    public Optional<Card> playCatPair(CardType cat, Player target) {
+        requireStarted();
+        return Optional.empty();
     }
 
     private static void validatePlayerNames(List<String> playerNames) {
