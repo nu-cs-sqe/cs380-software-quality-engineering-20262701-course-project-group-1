@@ -1839,4 +1839,22 @@ class GameManagerTest {
 
         assertEquals(lastType, stolen.get().getTypeofCard());
     }
+
+    @Test
+    void playCatPair_threeCats_discardsOnlyTwo() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Tacocat);
+        removeAllOfType(b, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+
+        manager.playCatPair(CardType.Tacocat, b);
+
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(1, countType(a.getHand(), CardType.Tacocat));
+    }
 }
