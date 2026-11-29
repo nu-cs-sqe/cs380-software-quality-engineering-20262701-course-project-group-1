@@ -302,3 +302,48 @@ Returns whether the action about to happen has been stopped by a Nope.
 | TC123 | 2 players, right after `startNewGame` | `false` | yes          |
 | TC124 | 2 players, `"B"` plays a Nope, then `startNewGame` again | `false` (a new game clears the flag) | yes          |
 | — | after one Nope / after a Nope on a Nope | see TC118 / TC120 | —            |
+
+
+---
+
+## Method 20: `public Optional<Card> playCatPair(CardType cat, Player target)`
+
+The current player plays two matching regular cat cards (`Tacocat`, `Cattermelon`, `Beard_Cat` or `Hairy_Potato_Cat`) to steal a random card from another living player. Both cats go to the discard pile. The stolen card is picked with `random.nextInt(target hand size)` and moves into the current player's hand. Returns the stolen card, or empty if the target has no cards or the pair was Noped. The special cats are only for the alternate win and cannot be played as a pair.
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC130 | `playCatPair(Tacocat, player)` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | no |
+| TC131 | 2 players, `"A"` holds 2 Attack, `playCatPair(Attack, B)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"`; hands unchanged | no |
+| TC132 | 2 players, `"A"` holds 2 `Special_Cat_1`, `playCatPair(Special_Cat_1, B)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"` (special cats are only for the alternate win); hands unchanged | no |
+| TC133 | 2 players, `"A"` holds 1 Tacocat, `playCatPair(Tacocat, B)` | throws `IllegalStateException` with message `"gameManager.catPair.needTwo"`; hands and discard pile unchanged | no |
+| TC134 | 2 players, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, A)` | throws `IllegalArgumentException` with message `"gameManager.cat.targetSelf"`; hands unchanged | no |
+| TC135 | 3 players, `"B"` eliminated earlier, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | throws `IllegalStateException` with message `"gameManager.cat.targetEliminated"`; hands unchanged | no |
+| TC136 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds 2 Tacocat, `playCatPair(Tacocat, A)` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; hands unchanged | no |
+| TC137 | 2 players, `Random` always `0`, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns `"B"`'s first card; that card moved to `"A"`'s hand; `"B"` has one fewer card; both Tacocats on the discard pile; current player is still `"A"`; turns remaining `1` | no |
+| TC138 | 2 players, `Random` always `bound - 1`, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns `"B"`'s last card; that card moved to `"A"`'s hand | no |
+| TC139 | 2 players, `"A"` holds 3 Tacocat, `playCatPair(Tacocat, B)` | exactly 2 Tacocats on the discard pile; 1 still in `"A"`'s hand | no |
+| TC140 | 2 players, `"B"`'s hand is empty, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns empty; both Tacocats on the discard pile; `"A"` gets no card | no |
+| TC141 | 2 players, `"A"` holds 2 Tacocat, `"B"` plays a Nope, then `playCatPair(Tacocat, B)` | returns empty; both Tacocats on the discard pile; `"B"`'s hand unchanged; `isNoped()` is `false` | no |
+| TC142 | 2 players, `"A"` holds 2 Tacocat, `"B"` plays a Nope, `"A"` plays a Nope back, then `playCatPair(Tacocat, B)` | the steal happens: `"B"` has one fewer card; `isNoped()` is `false` | no |
+
+---
+
+## Method 21: `public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted)`
+
+The current player plays three matching regular cat cards and names a card type they want from another living player. If the target holds that type, one card of it moves to the current player's hand. If not, nothing is taken. All three cats go to the discard pile. Returns the card taken, or empty if the target had none or the triple was Noped. Uses the same checks as `playCatPair` for the game state, the cat type and the target (see TC130–TC136).
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC143 | `playCatTriple(Tacocat, player, Defuse)` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | no |
+| TC144 | 2 players, `"A"` holds 3 Attack, `playCatTriple(Attack, B, Defuse)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"`; hands unchanged | no |
+| TC145 | 2 players, `"A"` holds 2 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | throws `IllegalStateException` with message `"gameManager.catTriple.needThree"`; hands and discard pile unchanged | no |
+| TC146 | 2 players, `"A"` holds 3 Tacocat, `playCatTriple(Tacocat, A, Defuse)` | throws `IllegalArgumentException` with message `"gameManager.cat.targetSelf"`; hands unchanged | no |
+| TC147 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds a Defuse, `playCatTriple(Tacocat, B, Defuse)` | returns a Defuse; it moved from `"B"`'s hand to `"A"`'s; all three Tacocats on the discard pile; current player is still `"A"` | no |
+| TC148 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds 2 Defuse, `playCatTriple(Tacocat, B, Defuse)` | exactly one Defuse taken; `"B"` still holds one | no |
+| TC149 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds no Attack, `playCatTriple(Tacocat, B, Attack)` | returns empty; all three Tacocats on the discard pile; `"B"`'s hand unchanged | no |
+| TC150 | 2 players, `"A"` holds 4 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | exactly 3 Tacocats on the discard pile; 1 still in `"A"`'s hand | no |
+| TC151 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds a Defuse and plays a Nope, then `playCatTriple(Tacocat, B, Defuse)` | returns empty; all three Tacocats on the discard pile; `"B"` still holds the Defuse; `isNoped()` is `false` | no |
