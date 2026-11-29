@@ -353,6 +353,9 @@ public class GameManager {
         requireCatPlay(cat, target, PAIR, NEED_TWO_CATS);
         Player current = getCurrentPlayer();
         discardCats(current, cat, PAIR);
+        if (!consumeNope()) {
+            return Optional.empty();
+        }
         List<Card> targetHand = target.getHand();
         if (targetHand.isEmpty()) {
             return Optional.empty();
