@@ -41,6 +41,7 @@ public class GameManager {
     private static final int PAIR = 2;
     private static final String NEED_THREE_CATS = "gameManager.catTriple.needThree";
     private static final int TRIPLE = 3;
+    private static final String TARGET_SELF = "gameManager.cat.targetSelf";
     private static final List<CardType> REGULAR_CATS = List.of(
             CardType.Tacocat,
             CardType.Cattermelon,
@@ -438,6 +439,9 @@ public class GameManager {
         requireStarted();
         requireRegularCat(cat);
         requireCats(getCurrentPlayer(), cat, needed, notEnough);
+        if (target == getCurrentPlayer()) {
+            throw new IllegalArgumentException(TARGET_SELF);
+        }
     }
 
     private static void requireRegularCat(CardType cat) {

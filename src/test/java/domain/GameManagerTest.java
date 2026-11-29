@@ -1724,4 +1724,20 @@ class GameManagerTest {
         assertEquals(handA, a.getHand());
         assertTrue(manager.getDiscardPile().isEmpty());
     }
+
+    @Test
+    void playCatPair_targetIsSelf_throwsAndHandUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        final List<Card> handA = a.getHand();
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> manager.playCatPair(CardType.Tacocat, a));
+        assertEquals("gameManager.cat.targetSelf", ex.getMessage());
+        assertEquals(handA, a.getHand());
+    }
 }
