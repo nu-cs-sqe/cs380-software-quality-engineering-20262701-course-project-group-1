@@ -324,7 +324,7 @@ The current player plays two matching regular cat cards (`Tacocat`, `Cattermelon
 | TC137 | 2 players, `Random` always `0`, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns `"B"`'s first card; that card moved to `"A"`'s hand; `"B"` has one fewer card; both Tacocats on the discard pile; current player is still `"A"`; turns remaining `1` | yes          |
 | TC138 | 2 players, `Random` always `bound - 1`, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns `"B"`'s last card; that card moved to `"A"`'s hand | yes          |
 | TC139 | 2 players, `"A"` holds 3 Tacocat, `playCatPair(Tacocat, B)` | exactly 2 Tacocats on the discard pile; 1 still in `"A"`'s hand | yes          |
-| TC140 | 2 players, `"B"`'s hand is empty, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns empty; both Tacocats on the discard pile; `"A"` gets no card | no           |
+| TC140 | 2 players, `"B"`'s hand is empty, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns empty; both Tacocats on the discard pile; `"A"` gets no card | yes          |
 | TC141 | 2 players, `"A"` holds 2 Tacocat, `"B"` plays a Nope, then `playCatPair(Tacocat, B)` | returns empty; both Tacocats on the discard pile; `"B"`'s hand unchanged; `isNoped()` is `false` | no           |
 | TC142 | 2 players, `"A"` holds 2 Tacocat, `"B"` plays a Nope, `"A"` plays a Nope back, then `playCatPair(Tacocat, B)` | the steal happens: `"B"` has one fewer card; `isNoped()` is `false` | no           |
 

@@ -1857,4 +1857,25 @@ class GameManagerTest {
         assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
         assertEquals(1, countType(a.getHand(), CardType.Tacocat));
     }
+
+    @Test
+    void playCatPair_targetHandEmpty_catsDiscardedNothingStolen() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        while (!b.getHand().isEmpty()) {
+            b.removeCardOfType(b.getHand().get(0).getTypeofCard());
+        }
+        removeAllOfType(a, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        final int aSizeBefore = a.getHand().size();
+
+        Optional<Card> stolen = manager.playCatPair(CardType.Tacocat, b);
+
+        assertTrue(stolen.isEmpty());
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(aSizeBefore - 2, a.getHand().size());
+    }
 }

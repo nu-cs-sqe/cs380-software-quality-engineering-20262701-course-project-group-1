@@ -354,6 +354,9 @@ public class GameManager {
         Player current = getCurrentPlayer();
         discardCats(current, cat, PAIR);
         List<Card> targetHand = target.getHand();
+        if (targetHand.isEmpty()) {
+            return Optional.empty();
+        }
         Card picked = targetHand.get(random.nextInt(targetHand.size()));
         Card stolen = target.removeCardOfType(picked.getTypeofCard());
         current.addCard(stolen);
