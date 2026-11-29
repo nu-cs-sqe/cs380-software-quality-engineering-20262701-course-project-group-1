@@ -376,6 +376,9 @@ public class GameManager {
         requireCatPlay(cat, target, TRIPLE, NEED_THREE_CATS);
         Player current = getCurrentPlayer();
         discardCats(current, cat, TRIPLE);
+        if (!target.hasCard(wanted)) {
+            return Optional.empty();
+        }
         Card taken = target.removeCardOfType(wanted);
         current.addCard(taken);
         return Optional.of(taken);
