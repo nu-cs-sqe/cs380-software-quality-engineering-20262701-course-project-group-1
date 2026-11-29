@@ -515,6 +515,10 @@ public class GameManager {
             throw new IllegalStateException(NOT_IN_HAND);
         }
         discardPile.add(current.removeCardOfType(type));
+        return consumeNope();
+    }
+
+    private boolean consumeNope() {
         boolean takesEffect = !noped;
         noped = false;
         return takesEffect;
