@@ -1614,4 +1614,15 @@ class GameManagerTest {
                 () -> manager.playCatPair(CardType.Tacocat, new Player("A")));
         assertEquals("gameManager.notStarted", ex.getMessage());
     }
+
+    @Test
+    void playCatTriple_beforeStartNewGame_throwsIllegalStateException() {
+        GameManager manager = new GameManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> manager.playCatTriple(
+                        CardType.Tacocat, new Player("A"), CardType.Defuse));
+        assertEquals("gameManager.notStarted", ex.getMessage());
+    }
 }

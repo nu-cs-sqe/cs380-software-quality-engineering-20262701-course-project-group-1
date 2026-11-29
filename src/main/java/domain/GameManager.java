@@ -342,6 +342,20 @@ public class GameManager {
         return Optional.empty();
     }
 
+    /**
+     * Plays three matching regular cats to take a named card type from another living player.
+     *
+     * @param cat the cat type to play
+     * @param target the player to take from
+     * @param wanted the card type asked for
+     * @return the card taken, or empty if the target had none
+     * @throws IllegalStateException if the game has not started
+     */
+    public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted) {
+        requireStarted();
+        return Optional.empty();
+    }
+
     private static void validatePlayerNames(List<String> playerNames) {
         if (playerNames.size() < GameRules.MIN_PLAYERS
                 || playerNames.size() > GameRules.MAX_PLAYERS) {
