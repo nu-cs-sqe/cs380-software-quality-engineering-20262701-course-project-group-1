@@ -33,3 +33,7 @@
 | Test Case 5  |         new Card(Shuffle)              |         Shuffle        | :white_check_mark:  |
 | Test Case 6  |         new Card(Gamble_Cat)              |         Gamble_Cat        | :white_check_mark: |
 | Test Case 7  |         new Card(Nope)              |         Nope        | :white_check_mark: (implemented in getTypeofCard_returnsTypeGivenAtConstruction via @EnumSource) |
+| Test Case 8  |         new Card(Tacocat)              |         Tacocat        | :white_check_mark: (implemented in getTypeofCard_returnsTypeGivenAtConstruction via @EnumSource) |
+| Test Case 9  |         new Card(Cattermelon)              |         Cattermelon        | :white_check_mark: (implemented in getTypeofCard_returnsTypeGivenAtConstruction via @EnumSource) |
+| Test Case 10  |         new Card(Beard_Cat)              |         Beard_Cat        | :white_check_mark: (implemented in getTypeofCard_returnsTypeGivenAtConstruction via @EnumSource) |
+| Test Case 11  |         new Card(Hairy_Potato_Cat)              |         Hairy_Potato_Cat        | :white_check_mark: (implemented in getTypeofCard_returnsTypeGivenAtConstruction via @EnumSource) |
