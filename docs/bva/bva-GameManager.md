@@ -340,7 +340,7 @@ The current player plays three matching regular cat cards and names a card type 
 |-------------|-------------------|-----------------|--------------|
 | TC143 | `playCatTriple(Tacocat, player, Defuse)` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes          |
 | TC144 | 2 players, `"A"` holds 3 Attack, `playCatTriple(Attack, B, Defuse)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"`; hands unchanged | yes          |
-| TC145 | 2 players, `"A"` holds 2 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | throws `IllegalStateException` with message `"gameManager.catTriple.needThree"`; hands and discard pile unchanged | no           |
+| TC145 | 2 players, `"A"` holds 2 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | throws `IllegalStateException` with message `"gameManager.catTriple.needThree"`; hands and discard pile unchanged | yes          |
 | TC146 | 2 players, `"A"` holds 3 Tacocat, `playCatTriple(Tacocat, A, Defuse)` | throws `IllegalArgumentException` with message `"gameManager.cat.targetSelf"`; hands unchanged | no           |
 | TC147 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds a Defuse, `playCatTriple(Tacocat, B, Defuse)` | returns a Defuse; it moved from `"B"`'s hand to `"A"`'s; all three Tacocats on the discard pile; current player is still `"A"` | no           |
 | TC148 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds 2 Defuse, `playCatTriple(Tacocat, B, Defuse)` | exactly one Defuse taken; `"B"` still holds one | no           |

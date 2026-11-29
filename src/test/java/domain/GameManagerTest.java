@@ -1705,4 +1705,23 @@ class GameManagerTest {
         assertEquals(handB, b.getHand());
         assertTrue(manager.getDiscardPile().isEmpty());
     }
+
+    @Test
+    void playCatTriple_onlyTwoCats_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        final List<Card> handA = a.getHand();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse));
+        assertEquals("gameManager.catTriple.needThree", ex.getMessage());
+        assertEquals(handA, a.getHand());
+        assertTrue(manager.getDiscardPile().isEmpty());
+    }
 }

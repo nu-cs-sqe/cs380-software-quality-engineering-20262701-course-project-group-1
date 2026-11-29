@@ -39,6 +39,8 @@ public class GameManager {
     private static final String NOT_A_CAT = "gameManager.cat.notACat";
     private static final String NEED_TWO_CATS = "gameManager.catPair.needTwo";
     private static final int PAIR = 2;
+    private static final String NEED_THREE_CATS = "gameManager.catTriple.needThree";
+    private static final int TRIPLE = 3;
     private static final List<CardType> REGULAR_CATS = List.of(
             CardType.Tacocat,
             CardType.Cattermelon,
@@ -364,6 +366,7 @@ public class GameManager {
     public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted) {
         requireStarted();
         requireRegularCat(cat);
+        requireCats(getCurrentPlayer(), cat, TRIPLE, NEED_THREE_CATS);
         return Optional.empty();
     }
 
