@@ -42,6 +42,7 @@ public class GameManager {
     private static final String NEED_THREE_CATS = "gameManager.catTriple.needThree";
     private static final int TRIPLE = 3;
     private static final String TARGET_SELF = "gameManager.cat.targetSelf";
+    private static final String TARGET_ELIMINATED = "gameManager.cat.targetEliminated";
     private static final List<CardType> REGULAR_CATS = List.of(
             CardType.Tacocat,
             CardType.Cattermelon,
@@ -441,6 +442,9 @@ public class GameManager {
         requireCats(getCurrentPlayer(), cat, needed, notEnough);
         if (target == getCurrentPlayer()) {
             throw new IllegalArgumentException(TARGET_SELF);
+        }
+        if (!target.isAlive()) {
+            throw new IllegalStateException(TARGET_ELIMINATED);
         }
     }
 
