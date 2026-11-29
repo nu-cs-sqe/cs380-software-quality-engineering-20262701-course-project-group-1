@@ -1900,4 +1900,23 @@ class GameManagerTest {
         assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
         assertSame(a, manager.getCurrentPlayer());
     }
+
+    @Test
+    void playCatTriple_targetHasTwoWanted_takesOnlyOne() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        removeAllOfType(b, CardType.Defuse);
+        b.addCard(new Card(CardType.Defuse));
+        b.addCard(new Card(CardType.Defuse));
+
+        manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse);
+
+        assertEquals(1, countType(b.getHand(), CardType.Defuse));
+    }
 }
