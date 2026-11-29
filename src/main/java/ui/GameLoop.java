@@ -174,8 +174,12 @@ public class GameLoop {
     private void playNopeFor(String name) {
         for (Player player : gameManager.getPlayers()) {
             if (player.getName().equals(name)) {
-                gameManager.playNope(player);
-                printer.printMessage(name + " played Nope");
+                try {
+                    gameManager.playNope(player);
+                    printer.printMessage(name + " played Nope");
+                } catch (IllegalStateException ex) {
+                    printer.printMessage(ex.getMessage());
+                }
                 return;
             }
         }

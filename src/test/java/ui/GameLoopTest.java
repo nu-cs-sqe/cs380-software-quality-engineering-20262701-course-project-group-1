@@ -495,6 +495,25 @@ class GameLoopTest {
         assertEquals(2, manager.getTurnsRemaining());
     }
 
+    @Test
+    void run_playAttack_nopeFromPlayerWithoutNope_printsErrorAndAttackHappens() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Attack);
+        int index = indexOfType(a, CardType.Attack);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nA\n\n\nq\n");
+
+        assertTrue(outputOf(out).contains("gameManager.play.notInHand"));
+        assertSame(b, manager.getCurrentPlayer());
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));
