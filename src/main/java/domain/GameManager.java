@@ -360,6 +360,7 @@ public class GameManager {
      */
     public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted) {
         requireStarted();
+        requireRegularCat(cat);
         return Optional.empty();
     }
 
