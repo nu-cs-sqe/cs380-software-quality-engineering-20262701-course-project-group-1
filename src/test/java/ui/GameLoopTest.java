@@ -552,6 +552,29 @@ class GameLoopTest {
         assertEquals(1, countType(a.getHand(), CardType.Nope));
     }
 
+    @Test
+    void run_playCatPair_stealsFromTarget() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        removeAllOfType(a, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        int index = indexOfType(a, CardType.Tacocat);
+        final int bSizeBefore = b.getHand().size();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nB\nq\n");
+
+        assertTrue(outputOf(out).contains("Stole: "));
+        assertEquals(bSizeBefore - 1, b.getHand().size());
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));
