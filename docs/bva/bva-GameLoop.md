@@ -51,3 +51,4 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC24 | 2 players, `"A"` plays Attack by index, `"B"` holds a Nope, input `"Z"` (no such player) then Enter | prints `"No such player"`; the Attack happens: current player is `"B"` | yes          |
 | TC25 | 2 players, `"A"` plays Gamble Cat by index (flip would be lucky), `"B"` holds a Nope, input `"B"` | prints `"Gamble_Cat was Noped"`; no lucky or unlucky line; still `"A"` | yes          |
 | TC26 | 2 players, `"A"` plays Attack by index, `"B"` holds a Nope, `"A"` has none, input `"A"` then Enter | prints `"gameManager.play.notInHand"`; game does not crash; the Attack happens: current player is `"B"` | yes          |
+| TC27 | 2 players, `"A"` holds a Nope and chooses its hand index | prints `"Cannot play that card now"`; Nope still in `"A"`'s hand; still `"A"` | yes          |

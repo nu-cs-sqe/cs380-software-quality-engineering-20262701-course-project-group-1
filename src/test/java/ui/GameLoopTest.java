@@ -535,6 +535,23 @@ class GameLoopTest {
         assertSame(a, manager.getCurrentPlayer());
     }
 
+    @Test
+    void run_playNopeFromMenu_printsCannotPlayAndNopeKept() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        removeAllOfType(a, CardType.Nope);
+        a.addCard(new Card(CardType.Nope));
+        int index = indexOfType(a, CardType.Nope);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nq\n");
+
+        assertTrue(outputOf(out).contains("Cannot play that card now"));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, countType(a.getHand(), CardType.Nope));
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));
