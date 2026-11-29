@@ -316,7 +316,7 @@ The current player plays two matching regular cat cards (`Tacocat`, `Cattermelon
 |-------------|-------------------|-----------------|--------------|
 | TC130 | `playCatPair(Tacocat, player)` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes          |
 | TC131 | 2 players, `"A"` holds 2 Attack, `playCatPair(Attack, B)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"`; hands unchanged | yes          |
-| TC132 | 2 players, `"A"` holds 2 `Special_Cat_1`, `playCatPair(Special_Cat_1, B)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"` (special cats are only for the alternate win); hands unchanged | no           |
+| TC132 | 2 players, `"A"` holds 2 `Special_Cat_1`, `playCatPair(Special_Cat_1, B)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"` (special cats are only for the alternate win); hands unchanged | yes          |
 | TC133 | 2 players, `"A"` holds 1 Tacocat, `playCatPair(Tacocat, B)` | throws `IllegalStateException` with message `"gameManager.catPair.needTwo"`; hands and discard pile unchanged | no           |
 | TC134 | 2 players, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, A)` | throws `IllegalArgumentException` with message `"gameManager.cat.targetSelf"`; hands unchanged | no           |
 | TC135 | 3 players, `"B"` eliminated earlier, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | throws `IllegalStateException` with message `"gameManager.cat.targetEliminated"`; hands unchanged | no           |

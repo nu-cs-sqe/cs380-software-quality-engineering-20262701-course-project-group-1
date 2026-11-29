@@ -1644,4 +1644,21 @@ class GameManagerTest {
         assertEquals(handA, a.getHand());
         assertEquals(handB, b.getHand());
     }
+
+    @Test
+    void playCatPair_specialCat_throwsAndHandsUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Special_Cat_1));
+        a.addCard(new Card(CardType.Special_Cat_1));
+        final List<Card> handA = a.getHand();
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> manager.playCatPair(CardType.Special_Cat_1, b));
+        assertEquals("gameManager.cat.notACat", ex.getMessage());
+        assertEquals(handA, a.getHand());
+    }
 }
