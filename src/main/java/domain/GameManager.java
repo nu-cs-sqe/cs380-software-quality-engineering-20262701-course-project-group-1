@@ -348,9 +348,7 @@ public class GameManager {
      * @throws IllegalStateException if the game has not started
      */
     public Optional<Card> playCatPair(CardType cat, Player target) {
-        requireStarted();
-        requireRegularCat(cat);
-        requireCats(getCurrentPlayer(), cat, PAIR, NEED_TWO_CATS);
+        requireCatPlay(cat, target, PAIR, NEED_TWO_CATS);
         return Optional.empty();
     }
 
@@ -364,9 +362,7 @@ public class GameManager {
      * @throws IllegalStateException if the game has not started
      */
     public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted) {
-        requireStarted();
-        requireRegularCat(cat);
-        requireCats(getCurrentPlayer(), cat, TRIPLE, NEED_THREE_CATS);
+        requireCatPlay(cat, target, TRIPLE, NEED_THREE_CATS);
         return Optional.empty();
     }
 
@@ -436,6 +432,12 @@ public class GameManager {
         if (players.isEmpty()) {
             throw new IllegalStateException(NOT_STARTED);
         }
+    }
+
+    private void requireCatPlay(CardType cat, Player target, int needed, String notEnough) {
+        requireStarted();
+        requireRegularCat(cat);
+        requireCats(getCurrentPlayer(), cat, needed, notEnough);
     }
 
     private static void requireRegularCat(CardType cat) {
