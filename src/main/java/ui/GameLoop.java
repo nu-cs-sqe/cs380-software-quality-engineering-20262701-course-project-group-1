@@ -201,7 +201,10 @@ public class GameLoop {
                     printer.printSeeTheFuture(seen);
                     break;
                 case Gamble_Cat:
-                    printer.printGambleResult(gameManager.playGambleCat());
+                    boolean turnEnded = gameManager.playGambleCat();
+                    if (!noped) {
+                        printer.printGambleResult(turnEnded);
+                    }
                     break;
                 case Special_Cat_1:
                 case Special_Cat_2:

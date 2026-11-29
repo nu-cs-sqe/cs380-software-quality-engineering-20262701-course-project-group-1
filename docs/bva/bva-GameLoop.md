@@ -49,5 +49,5 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC22 | 2 players, `"A"` plays Attack by index, both hold a Nope, input `"B"`, then `"A"` | the Attack happens: current player is `"B"`; turns remaining `2` | yes          |
 | TC23 | 2 players, `"A"` plays Shuffle by index, nobody else holds a Nope | no Nope prompt printed; still `"A"` | yes          |
 | TC24 | 2 players, `"A"` plays Attack by index, `"B"` holds a Nope, input `"Z"` (no such player) then Enter | prints `"No such player"`; the Attack happens: current player is `"B"` | yes          |
-| TC25 | 2 players, `"A"` plays Gamble Cat by index (flip would be lucky), `"B"` holds a Nope, input `"B"` | prints `"Gamble_Cat was Noped"`; no lucky or unlucky line; still `"A"` | no           |
-| TC26 | 2 players, `"A"` plays Attack by index, `"B"` holds a Nope, `"A"` has none, input `"A"` then Enter | prints `"gameManager.play.notInHand"`; game does not crash; the Attack happens: current player is `"B"` | no |
+| TC25 | 2 players, `"A"` plays Gamble Cat by index (flip would be lucky), `"B"` holds a Nope, input `"B"` | prints `"Gamble_Cat was Noped"`; no lucky or unlucky line; still `"A"` | yes          |
+| TC26 | 2 players, `"A"` plays Attack by index, `"B"` holds a Nope, `"A"` has none, input `"A"` then Enter | prints `"gameManager.play.notInHand"`; game does not crash; the Attack happens: current player is `"B"` | no           |

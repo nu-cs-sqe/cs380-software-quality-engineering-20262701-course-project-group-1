@@ -514,6 +514,27 @@ class GameLoopTest {
         assertSame(b, manager.getCurrentPlayer());
     }
 
+    @Test
+    void run_playGambleCat_noped_noCoinFlipLine() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Gamble_Cat);
+        int index = indexOfType(a, CardType.Gamble_Cat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nB\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Gamble_Cat was Noped"));
+        assertFalse(printed.contains("Gamble Cat:"));
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));
