@@ -1758,4 +1758,40 @@ class GameManagerTest {
         assertEquals("gameManager.cat.targetEliminated", ex.getMessage());
         assertEquals(handA, a.getHand());
     }
+
+    @Test
+    void playCatPair_unluckyMidDraw_throwsAndHandUnchanged() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        Player a = manager.getPlayers().get(0);
+        b.addCard(new Card(CardType.Gamble_Cat));
+        b.addCard(new Card(CardType.Tacocat));
+        b.addCard(new Card(CardType.Tacocat));
+        manager.playGambleCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.drawCard();
+        final List<Card> handB = b.getHand();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> manager.playCatPair(CardType.Tacocat, a));
+        assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
+        assertEquals(handB, b.getHand());
+    }
+
+    @Test
+    void playCatTriple_targetIsSelf_throwsAndHandUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> manager.playCatTriple(CardType.Tacocat, a, CardType.Defuse));
+        assertEquals("gameManager.cat.targetSelf", ex.getMessage());
+    }
 }

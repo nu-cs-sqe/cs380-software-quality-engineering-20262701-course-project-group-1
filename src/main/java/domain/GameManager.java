@@ -438,6 +438,9 @@ public class GameManager {
 
     private void requireCatPlay(CardType cat, Player target, int needed, String notEnough) {
         requireStarted();
+        if (turnManager.isMidDraw()) {
+            throw new IllegalStateException(MUST_FINISH_DRAWING);
+        }
         requireRegularCat(cat);
         requireCats(getCurrentPlayer(), cat, needed, notEnough);
         if (target == getCurrentPlayer()) {
