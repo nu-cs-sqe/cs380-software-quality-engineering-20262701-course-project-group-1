@@ -1625,4 +1625,23 @@ class GameManagerTest {
                         CardType.Tacocat, new Player("A"), CardType.Defuse));
         assertEquals("gameManager.notStarted", ex.getMessage());
     }
+
+    @Test
+    void playCatPair_notACat_throwsAndHandsUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Attack));
+        a.addCard(new Card(CardType.Attack));
+        final List<Card> handA = a.getHand();
+        final List<Card> handB = b.getHand();
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> manager.playCatPair(CardType.Attack, b));
+        assertEquals("gameManager.cat.notACat", ex.getMessage());
+        assertEquals(handA, a.getHand());
+        assertEquals(handB, b.getHand());
+    }
 }

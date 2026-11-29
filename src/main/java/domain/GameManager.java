@@ -36,6 +36,12 @@ public class GameManager {
     private static final int FINAL_TWO = 2;
     private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
     private static final String NOPE_ELIMINATED = "gameManager.nope.eliminated";
+    private static final String NOT_A_CAT = "gameManager.cat.notACat";
+    private static final List<CardType> REGULAR_CATS = List.of(
+            CardType.Tacocat,
+            CardType.Cattermelon,
+            CardType.Beard_Cat,
+            CardType.Hairy_Potato_Cat);
 
     private final List<Player> players = new ArrayList<>();
     private final List<Card> discardPile = new ArrayList<>();
@@ -339,6 +345,7 @@ public class GameManager {
      */
     public Optional<Card> playCatPair(CardType cat, Player target) {
         requireStarted();
+        requireRegularCat(cat);
         return Optional.empty();
     }
 
@@ -421,6 +428,12 @@ public class GameManager {
     private void requireStarted() {
         if (players.isEmpty()) {
             throw new IllegalStateException(NOT_STARTED);
+        }
+    }
+
+    private static void requireRegularCat(CardType cat) {
+        if (!REGULAR_CATS.contains(cat)) {
+            throw new IllegalArgumentException(NOT_A_CAT);
         }
     }
 
