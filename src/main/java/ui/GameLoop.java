@@ -179,6 +179,7 @@ public class GameLoop {
                 return;
             }
         }
+        printer.printMessage("No such player");
     }
 
     private void playHandIndex(CardType type) {
