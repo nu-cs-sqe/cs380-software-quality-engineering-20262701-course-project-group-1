@@ -374,7 +374,11 @@ public class GameManager {
      */
     public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted) {
         requireCatPlay(cat, target, TRIPLE, NEED_THREE_CATS);
-        return Optional.empty();
+        Player current = getCurrentPlayer();
+        discardCats(current, cat, TRIPLE);
+        Card taken = target.removeCardOfType(wanted);
+        current.addCard(taken);
+        return Optional.of(taken);
     }
 
     private static void validatePlayerNames(List<String> playerNames) {

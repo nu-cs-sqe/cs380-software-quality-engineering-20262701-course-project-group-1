@@ -1878,4 +1878,26 @@ class GameManagerTest {
         assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
         assertEquals(aSizeBefore - 2, a.getHand().size());
     }
+
+    @Test
+    void playCatTriple_targetHasWanted_takesIt() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        final int aDefusesBefore = countType(a.getHand(), CardType.Defuse);
+        final int bDefusesBefore = countType(b.getHand(), CardType.Defuse);
+
+        Optional<Card> taken = manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse);
+
+        assertEquals(CardType.Defuse, taken.get().getTypeofCard());
+        assertEquals(aDefusesBefore + 1, countType(a.getHand(), CardType.Defuse));
+        assertEquals(bDefusesBefore - 1, countType(b.getHand(), CardType.Defuse));
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertSame(a, manager.getCurrentPlayer());
+    }
 }
