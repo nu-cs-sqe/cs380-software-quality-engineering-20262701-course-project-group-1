@@ -1939,4 +1939,21 @@ class GameManagerTest {
         assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
         assertEquals(handB, b.getHand());
     }
+
+    @Test
+    void playCatTriple_fourCats_discardsOnlyThree() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Tacocat);
+        for (int i = 0; i < 4; i++) {
+            a.addCard(new Card(CardType.Tacocat));
+        }
+
+        manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse);
+
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(1, countType(a.getHand(), CardType.Tacocat));
+    }
 }
