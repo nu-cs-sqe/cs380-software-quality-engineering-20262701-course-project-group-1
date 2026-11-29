@@ -351,7 +351,13 @@ public class GameManager {
      */
     public Optional<Card> playCatPair(CardType cat, Player target) {
         requireCatPlay(cat, target, PAIR, NEED_TWO_CATS);
-        return Optional.empty();
+        Player current = getCurrentPlayer();
+        discardCats(current, cat, PAIR);
+        List<Card> targetHand = target.getHand();
+        Card picked = targetHand.get(random.nextInt(targetHand.size()));
+        Card stolen = target.removeCardOfType(picked.getTypeofCard());
+        current.addCard(stolen);
+        return Optional.of(stolen);
     }
 
     /**
@@ -433,6 +439,12 @@ public class GameManager {
     private void requireStarted() {
         if (players.isEmpty()) {
             throw new IllegalStateException(NOT_STARTED);
+        }
+    }
+
+    private void discardCats(Player player, CardType cat, int count) {
+        for (int i = 0; i < count; i++) {
+            discardPile.add(player.removeCardOfType(cat));
         }
     }
 

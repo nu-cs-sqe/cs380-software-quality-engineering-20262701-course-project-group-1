@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.Test;
@@ -1793,5 +1794,31 @@ class GameManagerTest {
                 IllegalArgumentException.class,
                 () -> manager.playCatTriple(CardType.Tacocat, a, CardType.Defuse));
         assertEquals("gameManager.cat.targetSelf", ex.getMessage());
+    }
+
+    @Test
+    void playCatPair_randomFirst_stealsTargetsFirstCard() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Tacocat);
+        removeAllOfType(b, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        final CardType firstType = b.getHand().get(0).getTypeofCard();
+        final int aHadBefore = countType(a.getHand(), firstType);
+        final int bSizeBefore = b.getHand().size();
+
+        Optional<Card> stolen = manager.playCatPair(CardType.Tacocat, b);
+
+        assertTrue(stolen.isPresent());
+        assertEquals(firstType, stolen.get().getTypeofCard());
+        assertEquals(aHadBefore + 1, countType(a.getHand(), firstType));
+        assertEquals(bSizeBefore - 1, b.getHand().size());
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(0, countType(a.getHand(), CardType.Tacocat));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
     }
 }
