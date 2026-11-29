@@ -1998,4 +1998,26 @@ class GameManagerTest {
         assertEquals(bSizeBefore - 1, b.getHand().size());
         assertFalse(manager.isNoped());
     }
+
+    @Test
+    void playCatTriple_noped_catsDiscardedNothingTaken() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+        final int bDefusesBefore = countType(b.getHand(), CardType.Defuse);
+
+        Optional<Card> taken = manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse);
+
+        assertTrue(taken.isEmpty());
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(bDefusesBefore, countType(b.getHand(), CardType.Defuse));
+        assertFalse(manager.isNoped());
+    }
 }
