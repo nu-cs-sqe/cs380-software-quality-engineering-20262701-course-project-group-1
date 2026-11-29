@@ -52,3 +52,12 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC25 | 2 players, `"A"` plays Gamble Cat by index (flip would be lucky), `"B"` holds a Nope, input `"B"` | prints `"Gamble_Cat was Noped"`; no lucky or unlucky line; still `"A"` | yes          |
 | TC26 | 2 players, `"A"` plays Attack by index, `"B"` holds a Nope, `"A"` has none, input `"A"` then Enter | prints `"gameManager.play.notInHand"`; game does not crash; the Attack happens: current player is `"B"` | yes          |
 | TC27 | 2 players, `"A"` holds a Nope and chooses its hand index | prints `"Cannot play that card now"`; Nope still in `"A"`'s hand; still `"A"` | yes          |
+| TC28 | 2 players, `"A"` holds 2 Tacocat and chooses one, input `2`, then `"B"` | prints `"Stole: "` and the card; `"B"` has one fewer card; both Tacocats on the discard pile; still `"A"` | no |
+| TC29 | 2 players, `"A"` holds 3 Tacocat and chooses one, input `3`, then `"B"`, then `Defuse` | prints `"Stole: Defuse"`; `"A"` holds one more Defuse | no |
+| TC30 | 2 players, `"A"` holds 3 Tacocat, `"B"` has no Attack, input `3`, `"B"`, `Attack` | prints `"Nothing to steal"`; all three Tacocats on the discard pile | no |
+| TC31 | 2 players, `"A"` holds 1 Tacocat and chooses it, input `2`, then `"B"` | prints `"You need 2 Tacocat cards"`; hand unchanged | no |
+| TC32 | 2 players, `"A"` holds 2 Tacocat, input `2`, then `"Z"` (no such player) | prints `"Pick another living player"`; hand unchanged | no |
+| TC33 | 2 players, `"A"` holds 2 Tacocat, input `2`, then `"A"` (self) | prints `"Pick another living player"`; hand unchanged | no |
+| TC34 | 2 players, `"A"` holds 3 Tacocat, input `3`, `"B"`, then `Banana` | prints `"No such card"`; hand unchanged | no |
+| TC35 | 2 players, `"A"` holds 2 Tacocat, `"B"` holds a Nope, input `2`, `"B"`, then `"B"` plays Nope | prints `"Tacocat was Noped"`; `"B"`'s other cards unchanged | no |
+| TC36 | 2 players, `"A"` holds 2 Tacocat and chooses one, input `5` | prints `"Invalid input"`; hand unchanged | no |
