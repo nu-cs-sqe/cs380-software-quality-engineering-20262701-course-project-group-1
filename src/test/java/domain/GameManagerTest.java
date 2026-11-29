@@ -1977,4 +1977,25 @@ class GameManagerTest {
         assertEquals(handB, b.getHand());
         assertFalse(manager.isNoped());
     }
+
+    @Test
+    void playCatPair_nopeOnNope_stealHappens() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Nope));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+        manager.playNope(a);
+        final int bSizeBefore = b.getHand().size();
+
+        manager.playCatPair(CardType.Tacocat, b);
+
+        assertEquals(bSizeBefore - 1, b.getHand().size());
+        assertFalse(manager.isNoped());
+    }
 }
