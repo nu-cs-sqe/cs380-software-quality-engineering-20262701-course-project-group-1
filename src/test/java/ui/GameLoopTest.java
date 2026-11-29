@@ -51,6 +51,12 @@ class GameLoopTest {
         }
     }
 
+    private static void removeAllOfType(Player player, CardType type) {
+        while (player.hasCard(type)) {
+            player.removeCardOfType(type);
+        }
+    }
+
     private static void runTurnsWithInput(
             GameManager manager, ByteArrayOutputStream out, String turnInput) {
         GameLoop loop = loopWithInput(manager, out, turnInput);
@@ -406,6 +412,144 @@ class GameLoopTest {
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, countType(a.getHand(), CardType.Special_Cat_1));
         assertEquals(1, countType(a.getHand(), CardType.Special_Cat_4));
+    }
+
+    @Test
+    void run_playShuffle_nobodyHoldsNope_noNopePrompt() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        ensureInHand(a, CardType.Shuffle);
+        int index = indexOfType(a, CardType.Shuffle);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nq\n");
+
+        assertFalse(outputOf(out).contains("Nope?"));
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void run_playAttack_otherPlayerNopes_attackCancelled() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Attack);
+        int index = indexOfType(a, CardType.Attack);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nB\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Nope?"));
+        assertTrue(printed.contains("B played Nope"));
+        assertTrue(printed.contains("Attack was Noped"));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void run_playAttack_nopeOnNope_attackHappens() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        a.addCard(new Card(CardType.Nope));
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Attack);
+        int index = indexOfType(a, CardType.Attack);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nB\nA\n\nq\n");
+
+        assertSame(b, manager.getCurrentPlayer());
+        assertEquals(2, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void run_playAttack_unknownNopeName_printsErrorAndAttackHappens() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Attack);
+        int index = indexOfType(a, CardType.Attack);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nZ\n\n\nq\n");
+
+        assertTrue(outputOf(out).contains("No such player"));
+        assertSame(b, manager.getCurrentPlayer());
+        assertEquals(2, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void run_playAttack_nopeFromPlayerWithoutNope_printsErrorAndAttackHappens() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Attack);
+        int index = indexOfType(a, CardType.Attack);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nA\n\n\nq\n");
+
+        assertTrue(outputOf(out).contains("gameManager.play.notInHand"));
+        assertSame(b, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void run_playGambleCat_noped_noCoinFlipLine() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Gamble_Cat);
+        int index = indexOfType(a, CardType.Gamble_Cat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nB\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Gamble_Cat was Noped"));
+        assertFalse(printed.contains("Gamble Cat:"));
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void run_playNopeFromMenu_printsCannotPlayAndNopeKept() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        removeAllOfType(a, CardType.Nope);
+        a.addCard(new Card(CardType.Nope));
+        int index = indexOfType(a, CardType.Nope);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nq\n");
+
+        assertTrue(outputOf(out).contains("Cannot play that card now"));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, countType(a.getHand(), CardType.Nope));
     }
 
     private static void giveAllSpecialCats(Player player) {

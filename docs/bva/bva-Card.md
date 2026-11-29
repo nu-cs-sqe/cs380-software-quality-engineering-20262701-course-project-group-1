@@ -32,3 +32,4 @@
 | Test Case 4  |         new Card(Attack)              |         Attack        | :white_check_mark:  |
 | Test Case 5  |         new Card(Shuffle)              |         Shuffle        | :white_check_mark:  |
 | Test Case 6  |         new Card(Gamble_Cat)              |         Gamble_Cat        | :white_check_mark: |
+| Test Case 7  |         new Card(Nope)              |         Nope        | :white_check_mark: (implemented in getTypeofCard_returnsTypeGivenAtConstruction via @EnumSource) |
