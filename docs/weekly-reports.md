@@ -65,6 +65,14 @@
 
 **Other**: Working through implementing all playable cards, both win conditions have been added, refactoring of classes/methods will be done once everything has been merged to minimize merge conflict.
 
+# Week 9 (11/22/2026-11/29/2026)
+
+**Progress**:
+1. [done] Connor: Alternative Exodia-style win condition([#56](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/56)), reviewed ([#58](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/58]))
+2. [in review] Ethan: Skip ([#60](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/60))
+3. [done] Yutong: Cat cards, merged ([#59](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/59)), Nope card, merged ([#58](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/58]))
+4. [50%] Ethan: Reviewed ([#59](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/59)), Custom Card Bomb Squad Cat in progress
+
 # One section per week until the last week of class (the week before the Finals week)
 
 
