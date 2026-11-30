@@ -155,6 +155,10 @@ public class GameLoop {
     private void playCats(CardType cat) {
         printer.printMessage("Play 2 to steal a random card, or 3 to name a card:");
         int needed = Integer.parseInt(nextLineOrEmpty());
+        if (countInHand(gameManager.getCurrentPlayer(), cat) < needed) {
+            printer.printMessage("You need " + needed + " " + cat + " cards");
+            return;
+        }
         printer.printMessage("Steal from which player?");
         Player target = playerNamed(nextLineOrEmpty()).get();
         Optional<CardType> wanted = Optional.empty();
@@ -196,6 +200,16 @@ public class GameLoop {
             }
         }
         return Optional.empty();
+    }
+
+    private static int countInHand(Player player, CardType type) {
+        int count = 0;
+        for (Card card : player.getHand()) {
+            if (card.getTypeofCard() == type) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private static boolean isNopeable(CardType type) {

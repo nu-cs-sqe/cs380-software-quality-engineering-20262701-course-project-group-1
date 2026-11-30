@@ -617,6 +617,21 @@ class GameLoopTest {
         assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
     }
 
+    @Test
+    void run_playCatPair_onlyOneCat_printsNeedTwo() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 1);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nq\n");
+
+        assertTrue(outputOf(out).contains("You need 2 Tacocat cards"));
+        assertEquals(1, countType(a.getHand(), CardType.Tacocat));
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));
