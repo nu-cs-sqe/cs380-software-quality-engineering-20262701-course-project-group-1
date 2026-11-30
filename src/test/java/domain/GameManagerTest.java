@@ -2175,4 +2175,23 @@ class GameManagerTest {
         assertEquals(1, manager.getTurnsRemaining());
         assertEquals(pileBefore, manager.getDrawPile());
     }
+
+    @Test
+    void playSkip_twiceWhileUnderAttack_advancesAfterSecond() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.playAttack();
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.Skip));
+        b.addCard(new Card(CardType.Skip));
+
+        manager.playSkip();
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+
+        manager.playSkip();
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
 }
