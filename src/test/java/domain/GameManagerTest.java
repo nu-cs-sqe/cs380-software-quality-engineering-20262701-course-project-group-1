@@ -2267,4 +2267,23 @@ class GameManagerTest {
         assertEquals(1, manager.getTurnsRemaining());
         assertFalse(manager.isNoped());
     }
+
+    @Test
+    void playSkip_nopeOnNope_skipHappens() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Skip));
+        a.addCard(new Card(CardType.Nope));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+        manager.playNope(a);
+
+        manager.playSkip();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertFalse(manager.isNoped());
+    }
 }
