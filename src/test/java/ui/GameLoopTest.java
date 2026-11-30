@@ -662,6 +662,21 @@ class GameLoopTest {
         assertEquals(2, countType(a.getHand(), CardType.Tacocat));
     }
 
+    @Test
+    void run_playCatTriple_unknownCard_printsNoSuchCard() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 3);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n3\nB\nBanana\nq\n");
+
+        assertTrue(outputOf(out).contains("No such card"));
+        assertEquals(3, countType(a.getHand(), CardType.Tacocat));
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));

@@ -171,6 +171,10 @@ public class GameLoop {
         if (needed == 3) {
             printer.printMessage("Which card do you want?");
             wanted = cardTypeNamed(nextLineOrEmpty());
+            if (wanted.isEmpty()) {
+                printer.printMessage("No such card");
+                return;
+            }
         }
         offerNopes();
         Optional<Card> stolen = needed == 3
