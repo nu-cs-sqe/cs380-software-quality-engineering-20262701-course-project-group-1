@@ -57,6 +57,16 @@ class GameLoopTest {
         }
     }
 
+    private static void setUpCats(GameManager manager, int tacocats) {
+        for (Player player : manager.getPlayers()) {
+            removeAllOfType(player, CardType.Nope);
+            removeAllOfType(player, CardType.Tacocat);
+        }
+        for (int i = 0; i < tacocats; i++) {
+            manager.getCurrentPlayer().addCard(new Card(CardType.Tacocat));
+        }
+    }
+
     private static void runTurnsWithInput(
             GameManager manager, ByteArrayOutputStream out, String turnInput) {
         GameLoop loop = loopWithInput(manager, out, turnInput);
@@ -550,6 +560,155 @@ class GameLoopTest {
         assertTrue(outputOf(out).contains("Cannot play that card now"));
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, countType(a.getHand(), CardType.Nope));
+    }
+
+    @Test
+    void run_playCatPair_stealsFromTarget() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        removeAllOfType(a, CardType.Tacocat);
+        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.Tacocat));
+        int index = indexOfType(a, CardType.Tacocat);
+        final int bSizeBefore = b.getHand().size();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nB\nq\n");
+
+        assertTrue(outputOf(out).contains("Stole: "));
+        assertEquals(bSizeBefore - 1, b.getHand().size());
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void run_playCatTriple_takesNamedCard() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 3);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        final int defusesBefore = countType(a.getHand(), CardType.Defuse);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n3\nB\nDefuse\nq\n");
+
+        assertTrue(outputOf(out).contains("Stole: Defuse"));
+        assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));
+    }
+
+    @Test
+    void run_playCatTriple_targetLacksCard_printsNothingToSteal() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 3);
+        Player a = manager.getCurrentPlayer();
+        removeAllOfType(manager.getPlayers().get(1), CardType.Attack);
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n3\nB\nAttack\nq\n");
+
+        assertTrue(outputOf(out).contains("Nothing to steal"));
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
+    }
+
+    @Test
+    void run_playCatPair_onlyOneCat_printsNeedTwo() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 1);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nq\n");
+
+        assertTrue(outputOf(out).contains("You need 2 Tacocat cards"));
+        assertEquals(1, countType(a.getHand(), CardType.Tacocat));
+    }
+
+    @Test
+    void run_playCatPair_unknownTarget_printsPickAnother() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 2);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nZ\nq\n");
+
+        assertTrue(outputOf(out).contains("Pick another living player"));
+        assertEquals(2, countType(a.getHand(), CardType.Tacocat));
+    }
+
+    @Test
+    void run_playCatPair_targetSelf_printsPickAnother() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 2);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nA\nq\n");
+
+        assertTrue(outputOf(out).contains("Pick another living player"));
+        assertEquals(2, countType(a.getHand(), CardType.Tacocat));
+    }
+
+    @Test
+    void run_playCatTriple_unknownCard_printsNoSuchCard() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 3);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n3\nB\nBanana\nq\n");
+
+        assertTrue(outputOf(out).contains("No such card"));
+        assertEquals(3, countType(a.getHand(), CardType.Tacocat));
+    }
+
+    @Test
+    void run_playCatPair_noped_printsNoped() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 2);
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        b.addCard(new Card(CardType.Nope));
+        int index = indexOfType(a, CardType.Tacocat);
+        final int bSizeBefore = b.getHand().size();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nB\nB\nq\n");
+
+        assertTrue(outputOf(out).contains("Tacocat was Noped"));
+        assertEquals(bSizeBefore - 1, b.getHand().size());
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+    }
+
+    @Test
+    void run_playCats_invalidCount_printsInvalidInput() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 2);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n5\nq\n");
+
+        assertTrue(outputOf(out).contains("Invalid input"));
+        assertEquals(2, countType(a.getHand(), CardType.Tacocat));
     }
 
     private static void giveAllSpecialCats(Player player) {

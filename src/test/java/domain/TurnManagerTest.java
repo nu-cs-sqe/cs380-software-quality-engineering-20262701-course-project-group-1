@@ -445,6 +445,17 @@ class TurnManagerTest {
     }
 
     @Test
+    void eliminateCurrentPlayer_everyoneEliminated_stopsAfterOneRound() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(2, alwaysFirst());
+
+        turnManager.eliminateCurrentPlayer();
+        turnManager.eliminateCurrentPlayer();
+
+        assertEquals(1, turnManager.getCurrentIndex());
+    }
+
+    @Test
     void eliminateCurrentPlayer_whileOwingTwo_nextPlayerOwesOne() {
         TurnManager turnManager = new TurnManager();
         turnManager.pickStart(3, alwaysFirst());

@@ -6,6 +6,7 @@ import domain.GameManager;
 import domain.Player;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 
 /**
@@ -118,10 +119,14 @@ public class GameLoop {
         }
         String seatName = current.getName();
         CardType type = hand.get(index).getTypeofCard();
-        if (isNopeable(type)) {
-            offerNopes();
+        if (isRegularCat(type)) {
+            playCats(type);
+        } else {
+            if (isNopeable(type)) {
+                offerNopes();
+            }
+            playHandIndex(type);
         }
-        playHandIndex(type);
         pauseForHotseat(seatName);
         return true;
     }
@@ -138,6 +143,91 @@ public class GameLoop {
         if (in.hasNextLine()) {
             in.nextLine();
         }
+    }
+
+    private static boolean isRegularCat(CardType type) {
+        return type == CardType.Tacocat
+                || type == CardType.Cattermelon
+                || type == CardType.Beard_Cat
+                || type == CardType.Hairy_Potato_Cat;
+    }
+
+    private void playCats(CardType cat) {
+        printer.printMessage("Play 2 to steal a random card, or 3 to name a card:");
+        String count = nextLineOrEmpty();
+        if (!count.equals("2") && !count.equals("3")) {
+            printer.printMessage("Invalid input");
+            return;
+        }
+        int needed = Integer.parseInt(count);
+        if (countInHand(gameManager.getCurrentPlayer(), cat) < needed) {
+            printer.printMessage("You need " + needed + " " + cat + " cards");
+            return;
+        }
+        printer.printMessage("Steal from which player?");
+        Optional<Player> named = playerNamed(nextLineOrEmpty());
+        if (named.isEmpty() || named.get() == gameManager.getCurrentPlayer()
+                || !named.get().isAlive()) {
+            printer.printMessage("Pick another living player");
+            return;
+        }
+        Player target = named.get();
+        Optional<CardType> wanted = Optional.empty();
+        if (needed == 3) {
+            printer.printMessage("Which card do you want?");
+            wanted = cardTypeNamed(nextLineOrEmpty());
+            if (wanted.isEmpty()) {
+                printer.printMessage("No such card");
+                return;
+            }
+        }
+        offerNopes();
+        boolean noped = gameManager.isNoped();
+        Optional<Card> stolen = needed == 3
+                ? gameManager.playCatTriple(cat, target, wanted.get())
+                : gameManager.playCatPair(cat, target);
+        if (noped) {
+            printer.printMessage(cat + " was Noped");
+        } else if (stolen.isPresent()) {
+            printer.printMessage("Stole: " + stolen.get().getTypeofCard());
+        } else {
+            printer.printMessage("Nothing to steal");
+        }
+    }
+
+    private String nextLineOrEmpty() {
+        if (!in.hasNextLine()) {
+            return "";
+        }
+        return in.nextLine().trim();
+    }
+
+    private Optional<Player> playerNamed(String name) {
+        for (Player player : gameManager.getPlayers()) {
+            if (player.getName().equals(name)) {
+                return Optional.of(player);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<CardType> cardTypeNamed(String name) {
+        for (CardType type : CardType.values()) {
+            if (type.name().equals(name)) {
+                return Optional.of(type);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static int countInHand(Player player, CardType type) {
+        int count = 0;
+        for (Card card : player.getHand()) {
+            if (card.getTypeofCard() == type) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private static boolean isNopeable(CardType type) {
@@ -262,4 +352,6 @@ public class GameLoop {
             }
         }
     }
+
+
 }

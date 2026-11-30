@@ -20,21 +20,24 @@ Made with assistance from GenAI.
 
 ## Method 2: `public void startNewGame(List<String> playerNames)`
 
-Starting cards: 10 See_The_Future, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse + 5 non-EK cards.
+Starting cards: 10 See_The_Future, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 each of Tacocat, Cattermelon, Beard_Cat and Hairy_Potato_Cat, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse + 5 non-EK cards.
 
 ##### All-combination or each-choice: each-choice
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC2 | `startNewGame(List.of("A", "B"))` | 2 alive players named `"A"`, `"B"`; each hand is 6 cards (1 Defuse + 5 non-EK from {See_The_Future, Attack, Shuffle, Gamble_Cat, Nope}, no EK); pile has 1 EK and 4 Defuse; across hands+pile: 10 STF, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 6 Defuse, 1 EK | yes |
-| TC3 | `startNewGame(List.of("A", "B", "C", "D"))` | 4 alive players; each hand same shape as TC2; pile has 3 EK and 2 Defuse; across hands+pile: 10 STF, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 6 Defuse, 3 EK | yes |
+| TC2 | `startNewGame(List.of("A", "B"))` | 2 alive players named `"A"`, `"B"`; each hand is 6 cards (1 Defuse + 5 non-EK from {See_The_Future, Attack, Shuffle, Gamble_Cat, Nope, Tacocat, Cattermelon, Beard_Cat, Hairy_Potato_Cat}, no EK); pile has 1 EK and 4 Defuse; across hands+pile: 10 STF, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 of each regular cat, 6 Defuse, 1 EK | yes |
+| TC3 | `startNewGame(List.of("A", "B", "C", "D"))` | 4 alive players; each hand same shape as TC2; pile has 3 EK and 2 Defuse; across hands+pile: 10 STF, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 of each regular cat, 6 Defuse, 3 EK | yes |
 | TC4 | `startNewGame(List.of("A"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"` | yes |
 | TC5 | `startNewGame(List.of("A", "B", "C", "D", "E"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"` | yes |
 | TC6 | `startNewGame(List.of())` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"` | yes |
 | TC7 | `startNewGame(List.of("", "B"))` | throws `IllegalArgumentException` with message `"gameManager.playerName.blank"` | yes |
 | TC34 | `startNewGame(List.of("A", "B"))` again after `"A"` played Attack | `getDiscardPile()` is empty; `getTurnsRemaining()` is `1` | yes |
 | TC107 | startNewGame(List.of("A", "B")) | draw pile has exactly one each of Special_Cat_1, Special_Cat_2, Special_Cat_3, Special_Cat_4; no hand has any special cat | yes |
-| TC108 | startNewGame(List.of("A", "B", "C", "D")) | draw pile has 4 special cats; no hand has any special cat | yes |
+| TC108 | startNewGame(List.of("A", "B", "C", "D")) | draw pile has 4 special cats; no hand has any special cat | yes 
+| TC152 | `Random` always `0` (a shuffle moves the top card to the bottom), `startNewGame(List.of("A", "B"))` | `"B"`'s hand has exactly 1 Attack (the deck was shuffled before dealing) | yes |
+| TC153 | `Random` always `0`, `startNewGame(List.of("A", "B"))` | the bottom card of the draw pile is Attack, not a special cat (the deck was shuffled after the Exploding Kittens and special cats were added) | yes |
+| TC154 | `startNewGame(List.of("A", "B"))`, then `startNewGame(List.of("C", "D", "E"))` | `getPlayers()` names are `["C", "D", "E"]` (the old players are cleared) | yes |
 
 ---
 
@@ -143,12 +146,13 @@ Starting cards: 10 See_The_Future, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 6 
 |-------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
 | TC41 | `playSeeTheFuture()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"`                                                                                                                  | yes          |
 | TC42 | 3 players, current player `"A"` has no See the Future (all 5 removed), `playSeeTheFuture()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, draw pile and discard pile unchanged                                                                  | yes          |
-| TC43 | 2 players, `"A"` holds 5 See the Future, `playSeeTheFuture()` | returns the top 3 cards of the draw pile, top first; draw pile unchanged (same 27 cards, same order); See the Future is the last card of the discard pile; `"A"` holds 4 See the Future | yes          |
-| TC44 | 4 players, `Random` always `bound - 1` (`"D"` starts), draw pile has 17 cards (13 plus the 4 special cats), `playSeeTheFuture()` | returns the top 3 of the 17 cards; current player is still `"D"`; turns remaining is still `1`                                                                                          | yes          |
+| TC43 | 2 players, `"A"` holds 5 See the Future, `playSeeTheFuture()` | returns the top 3 cards of the draw pile, top first; draw pile unchanged (same 43 cards, same order); See the Future is the last card of the discard pile; `"A"` holds 4 See the Future | yes          |
+| TC44 | 4 players, `Random` always `bound - 1` (`"D"` starts), draw pile has 33 cards (29 plus the 4 special cats), `playSeeTheFuture()` | returns the top 3 of the 33 cards; current player is still `"D"`; turns remaining is still `1`                                                                                          | yes          |
 | TC45 | 2 players, `"A"` attacks `"B"`, `"B"` plays See the Future | current player is still `"B"`; turns remaining is still `2`                                                                                                                             | yes          |
 | TC46 | 2 players, `"A"` plays See the Future, then `.clear()` on the returned list | later `getDrawPile()` unchanged                                                                                                                                                         | yes          |
 | TC47 | draw pile has fewer than 3 cards, `playSeeTheFuture()` | CAN'T SET: no way to draw from the pile through `GameManager` yet; add once a draw method exists (expected: returns all remaining cards)                                                | no           |
 | TC128 | 2 players, `"A"` holds See the Future, `"B"` plays a Nope, then `playSeeTheFuture()` | returns an empty list; See the Future is on the discard pile; `isNoped()` is `false`                                                                                                    | yes          |
+| TC155 | 2 players, `"B"` Nopes `"A"`'s See the Future, then add a card to the returned list | no exception; the list now has 1 card (a Noped See the Future still returns a list the caller can change, like TC46) | yes |
 
 ---
 
@@ -302,3 +306,48 @@ Returns whether the action about to happen has been stopped by a Nope.
 | TC123 | 2 players, right after `startNewGame` | `false` | yes          |
 | TC124 | 2 players, `"B"` plays a Nope, then `startNewGame` again | `false` (a new game clears the flag) | yes          |
 | — | after one Nope / after a Nope on a Nope | see TC118 / TC120 | —            |
+
+
+---
+
+## Method 20: `public Optional<Card> playCatPair(CardType cat, Player target)`
+
+The current player plays two matching regular cat cards (`Tacocat`, `Cattermelon`, `Beard_Cat` or `Hairy_Potato_Cat`) to steal a random card from another living player. Both cats go to the discard pile. The stolen card is picked with `random.nextInt(target hand size)` and moves into the current player's hand. Returns the stolen card, or empty if the target has no cards or the pair was Noped. The special cats are only for the alternate win and cannot be played as a pair.
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC130 | `playCatPair(Tacocat, player)` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes          |
+| TC131 | 2 players, `"A"` holds 2 Attack, `playCatPair(Attack, B)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"`; hands unchanged | yes          |
+| TC132 | 2 players, `"A"` holds 2 `Special_Cat_1`, `playCatPair(Special_Cat_1, B)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"` (special cats are only for the alternate win); hands unchanged | yes          |
+| TC133 | 2 players, `"A"` holds 1 Tacocat, `playCatPair(Tacocat, B)` | throws `IllegalStateException` with message `"gameManager.catPair.needTwo"`; hands and discard pile unchanged | yes          |
+| TC134 | 2 players, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, A)` | throws `IllegalArgumentException` with message `"gameManager.cat.targetSelf"`; hands unchanged | yes          |
+| TC135 | 3 players, `"B"` eliminated earlier, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | throws `IllegalStateException` with message `"gameManager.cat.targetEliminated"`; hands unchanged | yes          |
+| TC136 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds 2 Tacocat, `playCatPair(Tacocat, A)` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; hands unchanged | yes          |
+| TC137 | 2 players, `Random` always `0`, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns `"B"`'s first card; that card moved to `"A"`'s hand; `"B"` has one fewer card; both Tacocats on the discard pile; current player is still `"A"`; turns remaining `1` | yes          |
+| TC138 | 2 players, `Random` always `bound - 1`, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns `"B"`'s last card; that card moved to `"A"`'s hand | yes          |
+| TC139 | 2 players, `"A"` holds 3 Tacocat, `playCatPair(Tacocat, B)` | exactly 2 Tacocats on the discard pile; 1 still in `"A"`'s hand | yes          |
+| TC140 | 2 players, `"B"`'s hand is empty, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns empty; both Tacocats on the discard pile; `"A"` gets no card | yes          |
+| TC141 | 2 players, `"A"` holds 2 Tacocat, `"B"` plays a Nope, then `playCatPair(Tacocat, B)` | returns empty; both Tacocats on the discard pile; `"B"`'s hand unchanged; `isNoped()` is `false` | yes          |
+| TC142 | 2 players, `"A"` holds 2 Tacocat, `"B"` plays a Nope, `"A"` plays a Nope back, then `playCatPair(Tacocat, B)` | the steal happens: `"B"` has one fewer card; `isNoped()` is `false` | yes          |
+
+---
+
+## Method 21: `public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted)`
+
+The current player plays three matching regular cat cards and names a card type they want from another living player. If the target holds that type, one card of it moves to the current player's hand. If not, nothing is taken. All three cats go to the discard pile. Returns the card taken, or empty if the target had none or the triple was Noped. Uses the same checks as `playCatPair` for the game state, the cat type and the target (see TC130–TC136).
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC143 | `playCatTriple(Tacocat, player, Defuse)` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes          |
+| TC144 | 2 players, `"A"` holds 3 Attack, `playCatTriple(Attack, B, Defuse)` | throws `IllegalArgumentException` with message `"gameManager.cat.notACat"`; hands unchanged | yes          |
+| TC145 | 2 players, `"A"` holds 2 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | throws `IllegalStateException` with message `"gameManager.catTriple.needThree"`; hands and discard pile unchanged | yes          |
+| TC146 | 2 players, `"A"` holds 3 Tacocat, `playCatTriple(Tacocat, A, Defuse)` | throws `IllegalArgumentException` with message `"gameManager.cat.targetSelf"`; hands unchanged | yes          |
+| TC147 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds a Defuse, `playCatTriple(Tacocat, B, Defuse)` | returns a Defuse; it moved from `"B"`'s hand to `"A"`'s; all three Tacocats on the discard pile; current player is still `"A"` | yes          |
+| TC148 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds 2 Defuse, `playCatTriple(Tacocat, B, Defuse)` | exactly one Defuse taken; `"B"` still holds one | yes          |
+| TC149 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds no Attack, `playCatTriple(Tacocat, B, Attack)` | returns empty; all three Tacocats on the discard pile; `"B"`'s hand unchanged | yes          |
+| TC150 | 2 players, `"A"` holds 4 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | exactly 3 Tacocats on the discard pile; 1 still in `"A"`'s hand | yes          |
+| TC151 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds a Defuse and plays a Nope, then `playCatTriple(Tacocat, B, Defuse)` | returns empty; all three Tacocats on the discard pile; `"B"` still holds the Defuse; `isNoped()` is `false` | yes          |

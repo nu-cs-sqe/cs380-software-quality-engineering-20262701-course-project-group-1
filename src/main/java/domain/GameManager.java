@@ -2,6 +2,7 @@ package domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 
 /**
@@ -24,6 +25,7 @@ public class GameManager {
     private static final int SHUFFLE_SUPPLY = 5;
     private static final int GAMBLE_CAT_SUPPLY = 4;
     private static final int NOPE_SUPPLY = 4;
+    private static final int CAT_SUPPLY = 4;
     private static final int SEE_THE_FUTURE_COUNT = 3;
     private static final int GAMBLE_CHOICES = 2;
     private static final List<CardType> SPECIAL_CATS = List.of(
@@ -35,6 +37,18 @@ public class GameManager {
     private static final int FINAL_TWO = 2;
     private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
     private static final String NOPE_ELIMINATED = "gameManager.nope.eliminated";
+    private static final String NOT_A_CAT = "gameManager.cat.notACat";
+    private static final String NEED_TWO_CATS = "gameManager.catPair.needTwo";
+    private static final int PAIR = 2;
+    private static final String NEED_THREE_CATS = "gameManager.catTriple.needThree";
+    private static final int TRIPLE = 3;
+    private static final String TARGET_SELF = "gameManager.cat.targetSelf";
+    private static final String TARGET_ELIMINATED = "gameManager.cat.targetEliminated";
+    private static final List<CardType> REGULAR_CATS = List.of(
+            CardType.Tacocat,
+            CardType.Cattermelon,
+            CardType.Beard_Cat,
+            CardType.Hairy_Potato_Cat);
 
     private final List<Player> players = new ArrayList<>();
     private final List<Card> discardPile = new ArrayList<>();
@@ -328,6 +342,55 @@ public class GameManager {
         return noped;
     }
 
+    /**
+     * Plays two matching regular cats to steal a random card from another living player.
+     *
+     * @param cat the cat type to play
+     * @param target the player to steal from
+     * @return the stolen card, or empty if nothing was stolen
+     * @throws IllegalStateException if the game has not started
+     */
+    public Optional<Card> playCatPair(CardType cat, Player target) {
+        requireCatPlay(cat, target, PAIR, NEED_TWO_CATS);
+        Player current = getCurrentPlayer();
+        discardCats(current, cat, PAIR);
+        if (!consumeNope()) {
+            return Optional.empty();
+        }
+        List<Card> targetHand = target.getHand();
+        if (targetHand.isEmpty()) {
+            return Optional.empty();
+        }
+        Card picked = targetHand.get(random.nextInt(targetHand.size()));
+        Card stolen = target.removeCardOfType(picked.getTypeofCard());
+        current.addCard(stolen);
+        return Optional.of(stolen);
+    }
+
+    /**
+     * Plays three matching regular cats to take a named card type from another living player.
+     *
+     * @param cat the cat type to play
+     * @param target the player to take from
+     * @param wanted the card type asked for
+     * @return the card taken, or empty if the target had none
+     * @throws IllegalStateException if the game has not started
+     */
+    public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted) {
+        requireCatPlay(cat, target, TRIPLE, NEED_THREE_CATS);
+        Player current = getCurrentPlayer();
+        discardCats(current, cat, TRIPLE);
+        if (!consumeNope()) {
+            return Optional.empty();
+        }
+        if (!target.hasCard(wanted)) {
+            return Optional.empty();
+        }
+        Card taken = target.removeCardOfType(wanted);
+        current.addCard(taken);
+        return Optional.of(taken);
+    }
+
     private static void validatePlayerNames(List<String> playerNames) {
         if (playerNames.size() < GameRules.MIN_PLAYERS
                 || playerNames.size() > GameRules.MAX_PLAYERS) {
@@ -385,6 +448,9 @@ public class GameManager {
         addCopies(cards, CardType.Shuffle, SHUFFLE_SUPPLY);
         addCopies(cards, CardType.Gamble_Cat, GAMBLE_CAT_SUPPLY);
         addCopies(cards, CardType.Nope, NOPE_SUPPLY);
+        for (CardType cat : REGULAR_CATS) {
+            addCopies(cards, cat, CAT_SUPPLY);
+        }
         addCopies(cards, CardType.Defuse, TOTAL_DEFUSES);
         return cards;
     }
@@ -394,6 +460,49 @@ public class GameManager {
         if (players.isEmpty()) {
             throw new IllegalStateException(NOT_STARTED);
         }
+    }
+
+    private void discardCats(Player player, CardType cat, int count) {
+        for (int i = 0; i < count; i++) {
+            discardPile.add(player.removeCardOfType(cat));
+        }
+    }
+
+    private void requireCatPlay(CardType cat, Player target, int needed, String notEnough) {
+        requireStarted();
+        if (turnManager.isMidDraw()) {
+            throw new IllegalStateException(MUST_FINISH_DRAWING);
+        }
+        requireRegularCat(cat);
+        requireCats(getCurrentPlayer(), cat, needed, notEnough);
+        if (target == getCurrentPlayer()) {
+            throw new IllegalArgumentException(TARGET_SELF);
+        }
+        if (!target.isAlive()) {
+            throw new IllegalStateException(TARGET_ELIMINATED);
+        }
+    }
+
+    private static void requireRegularCat(CardType cat) {
+        if (!REGULAR_CATS.contains(cat)) {
+            throw new IllegalArgumentException(NOT_A_CAT);
+        }
+    }
+
+    private static void requireCats(Player player, CardType cat, int needed, String message) {
+        if (countOf(player, cat) < needed) {
+            throw new IllegalStateException(message);
+        }
+    }
+
+    private static int countOf(Player player, CardType type) {
+        int count = 0;
+        for (Card card : player.getHand()) {
+            if (card.getTypeofCard() == type) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private List<Player> alivePlayers() {
@@ -416,6 +525,10 @@ public class GameManager {
             throw new IllegalStateException(NOT_IN_HAND);
         }
         discardPile.add(current.removeCardOfType(type));
+        return consumeNope();
+    }
+
+    private boolean consumeNope() {
         boolean takesEffect = !noped;
         noped = false;
         return takesEffect;
