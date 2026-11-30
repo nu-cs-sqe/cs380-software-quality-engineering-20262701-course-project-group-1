@@ -351,3 +351,37 @@ The current player plays three matching regular cat cards and names a card type 
 | TC149 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds no Attack, `playCatTriple(Tacocat, B, Attack)` | returns empty; all three Tacocats on the discard pile; `"B"`'s hand unchanged | yes          |
 | TC150 | 2 players, `"A"` holds 4 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | exactly 3 Tacocats on the discard pile; 1 still in `"A"`'s hand | yes          |
 | TC151 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds a Defuse and plays a Nope, then `playCatTriple(Tacocat, B, Defuse)` | returns empty; all three Tacocats on the discard pile; `"B"` still holds the Defuse; `isNoped()` is `false` | yes          |
+
+---
+
+## Method 22: `public void playSkip()`
+
+Plays a Skip from the current player's hand. The Skip goes to the discard pile and **one owed turn ends without drawing** (same turn-end path as a lucky Gamble Cat: `turnManager.endTurn()`). If the player still owes turns (e.g. under Attack), they stay current with one fewer turn; otherwise the next **living** player becomes current. A Noped Skip is discarded but has no turn effect. Rejected between the two draws of an unlucky Gamble Cat (`mustFinishDrawing`).
+
+Deck supply (to match base Exploding Kittens / the example repo): **4 Skip** cards in `startingCards()`, so they can appear in starting hands like Attack/Shuffle. When Skip is wired into dealing, update Method 2 (`startNewGame`) counts accordingly (hands may include Skip; across hands+pile: 4 Skip).
+
+##### Steps 1–3 (intermediate)
+
+| Step | Input / partition | Output / effect |
+|------|-------------------|-----------------|
+| Step 1 | current player holds Skip; game started | Skip discarded; one owed turn ended; no draw |
+| Step 2 | game state | void / `IllegalStateException` |
+| Step 3 | not started; no Skip; normal turn (owe 1); under Attack (owe 2); wrap last seat; next seat dead; 2 Skips in hand; Noped / Nope-on-Nope; mid unlucky draw; unlucky extra-draw set but not yet mid-draw | see Step 4 |
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC156 | `playSkip()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | no |
+| TC157 | 3 players, current player `"A"` has no Skip, `playSkip()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, discard pile and current player unchanged | no |
+| TC158 | 2 players, `"A"` holds 1 Skip, `playSkip()` | Skip removed from `"A"`'s hand and is the last card of the discard pile; current player is `"B"`; turns remaining is `1`; draw pile unchanged | no |
+| TC159 | 4 players, `Random` always `0` (`"A"` starts), `"A"` holds 1 Skip, `playSkip()` | current player is `"B"` (next seat, not `"C"` or `"D"`); turns remaining is `1`; draw pile unchanged | no |
+| TC160 | 4 players, `Random` always `bound - 1` (`"D"` starts), `"D"` holds 1 Skip, `playSkip()` | current player is `"A"` (wraps from last seat); turns remaining is `1` | no |
+| TC161 | 3 players, `"A"` holds 2 Skips, `playSkip()` | exactly one Skip removed; one still in `"A"`'s hand; one Skip on the discard pile | no |
+| TC162 | 2 players, `"A"` attacks `"B"`, `"B"` holds Skip, `playSkip()` | current player is still `"B"`; turns remaining is `1` (cancels one owed turn; no draw) | no |
+| TC163 | 2 players, `"A"` attacks `"B"`, `"B"` plays Skip then Skip again | after first Skip: still `"B"`, turns remaining `1`; after second Skip: current player is `"A"`; turns remaining `1` | no |
+| TC164 | 3 players, `"B"` eliminated earlier by drawing an Exploding Kitten with no Defuse, back to `"A"`, `"A"` holds Skip, `playSkip()` | current player is `"C"` (skips dead `"B"`); draw pile unchanged | no |
+| TC165 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Skip, `playSkip()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Skip still in hand; still `"B"` | no |
+| TC166 | 2 players, `"B"` unlucky Gamble Cat (extra draw set, no draw yet), `"B"` holds Skip, `playSkip()` | Skip on discard pile; extra-draw / mid-draw cleared; turn ends like a normal Skip (current player is `"A"`; turns remaining `1`); draw pile unchanged | no |
+| TC167 | 2 players, `"A"` holds Skip, `"B"` plays a Nope, then `playSkip()` | Skip is on the discard pile and not in `"A"`'s hand; current player is still `"A"`; turns remaining is `1`; `isNoped()` is `false` | no |
+| TC168 | 2 players, `"A"` holds Skip, `"B"` plays a Nope, `"A"` plays a Nope back, then `playSkip()` | the Skip happens: current player is `"B"`; turns remaining is `1`; `isNoped()` is `false` | no |
