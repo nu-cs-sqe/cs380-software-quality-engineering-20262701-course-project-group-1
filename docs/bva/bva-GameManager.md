@@ -374,7 +374,7 @@ Deck supply (to match base Exploding Kittens / the example repo): **4 Skip** car
 |-------------|-------------------|-----------------|--------------|
 | TC156 | `playSkip()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes |
 | TC157 | 3 players, current player `"A"` has no Skip, `playSkip()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, discard pile and current player unchanged | yes |
-| TC158 | 2 players, `"A"` holds 1 Skip, `playSkip()` | Skip removed from `"A"`'s hand and is the last card of the discard pile; current player is `"B"`; turns remaining is `1`; draw pile unchanged | no |
+| TC158 | 2 players, `"A"` holds 1 Skip, `playSkip()` | Skip removed from `"A"`'s hand and is the last card of the discard pile; current player is `"B"`; turns remaining is `1`; draw pile unchanged | yes |
 | TC159 | 4 players, `Random` always `0` (`"A"` starts), `"A"` holds 1 Skip, `playSkip()` | current player is `"B"` (next seat, not `"C"` or `"D"`); turns remaining is `1`; draw pile unchanged | no |
 | TC160 | 4 players, `Random` always `bound - 1` (`"D"` starts), `"D"` holds 1 Skip, `playSkip()` | current player is `"A"` (wraps from last seat); turns remaining is `1` | no |
 | TC161 | 3 players, `"A"` holds 2 Skips, `playSkip()` | exactly one Skip removed; one still in `"A"`'s hand; one Skip on the discard pile | no |

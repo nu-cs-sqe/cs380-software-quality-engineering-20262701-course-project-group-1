@@ -2100,4 +2100,23 @@ class GameManagerTest {
         assertEquals(handBefore, manager.getCurrentPlayer().getHand());
         assertEquals(discardBefore, manager.getDiscardPile());
     }
+
+    @Test
+    void playSkip_twoPlayers_skipDiscardedAndTurnPassesWithoutDrawing() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Card skip = new Card(CardType.Skip);
+        manager.getCurrentPlayer().addCard(skip);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playSkip();
+
+        Player a = manager.getPlayers().get(0);
+        assertEquals(0, countType(a.getHand(), CardType.Skip));
+        List<Card> discard = manager.getDiscardPile();
+        assertSame(skip, discard.get(discard.size() - 1));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
 }

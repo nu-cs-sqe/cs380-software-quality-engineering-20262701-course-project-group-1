@@ -129,7 +129,9 @@ public class GameManager {
      *     Skip card
      */
     public void playSkip() {
-        playFromHand(CardType.Skip);
+        if (playFromHand(CardType.Skip)) {
+            turnManager.endTurn();
+        }
     }
 
     /**
