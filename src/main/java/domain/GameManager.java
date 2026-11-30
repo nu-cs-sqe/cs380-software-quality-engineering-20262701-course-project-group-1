@@ -130,6 +130,7 @@ public class GameManager {
      */
     public void playSkip() {
         if (playFromHand(CardType.Skip)) {
+            turnManager.cancelExtraDraw();
             turnManager.endTurn();
         }
     }

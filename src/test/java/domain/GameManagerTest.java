@@ -2227,4 +2227,25 @@ class GameManagerTest {
         assertSame(b, manager.getCurrentPlayer());
         assertEquals(1, countType(b.getHand(), CardType.Skip));
     }
+
+    @Test
+    void playSkip_afterUnluckyBeforeDrawing_cancelsExtraDrawAndEndsTurn() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.Gamble_Cat));
+        Card skip = new Card(CardType.Skip);
+        b.addCard(skip);
+        manager.playGambleCat();
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playSkip();
+
+        List<Card> discard = manager.getDiscardPile();
+        assertSame(skip, discard.get(discard.size() - 1));
+        assertEquals(0, countType(b.getHand(), CardType.Skip));
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
 }
