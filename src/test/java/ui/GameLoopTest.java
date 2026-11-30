@@ -677,6 +677,25 @@ class GameLoopTest {
         assertEquals(3, countType(a.getHand(), CardType.Tacocat));
     }
 
+    @Test
+    void run_playCatPair_noped_printsNoped() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 2);
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        b.addCard(new Card(CardType.Nope));
+        int index = indexOfType(a, CardType.Tacocat);
+        final int bSizeBefore = b.getHand().size();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nB\nB\nq\n");
+
+        assertTrue(outputOf(out).contains("Tacocat was Noped"));
+        assertEquals(bSizeBefore - 1, b.getHand().size());
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));

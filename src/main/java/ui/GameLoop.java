@@ -180,7 +180,9 @@ public class GameLoop {
         Optional<Card> stolen = needed == 3
                 ? gameManager.playCatTriple(cat, target, wanted.get())
                 : gameManager.playCatPair(cat, target);
-        if (stolen.isPresent()) {
+        if (noped) {
+            printer.printMessage(cat + " was Noped");
+        } else if (stolen.isPresent()) {
             printer.printMessage("Stole: " + stolen.get().getTypeofCard());
         } else {
             printer.printMessage("Nothing to steal");
@@ -243,6 +245,8 @@ public class GameLoop {
             playNopeFor(name);
         }
     }
+
+    boolean noped = gameManager.isNoped();
 
     private boolean someoneHoldsNope() {
         for (Player player : gameManager.getPlayers()) {
