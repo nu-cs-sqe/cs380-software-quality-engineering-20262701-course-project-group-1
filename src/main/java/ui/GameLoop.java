@@ -154,11 +154,18 @@ public class GameLoop {
 
     private void playCats(CardType cat) {
         printer.printMessage("Play 2 to steal a random card, or 3 to name a card:");
-        nextLineOrEmpty();
+        int needed = Integer.parseInt(nextLineOrEmpty());
         printer.printMessage("Steal from which player?");
         Player target = playerNamed(nextLineOrEmpty()).get();
+        Optional<CardType> wanted = Optional.empty();
+        if (needed == 3) {
+            printer.printMessage("Which card do you want?");
+            wanted = cardTypeNamed(nextLineOrEmpty());
+        }
         offerNopes();
-        Optional<Card> stolen = gameManager.playCatPair(cat, target);
+        Optional<Card> stolen = needed == 3
+                ? gameManager.playCatTriple(cat, target, wanted.get())
+                : gameManager.playCatPair(cat, target);
         printer.printMessage("Stole: " + stolen.get().getTypeofCard());
     }
 
@@ -173,6 +180,15 @@ public class GameLoop {
         for (Player player : gameManager.getPlayers()) {
             if (player.getName().equals(name)) {
                 return Optional.of(player);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private static Optional<CardType> cardTypeNamed(String name) {
+        for (CardType type : CardType.values()) {
+            if (type.name().equals(name)) {
+                return Optional.of(type);
             }
         }
         return Optional.empty();
@@ -300,4 +316,6 @@ public class GameLoop {
             }
         }
     }
+
+
 }

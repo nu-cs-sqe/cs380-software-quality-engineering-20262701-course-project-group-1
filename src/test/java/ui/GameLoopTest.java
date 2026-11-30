@@ -57,6 +57,16 @@ class GameLoopTest {
         }
     }
 
+    private static void setUpCats(GameManager manager, int tacocats) {
+        for (Player player : manager.getPlayers()) {
+            removeAllOfType(player, CardType.Nope);
+            removeAllOfType(player, CardType.Tacocat);
+        }
+        for (int i = 0; i < tacocats; i++) {
+            manager.getCurrentPlayer().addCard(new Card(CardType.Tacocat));
+        }
+    }
+
     private static void runTurnsWithInput(
             GameManager manager, ByteArrayOutputStream out, String turnInput) {
         GameLoop loop = loopWithInput(manager, out, turnInput);
@@ -573,6 +583,22 @@ class GameLoopTest {
         assertEquals(bSizeBefore - 1, b.getHand().size());
         assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
         assertSame(a, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void run_playCatTriple_takesNamedCard() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 3);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        final int defusesBefore = countType(a.getHand(), CardType.Defuse);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n3\nB\nDefuse\nq\n");
+
+        assertTrue(outputOf(out).contains("Stole: Defuse"));
+        assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));
     }
 
     private static void giveAllSpecialCats(Player player) {
