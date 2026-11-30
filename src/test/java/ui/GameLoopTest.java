@@ -601,6 +601,22 @@ class GameLoopTest {
         assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));
     }
 
+    @Test
+    void run_playCatTriple_targetLacksCard_printsNothingToSteal() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 3);
+        Player a = manager.getCurrentPlayer();
+        removeAllOfType(manager.getPlayers().get(1), CardType.Attack);
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n3\nB\nAttack\nq\n");
+
+        assertTrue(outputOf(out).contains("Nothing to steal"));
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));

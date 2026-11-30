@@ -166,7 +166,11 @@ public class GameLoop {
         Optional<Card> stolen = needed == 3
                 ? gameManager.playCatTriple(cat, target, wanted.get())
                 : gameManager.playCatPair(cat, target);
-        printer.printMessage("Stole: " + stolen.get().getTypeofCard());
+        if (stolen.isPresent()) {
+            printer.printMessage("Stole: " + stolen.get().getTypeofCard());
+        } else {
+            printer.printMessage("Nothing to steal");
+        }
     }
 
     private String nextLineOrEmpty() {
