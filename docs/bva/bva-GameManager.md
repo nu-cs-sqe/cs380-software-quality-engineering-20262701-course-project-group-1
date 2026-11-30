@@ -34,7 +34,10 @@ Starting cards: 10 See_The_Future, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 
 | TC7 | `startNewGame(List.of("", "B"))` | throws `IllegalArgumentException` with message `"gameManager.playerName.blank"` | yes |
 | TC34 | `startNewGame(List.of("A", "B"))` again after `"A"` played Attack | `getDiscardPile()` is empty; `getTurnsRemaining()` is `1` | yes |
 | TC107 | startNewGame(List.of("A", "B")) | draw pile has exactly one each of Special_Cat_1, Special_Cat_2, Special_Cat_3, Special_Cat_4; no hand has any special cat | yes |
-| TC108 | startNewGame(List.of("A", "B", "C", "D")) | draw pile has 4 special cats; no hand has any special cat | yes |
+| TC108 | startNewGame(List.of("A", "B", "C", "D")) | draw pile has 4 special cats; no hand has any special cat | yes 
+| TC152 | `Random` always `0` (a shuffle moves the top card to the bottom), `startNewGame(List.of("A", "B"))` | `"B"`'s hand has exactly 1 Attack (the deck was shuffled before dealing) | yes |
+| TC153 | `Random` always `0`, `startNewGame(List.of("A", "B"))` | the bottom card of the draw pile is Attack, not a special cat (the deck was shuffled after the Exploding Kittens and special cats were added) | yes |
+| TC154 | `startNewGame(List.of("A", "B"))`, then `startNewGame(List.of("C", "D", "E"))` | `getPlayers()` names are `["C", "D", "E"]` (the old players are cleared) | yes |
 
 ---
 
@@ -149,6 +152,7 @@ Starting cards: 10 See_The_Future, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 
 | TC46 | 2 players, `"A"` plays See the Future, then `.clear()` on the returned list | later `getDrawPile()` unchanged                                                                                                                                                         | yes          |
 | TC47 | draw pile has fewer than 3 cards, `playSeeTheFuture()` | CAN'T SET: no way to draw from the pile through `GameManager` yet; add once a draw method exists (expected: returns all remaining cards)                                                | no           |
 | TC128 | 2 players, `"A"` holds See the Future, `"B"` plays a Nope, then `playSeeTheFuture()` | returns an empty list; See the Future is on the discard pile; `isNoped()` is `false`                                                                                                    | yes          |
+| TC155 | 2 players, `"B"` Nopes `"A"`'s See the Future, then add a card to the returned list | no exception; the list now has 1 card (a Noped See the Future still returns a list the caller can change, like TC46) | yes |
 
 ---
 

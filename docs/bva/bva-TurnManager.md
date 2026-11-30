@@ -127,3 +127,4 @@ Called by `GameManager` when the current player explodes. Their seat is skipped 
 | TC41 | 3 players, index `0`, owes 1, `eliminateCurrentPlayer()` | `getCurrentIndex()` is `1`; `getTurnsRemaining()` is `1` | yes |
 | TC42 | 3 players, index `1` owes 2 from an attack, `eliminateCurrentPlayer()` | `getCurrentIndex()` is `2`; `getTurnsRemaining()` is `1` (owed turns don't carry over) | yes |
 | TC43 | 3 players, index `1` owes 2 from an attack, `eliminateCurrentPlayer()`, then `attackNextPlayer()` | `getCurrentIndex()` is `0`; `getTurnsRemaining()` is `2` (the attack ended with the eliminated player) | yes |
+| TC48 | 2 players, index `0`, `eliminateCurrentPlayer()` twice (everyone eliminated) | `getCurrentIndex()` is `1` (the search for a living seat stops after one full round) | yes |

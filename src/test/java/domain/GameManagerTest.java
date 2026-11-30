@@ -1283,6 +1283,36 @@ class GameManagerTest {
     }
 
     @Test
+    void startNewGame_randomFirst_deckShuffledBeforeDealing() {
+        GameManager manager = new GameManager(alwaysFirst());
+
+        manager.startNewGame(List.of("A", "B"));
+
+        Player b = manager.getPlayers().get(1);
+        assertEquals(1, countType(b.getHand(), CardType.Attack));
+    }
+
+    @Test
+    void startNewGame_randomFirst_deckShuffledAfterAddingKittensAndSpecialCats() {
+        GameManager manager = new GameManager(alwaysFirst());
+
+        manager.startNewGame(List.of("A", "B"));
+
+        List<Card> pile = manager.getDrawPile();
+        assertEquals(CardType.Attack, pile.get(pile.size() - 1).getTypeofCard());
+    }
+
+    @Test
+    void startNewGame_again_replacesPlayers() {
+        GameManager manager = new GameManager();
+        manager.startNewGame(List.of("A", "B"));
+
+        manager.startNewGame(List.of("C", "D", "E"));
+
+        assertEquals(List.of("C", "D", "E"), namesOf(manager.getPlayers()));
+    }
+
+    @Test
     void playSpecialCatSet_twoPlayersAllFourCats_opponentEliminatedAndCurrentWins() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
@@ -1598,6 +1628,22 @@ class GameManagerTest {
         assertEquals(pileBefore, manager.getDrawPile());
         assertEquals(1, countType(manager.getDiscardPile(), CardType.See_The_Future));
         assertFalse(manager.isNoped());
+    }
+
+    @Test
+    void playSeeTheFuture_noped_returnedListCanBeChanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.See_The_Future));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+
+        List<Card> seen = manager.playSeeTheFuture();
+        seen.add(new Card(CardType.Defuse));
+
+        assertEquals(1, seen.size());
     }
 
     @Test
