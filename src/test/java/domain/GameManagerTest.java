@@ -2194,4 +2194,18 @@ class GameManagerTest {
         assertEquals("A", manager.getCurrentPlayer().getName());
         assertEquals(1, manager.getTurnsRemaining());
     }
+
+    @Test
+    void playSkip_skipsEliminatedNextPlayer() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        eliminateSecondPlayerThroughPlay(manager);
+        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playSkip();
+
+        assertEquals("C", manager.getCurrentPlayer().getName());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
 }

@@ -380,7 +380,7 @@ Deck supply (to match base Exploding Kittens / the example repo): **4 Skip** car
 | TC161 | 3 players, `"A"` holds 2 Skips, `playSkip()` | exactly one Skip removed; one still in `"A"`'s hand; one Skip on the discard pile | yes |
 | TC162 | 2 players, `"A"` attacks `"B"`, `"B"` holds Skip, `playSkip()` | current player is still `"B"`; turns remaining is `1` (cancels one owed turn; no draw) | yes |
 | TC163 | 2 players, `"A"` attacks `"B"`, `"B"` plays Skip then Skip again | after first Skip: still `"B"`, turns remaining `1`; after second Skip: current player is `"A"`; turns remaining `1` | yes |
-| TC164 | 3 players, `"B"` eliminated earlier by drawing an Exploding Kitten with no Defuse, back to `"A"`, `"A"` holds Skip, `playSkip()` | current player is `"C"` (skips dead `"B"`); draw pile unchanged | no |
+| TC164 | 3 players, `"B"` eliminated earlier by drawing an Exploding Kitten with no Defuse, back to `"A"`, `"A"` holds Skip, `playSkip()` | current player is `"C"` (skips dead `"B"`); draw pile unchanged | yes |
 | TC165 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Skip, `playSkip()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Skip still in hand; still `"B"` | no |
 | TC166 | 2 players, `"B"` unlucky Gamble Cat (extra draw set, no draw yet), `"B"` holds Skip, `playSkip()` | Skip on discard pile; extra-draw / mid-draw cleared; turn ends like a normal Skip (current player is `"A"`; turns remaining `1`); draw pile unchanged | no |
 | TC167 | 2 players, `"A"` holds Skip, `"B"` plays a Nope, then `playSkip()` | Skip is on the discard pile and not in `"A"`'s hand; current player is still `"A"`; turns remaining is `1`; `isNoped()` is `false` | no |
