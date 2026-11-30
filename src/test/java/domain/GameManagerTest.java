@@ -2074,4 +2074,14 @@ class GameManagerTest {
         assertEquals(bDefusesBefore, countType(b.getHand(), CardType.Defuse));
         assertFalse(manager.isNoped());
     }
+
+    @Test
+    void playSkip_beforeStartNewGame_throwsIllegalStateException() {
+        GameManager manager = new GameManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playSkip);
+        assertEquals("gameManager.notStarted", ex.getMessage());
+    }
 }
