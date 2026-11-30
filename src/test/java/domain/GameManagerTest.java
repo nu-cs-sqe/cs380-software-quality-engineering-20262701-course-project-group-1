@@ -2145,4 +2145,18 @@ class GameManagerTest {
         assertEquals("A", manager.getCurrentPlayer().getName());
         assertEquals(1, manager.getTurnsRemaining());
     }
+
+    @Test
+    void playSkip_twoSkipsInHand_removesOnlyOne() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Skip));
+        a.addCard(new Card(CardType.Skip));
+
+        manager.playSkip();
+
+        assertEquals(1, countType(a.getHand(), CardType.Skip));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Skip));
+    }
 }
