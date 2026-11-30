@@ -647,6 +647,21 @@ class GameLoopTest {
         assertEquals(2, countType(a.getHand(), CardType.Tacocat));
     }
 
+    @Test
+    void run_playCatPair_targetSelf_printsPickAnother() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 2);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n2\nA\nq\n");
+
+        assertTrue(outputOf(out).contains("Pick another living player"));
+        assertEquals(2, countType(a.getHand(), CardType.Tacocat));
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));

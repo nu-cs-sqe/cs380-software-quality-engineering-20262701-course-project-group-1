@@ -161,7 +161,8 @@ public class GameLoop {
         }
         printer.printMessage("Steal from which player?");
         Optional<Player> named = playerNamed(nextLineOrEmpty());
-        if (named.isEmpty()) {
+        if (named.isEmpty() || named.get() == gameManager.getCurrentPlayer()
+                || !named.get().isAlive()) {
             printer.printMessage("Pick another living player");
             return;
         }
