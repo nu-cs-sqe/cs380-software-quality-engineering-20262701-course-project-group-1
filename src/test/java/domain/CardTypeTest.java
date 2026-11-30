@@ -22,5 +22,6 @@ class CardTypeTest {
     @Test
     void toString_regularCard_isConstantName() {
         assertEquals("See_The_Future", CardType.See_The_Future.toString());
+        assertEquals("Skip", CardType.Skip.toString());
     }
 }

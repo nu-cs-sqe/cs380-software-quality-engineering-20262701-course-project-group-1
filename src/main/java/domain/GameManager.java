@@ -129,7 +129,7 @@ public class GameManager {
      *     Skip card
      */
     public void playSkip() {
-        requireStarted();
+        playFromHand(CardType.Skip);
     }
 
     /**
