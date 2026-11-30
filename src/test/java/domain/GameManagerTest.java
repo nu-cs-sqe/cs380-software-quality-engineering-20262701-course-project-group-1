@@ -1642,7 +1642,7 @@ class GameManagerTest {
     }
 
     @Test
-    void playCatPair_notACat_throwsAndHandsUnchanged() {
+    void playCatPair_notCat_throwsAndHandsUnchanged() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
@@ -1678,7 +1678,7 @@ class GameManagerTest {
     }
 
     @Test
-    void playCatTriple_notACat_throwsAndHandsUnchanged() {
+    void playCatTriple_notCat_throwsAndHandsUnchanged() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
@@ -1720,7 +1720,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         removeAllOfType(a, CardType.Tacocat);
         a.addCard(new Card(CardType.Tacocat));
         a.addCard(new Card(CardType.Tacocat));
@@ -1773,7 +1773,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        Player a = manager.getPlayers().get(0);
+        final Player a = manager.getPlayers().get(0);
         b.addCard(new Card(CardType.Gamble_Cat));
         b.addCard(new Card(CardType.Tacocat));
         b.addCard(new Card(CardType.Tacocat));
@@ -1892,7 +1892,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         removeAllOfType(a, CardType.Tacocat);
         a.addCard(new Card(CardType.Tacocat));
         a.addCard(new Card(CardType.Tacocat));
@@ -1914,7 +1914,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         removeAllOfType(a, CardType.Tacocat);
         a.addCard(new Card(CardType.Tacocat));
         a.addCard(new Card(CardType.Tacocat));
@@ -1933,7 +1933,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         removeAllOfType(a, CardType.Tacocat);
         a.addCard(new Card(CardType.Tacocat));
         a.addCard(new Card(CardType.Tacocat));
@@ -1970,7 +1970,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         removeAllOfType(a, CardType.Tacocat);
         a.addCard(new Card(CardType.Tacocat));
         a.addCard(new Card(CardType.Tacocat));
@@ -1991,7 +1991,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         removeAllOfType(a, CardType.Tacocat);
         a.addCard(new Card(CardType.Tacocat));
         a.addCard(new Card(CardType.Tacocat));
@@ -2012,7 +2012,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         removeAllOfType(a, CardType.Tacocat);
         a.addCard(new Card(CardType.Tacocat));
         a.addCard(new Card(CardType.Tacocat));
