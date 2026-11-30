@@ -2248,4 +2248,23 @@ class GameManagerTest {
         assertEquals(1, manager.getTurnsRemaining());
         assertEquals(pileBefore, manager.getDrawPile());
     }
+
+    @Test
+    void playSkip_noped_skipDiscardedAndTurnUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Skip));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+
+        manager.playSkip();
+
+        assertEquals(0, countType(a.getHand(), CardType.Skip));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Skip));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertFalse(manager.isNoped());
+    }
 }
