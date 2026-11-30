@@ -160,7 +160,12 @@ public class GameLoop {
             return;
         }
         printer.printMessage("Steal from which player?");
-        Player target = playerNamed(nextLineOrEmpty()).get();
+        Optional<Player> named = playerNamed(nextLineOrEmpty());
+        if (named.isEmpty()) {
+            printer.printMessage("Pick another living player");
+            return;
+        }
+        Player target = named.get();
         Optional<CardType> wanted = Optional.empty();
         if (needed == 3) {
             printer.printMessage("Which card do you want?");

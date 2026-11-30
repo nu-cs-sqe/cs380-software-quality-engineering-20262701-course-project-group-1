@@ -56,7 +56,7 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC29 | 2 players, `"A"` holds 3 Tacocat and chooses one, input `3`, then `"B"`, then `Defuse`                                  | prints `"Stole: Defuse"`; `"A"` holds one more Defuse | yes          |
 | TC30 | 2 players, `"A"` holds 3 Tacocat, `"B"` has no Attack, input `3`, `"B"`, `Attack`                                       | prints `"Nothing to steal"`; all three Tacocats on the discard pile | yes          |
 | TC31 | 2 players, `"A"` holds 1 Tacocat and chooses it, input `2``                                                             | prints `"You need 2 Tacocat cards"`; hand unchanged | yes          |
-| TC32 | 2 players, `"A"` holds 2 Tacocat, input `2`, then `"Z"` (no such player)                                                | prints `"Pick another living player"`; hand unchanged | no           |
+| TC32 | 2 players, `"A"` holds 2 Tacocat, input `2`, then `"Z"` (no such player)                                                | prints `"Pick another living player"`; hand unchanged | yes          |
 | TC33 | 2 players, `"A"` holds 2 Tacocat, input `2`, then `"A"` (self)                                                          | prints `"Pick another living player"`; hand unchanged | no           |
 | TC34 | 2 players, `"A"` holds 3 Tacocat, input `3`, `"B"`, then `Banana`                                                       | prints `"No such card"`; hand unchanged | no           |
 | TC35 | 2 players, `"A"` holds 2 Tacocat, `"B"` holds a Nope, input `2`, `"B"`, then `"B"` plays Nope                           | prints `"Tacocat was Noped"`; `"B"`'s other cards unchanged | no           |
