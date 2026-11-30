@@ -696,6 +696,21 @@ class GameLoopTest {
         assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
     }
 
+    @Test
+    void run_playCats_invalidCount_printsInvalidInput() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 2);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n5\nq\n");
+
+        assertTrue(outputOf(out).contains("Invalid input"));
+        assertEquals(2, countType(a.getHand(), CardType.Tacocat));
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));

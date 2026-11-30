@@ -154,7 +154,12 @@ public class GameLoop {
 
     private void playCats(CardType cat) {
         printer.printMessage("Play 2 to steal a random card, or 3 to name a card:");
-        int needed = Integer.parseInt(nextLineOrEmpty());
+        String count = nextLineOrEmpty();
+        if (!count.equals("2") && !count.equals("3")) {
+            printer.printMessage("Invalid input");
+            return;
+        }
+        int needed = Integer.parseInt(count);
         if (countInHand(gameManager.getCurrentPlayer(), cat) < needed) {
             printer.printMessage("You need " + needed + " " + cat + " cards");
             return;
@@ -177,6 +182,7 @@ public class GameLoop {
             }
         }
         offerNopes();
+        boolean noped = gameManager.isNoped();
         Optional<Card> stolen = needed == 3
                 ? gameManager.playCatTriple(cat, target, wanted.get())
                 : gameManager.playCatPair(cat, target);
@@ -245,8 +251,6 @@ public class GameLoop {
             playNopeFor(name);
         }
     }
-
-    boolean noped = gameManager.isNoped();
 
     private boolean someoneHoldsNope() {
         for (Player player : gameManager.getPlayers()) {

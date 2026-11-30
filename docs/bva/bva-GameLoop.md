@@ -60,4 +60,4 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC33 | 2 players, `"A"` holds 2 Tacocat, input `2`, then `"A"` (self)                                                          | prints `"Pick another living player"`; hand unchanged | yes          |
 | TC34 | 2 players, `"A"` holds 3 Tacocat, input `3`, `"B"`, then `Banana`                                                       | prints `"No such card"`; hand unchanged | yes          |
 | TC35 | 2 players, `"A"` holds 2 Tacocat, `"B"` holds a Nope, input `2`, `"B"`, then `"B"` plays Nope                           | prints `"Tacocat was Noped"`; `"B"`'s other cards unchanged | yes          |
-| TC36 | 2 players, `"A"` holds 2 Tacocat and chooses one, input `5`                                                             | prints `"Invalid input"`; hand unchanged | no           |
+| TC36 | 2 players, `"A"` holds 2 Tacocat and chooses one, input `5`                                                             | prints `"Invalid input"`; hand unchanged | yes          |
