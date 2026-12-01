@@ -2336,4 +2336,16 @@ class GameManagerTest {
         }
         assertSame(pileBefore.get(0), pileAfter.get(size - 1));
     }
+
+    @Test
+    void playKittyLitter_twoPlayers_turnDoesNotChange() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Kitty_Litter));
+
+        manager.playKittyLitter();
+
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
 }
