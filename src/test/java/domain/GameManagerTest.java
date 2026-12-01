@@ -2312,4 +2312,28 @@ class GameManagerTest {
         assertEquals(pileBefore, manager.getDrawPile());
         assertTrue(manager.getDiscardPile().isEmpty());
     }
+
+    @Test
+    void playKittyLitter_twoPlayers_discardedAndTopCardMovedToBottom() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Card kittyLitter = new Card(CardType.Kitty_Litter);
+        manager.getCurrentPlayer().addCard(kittyLitter);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playKittyLitter();
+
+        Player a = manager.getPlayers().get(0);
+        assertEquals(0, countType(a.getHand(), CardType.Kitty_Litter));
+        List<Card> discard = manager.getDiscardPile();
+        assertSame(kittyLitter, discard.get(discard.size() - 1));
+
+        List<Card> pileAfter = manager.getDrawPile();
+        int size = pileBefore.size();
+        assertEquals(size, pileAfter.size());
+        for (int i = 0; i < size - 1; i++) {
+            assertSame(pileBefore.get(i + 1), pileAfter.get(i));
+        }
+        assertSame(pileBefore.get(0), pileAfter.get(size - 1));
+    }
 }

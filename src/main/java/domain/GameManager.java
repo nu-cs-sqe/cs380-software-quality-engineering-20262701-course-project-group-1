@@ -160,7 +160,9 @@ public class GameManager {
      *     Kitty Litter card
      */
     public void playKittyLitter() {
-        playFromHand(CardType.Kitty_Litter);
+        if (playFromHand(CardType.Kitty_Litter)) {
+            deck.addCard(deck.drawCard());
+        }
     }
 
     /**
