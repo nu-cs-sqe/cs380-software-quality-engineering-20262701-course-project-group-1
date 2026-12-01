@@ -385,3 +385,32 @@ Deck supply (to match base Exploding Kittens / the example repo): **4 Skip** car
 | TC166 | 2 players, `"B"` unlucky Gamble Cat (extra draw set, no draw yet), `"B"` holds Skip, `playSkip()` | Skip on discard pile; extra-draw / mid-draw cleared; turn ends like a normal Skip (current player is `"A"`; turns remaining `1`); draw pile unchanged | yes |
 | TC167 | 2 players, `"A"` holds Skip, `"B"` plays a Nope, then `playSkip()` | Skip is on the discard pile and not in `"A"`'s hand; current player is still `"A"`; turns remaining is `1`; `isNoped()` is `false` | yes |
 | TC168 | 2 players, `"A"` holds Skip, `"B"` plays a Nope, `"A"` plays a Nope back, then `playSkip()` | the Skip happens: current player is `"B"`; turns remaining is `1`; `isNoped()` is `false` | yes |
+
+
+---
+
+## Method 23: `public void playKittyLitter()`
+
+Plays a Kitty Litter (custom card) from the current player's hand. The Kitty Litter goes to the discard pile and the **top card of the draw pile moves to the bottom**. Nobody sees the card. The turn does **not** end, so turns remaining and current player stay the same. A Noped Kitty Litter is discarded but the draw pile is unchanged. Rejected between the two draws of an unlucky Gamble Cat (`mustFinishDrawing`).
+
+##### Steps 1–3 (intermediate)
+
+| Step | Input / partition | Output / effect |
+|------|-------------------|-----------------|
+| Step 1 | current player holds Kitty Litter; game started | Kitty Litter discarded; top card of draw pile moved to bottom; turn continues |
+| Step 2 | game state | void / `IllegalStateException` |
+| Step 3 | not started; no Kitty Litter; normal turn; under Attack (owe 2); 2 Kitty Litters in hand; Noped / Nope-on-Nope; mid unlucky draw | see Step 4 |
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC169 | `playKittyLitter()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | no |
+| TC170 | 3 players, current player `"A"` has no Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, draw pile and discard pile unchanged | no |
+| TC171 | 2 players, `"A"` holds 1 Kitty Litter, `playKittyLitter()` | Kitty Litter removed from `"A"`'s hand and is the last card of the discard pile; old top card is now the last card of the draw pile; every other card moves up by one; draw pile size unchanged | no |
+| TC172 | 2 players, `"A"` holds 1 Kitty Litter, `playKittyLitter()` | current player is still `"A"`; turns remaining is still `1` | no |
+| TC173 | 2 players, `"A"` attacks `"B"`, `"B"` holds Kitty Litter, `playKittyLitter()` | current player is still `"B"`; turns remaining is still `2` | no |
+| TC174 | 3 players, `"A"` holds 2 Kitty Litters, `playKittyLitter()` | exactly one Kitty Litter removed; one still in `"A"`'s hand | no |
+| TC175 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Kitty Litter still in hand; draw pile unchanged | no |
+| TC176 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, then `playKittyLitter()` | Kitty Litter is on the discard pile; draw pile order unchanged; `isNoped()` is `false` | no |
+| TC177 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, `"A"` plays a Nope back, then `playKittyLitter()` | the effect happens: old top card is now at the bottom of the draw pile; `isNoped()` is `false` | no |
