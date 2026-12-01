@@ -412,5 +412,5 @@ Plays a Kitty Litter (custom card) from the current player's hand. The Kitty Lit
 | TC173 | 2 players, `"A"` attacks `"B"`, `"B"` holds Kitty Litter, `playKittyLitter()` | current player is still `"B"`; turns remaining is still `2` | yes          |
 | TC174 | 3 players, `"A"` holds 2 Kitty Litters, `playKittyLitter()` | exactly one Kitty Litter removed; one still in `"A"`'s hand | yes          |
 | TC175 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Kitty Litter still in hand; draw pile unchanged | yes          |
-| TC176 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, then `playKittyLitter()` | Kitty Litter is on the discard pile; draw pile order unchanged; `isNoped()` is `false` | no           |
+| TC176 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, then `playKittyLitter()` | Kitty Litter is on the discard pile; draw pile order unchanged; `isNoped()` is `false` | yes          |
 | TC177 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, `"A"` plays a Nope back, then `playKittyLitter()` | the effect happens: old top card is now at the bottom of the draw pile; `isNoped()` is `false` | no           |

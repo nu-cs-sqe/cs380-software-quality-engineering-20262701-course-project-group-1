@@ -2397,4 +2397,22 @@ class GameManagerTest {
         assertEquals(1, countType(b.getHand(), CardType.Kitty_Litter));
         assertEquals(pileBefore, manager.getDrawPile());
     }
+
+    @Test
+    void playKittyLitter_noped_discardedAndDrawPileUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Kitty_Litter));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playKittyLitter();
+
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Kitty_Litter));
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertFalse(manager.isNoped());
+    }
 }
