@@ -120,6 +120,22 @@ public class GameManager {
     }
 
     /**
+     * Plays a Skip card from the current player's hand.
+     *
+     * <p>The card goes to the discard pile and one owed turn ends without drawing. A Noped Skip
+     * has no effect.
+     *
+     * @throws IllegalStateException if the game has not started or the current player has no
+     *     Skip card
+     */
+    public void playSkip() {
+        if (playFromHand(CardType.Skip)) {
+            turnManager.cancelExtraDraw();
+            turnManager.endTurn();
+        }
+    }
+
+    /**
      * Plays a Shuffle card from the current player's hand and shuffles the draw pile.
      *
      * <p>The current player keeps their turn. A Noped Shuffle has no effect.

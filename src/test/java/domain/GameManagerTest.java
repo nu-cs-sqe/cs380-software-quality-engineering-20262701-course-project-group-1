@@ -2074,4 +2074,216 @@ class GameManagerTest {
         assertEquals(bDefusesBefore, countType(b.getHand(), CardType.Defuse));
         assertFalse(manager.isNoped());
     }
+
+    @Test
+    void playSkip_beforeStartNewGame_throwsIllegalStateException() {
+        GameManager manager = new GameManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playSkip);
+        assertEquals("gameManager.notStarted", ex.getMessage());
+    }
+
+    @Test
+    void playSkip_noSkipInHand_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        final List<Card> handBefore = manager.getCurrentPlayer().getHand();
+        final List<Card> discardBefore = manager.getDiscardPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playSkip);
+        assertEquals("gameManager.play.notInHand", ex.getMessage());
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(handBefore, manager.getCurrentPlayer().getHand());
+        assertEquals(discardBefore, manager.getDiscardPile());
+    }
+
+    @Test
+    void playSkip_twoPlayers_skipDiscardedAndTurnPassesWithoutDrawing() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Card skip = new Card(CardType.Skip);
+        manager.getCurrentPlayer().addCard(skip);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playSkip();
+
+        Player a = manager.getPlayers().get(0);
+        assertEquals(0, countType(a.getHand(), CardType.Skip));
+        List<Card> discard = manager.getDiscardPile();
+        assertSame(skip, discard.get(discard.size() - 1));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
+
+    @Test
+    void playSkip_fourPlayers_nextPlayerIsB() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C", "D"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playSkip();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
+
+    @Test
+    void playSkip_fourPlayers_wrapsFromLastSeatToA() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B", "C", "D"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+
+        manager.playSkip();
+
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void playSkip_twoSkipsInHand_removesOnlyOne() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Skip));
+        a.addCard(new Card(CardType.Skip));
+
+        manager.playSkip();
+
+        assertEquals(1, countType(a.getHand(), CardType.Skip));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Skip));
+    }
+
+    @Test
+    void playSkip_whileUnderAttack_cancelsOneOwedTurn() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.playAttack();
+        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playSkip();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
+
+    @Test
+    void playSkip_twiceWhileUnderAttack_advancesAfterSecond() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.playAttack();
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.Skip));
+        b.addCard(new Card(CardType.Skip));
+
+        manager.playSkip();
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+
+        manager.playSkip();
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void playSkip_skipsEliminatedNextPlayer() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        eliminateSecondPlayerThroughPlay(manager);
+        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playSkip();
+
+        assertEquals("C", manager.getCurrentPlayer().getName());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
+
+    @Test
+    void playSkip_unluckyMidDraw_throwsMustFinishDrawing() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.Gamble_Cat));
+        b.addCard(new Card(CardType.Skip));
+        manager.playGambleCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.drawCard();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playSkip);
+        assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
+        assertSame(b, manager.getCurrentPlayer());
+        assertEquals(1, countType(b.getHand(), CardType.Skip));
+    }
+
+    @Test
+    void playSkip_afterUnluckyBeforeDrawing_cancelsExtraDrawAndEndsTurn() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.Gamble_Cat));
+        Card skip = new Card(CardType.Skip);
+        b.addCard(skip);
+        manager.playGambleCat();
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playSkip();
+
+        List<Card> discard = manager.getDiscardPile();
+        assertSame(skip, discard.get(discard.size() - 1));
+        assertEquals(0, countType(b.getHand(), CardType.Skip));
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
+
+    @Test
+    void playSkip_noped_skipDiscardedAndTurnUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Skip));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+
+        manager.playSkip();
+
+        assertEquals(0, countType(a.getHand(), CardType.Skip));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Skip));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertFalse(manager.isNoped());
+    }
+
+    @Test
+    void playSkip_nopeOnNope_skipHappens() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Skip));
+        a.addCard(new Card(CardType.Nope));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+        manager.playNope(a);
+
+        manager.playSkip();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertFalse(manager.isNoped());
+    }
 }

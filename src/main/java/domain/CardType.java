@@ -11,6 +11,7 @@ public enum CardType {
     Exploding_Kitten,
     See_The_Future,
     Attack,
+    Skip,
     Shuffle,
     Gamble_Cat,
     Nope,

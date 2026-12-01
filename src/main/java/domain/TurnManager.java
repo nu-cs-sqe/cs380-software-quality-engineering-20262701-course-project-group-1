@@ -116,6 +116,20 @@ public class TurnManager {
     }
 
     /**
+     * Clears a pending extra-draw penalty so the next {@link #endTurn()} ends the turn normally.
+     *
+     * <p>Used when Skip is played after an unlucky Gamble Cat but before the first of the two
+     * draws, so Skip ends the turn without drawing instead of entering mid-draw.
+     *
+     * @throws IllegalStateException if {@link #pickStart} has not been called
+     */
+    public void cancelExtraDraw() {
+        requireStarted();
+        extraDraw = false;
+        midDraw = false;
+    }
+
+    /**
      * Returns whether the current player has started drawing but still owes another draw.
      *
      * @return true if the player is between the two draws of a double-draw turn
