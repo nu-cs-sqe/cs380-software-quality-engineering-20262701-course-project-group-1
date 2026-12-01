@@ -2286,4 +2286,14 @@ class GameManagerTest {
         assertEquals(1, manager.getTurnsRemaining());
         assertFalse(manager.isNoped());
     }
+
+    @Test
+    void playKittyLitter_beforeStartNewGame_throwsIllegalStateException() {
+        GameManager manager = new GameManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playKittyLitter);
+        assertEquals("gameManager.notStarted", ex.getMessage());
+    }
 }

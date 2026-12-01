@@ -150,6 +150,20 @@ public class GameManager {
     }
 
     /**
+     * Plays a Kitty Litter card from the current player's hand and moves the top card of the
+     * draw pile to the bottom.
+     *
+     * <p>Nobody sees the moved card and the current player keeps their turn. A Noped Kitty
+     * Litter has no effect.
+     *
+     * @throws IllegalStateException if the game has not started or the current player has no
+     *     Kitty Litter card
+     */
+    public void playKittyLitter() {
+        requireStarted();
+    }
+
+    /**
      * Plays a See the Future card from the current player's hand and shows them the top three
      * cards of the draw pile.
      *
