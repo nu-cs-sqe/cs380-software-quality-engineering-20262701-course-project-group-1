@@ -128,3 +128,17 @@ Called by `GameManager` when the current player explodes. Their seat is skipped 
 | TC42 | 3 players, index `1` owes 2 from an attack, `eliminateCurrentPlayer()` | `getCurrentIndex()` is `2`; `getTurnsRemaining()` is `1` (owed turns don't carry over) | yes |
 | TC43 | 3 players, index `1` owes 2 from an attack, `eliminateCurrentPlayer()`, then `attackNextPlayer()` | `getCurrentIndex()` is `0`; `getTurnsRemaining()` is `2` (the attack ended with the eliminated player) | yes |
 | TC48 | 2 players, index `0`, `eliminateCurrentPlayer()` twice (everyone eliminated) | `getCurrentIndex()` is `1` (the search for a living seat stops after one full round) | yes |
+
+---
+
+## Method 9: `public void cancelExtraDraw()`
+
+Clears a pending extra draw from an unlucky Gamble Cat (and the mid-draw flag), so the next `endTurn()` ends the turn normally. Used by `GameManager.playSkip()` when Skip is played after an unlucky Gamble Cat.
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC49 | `new TurnManager().cancelExtraDraw()` | throws `IllegalStateException` with message `"turnManager.notStarted"` | yes |
+| TC50 | 2 players, index `0`, `addExtraDraw()`, `cancelExtraDraw()`, then `endTurn()` | `getCurrentIndex()` is `1` (one draw ends the turn again); `isMidDraw()` is `false` | yes |
+| TC51 | 2 players, index `0`, `addExtraDraw()`, `endTurn()` (now mid-draw), then `cancelExtraDraw()` | `isMidDraw()` is `false`; `getCurrentIndex()` is still `0` | yes |

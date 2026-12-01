@@ -530,4 +530,40 @@ class TurnManagerTest {
 
         assertEquals(0, turnManager.getCurrentIndex());
     }
+
+    @Test
+    void cancelExtraDraw_beforePickStart_throwsIllegalStateException() {
+        TurnManager turnManager = new TurnManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                turnManager::cancelExtraDraw);
+        assertEquals("turnManager.notStarted", ex.getMessage());
+    }
+
+    @Test
+    void cancelExtraDraw_beforeFirstDraw_oneDrawEndsTurn() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(2, alwaysFirst());
+        turnManager.addExtraDraw();
+
+        turnManager.cancelExtraDraw();
+        turnManager.endTurn();
+
+        assertEquals(1, turnManager.getCurrentIndex());
+        assertFalse(turnManager.isMidDraw());
+    }
+
+    @Test
+    void cancelExtraDraw_midDraw_clearsMidDraw() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(2, alwaysFirst());
+        turnManager.addExtraDraw();
+        turnManager.endTurn();   // first of the two draws: now mid-draw
+
+        turnManager.cancelExtraDraw();
+
+        assertFalse(turnManager.isMidDraw());
+        assertEquals(0, turnManager.getCurrentIndex());
+    }
 }
