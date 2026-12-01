@@ -409,7 +409,7 @@ Plays a Kitty Litter (custom card) from the current player's hand. The Kitty Lit
 | TC170 | 3 players, current player `"A"` has no Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, draw pile and discard pile unchanged | yes          |
 | TC171 | 2 players, `"A"` holds 1 Kitty Litter, `playKittyLitter()` | Kitty Litter removed from `"A"`'s hand and is the last card of the discard pile; old top card is now the last card of the draw pile; every other card moves up by one; draw pile size unchanged | yes          |
 | TC172 | 2 players, `"A"` holds 1 Kitty Litter, `playKittyLitter()` | current player is still `"A"`; turns remaining is still `1` | yes          |
-| TC173 | 2 players, `"A"` attacks `"B"`, `"B"` holds Kitty Litter, `playKittyLitter()` | current player is still `"B"`; turns remaining is still `2` | no           |
+| TC173 | 2 players, `"A"` attacks `"B"`, `"B"` holds Kitty Litter, `playKittyLitter()` | current player is still `"B"`; turns remaining is still `2` | yes          |
 | TC174 | 3 players, `"A"` holds 2 Kitty Litters, `playKittyLitter()` | exactly one Kitty Litter removed; one still in `"A"`'s hand | no           |
 | TC175 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Kitty Litter still in hand; draw pile unchanged | no           |
 | TC176 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, then `playKittyLitter()` | Kitty Litter is on the discard pile; draw pile order unchanged; `isNoped()` is `false` | no           |
