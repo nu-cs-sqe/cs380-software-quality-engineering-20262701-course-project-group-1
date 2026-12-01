@@ -2362,4 +2362,18 @@ class GameManagerTest {
         assertEquals("B", manager.getCurrentPlayer().getName());
         assertEquals(2, manager.getTurnsRemaining());
     }
+
+    @Test
+    void playKittyLitter_twoInHand_removesOnlyOne() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Kitty_Litter));
+        a.addCard(new Card(CardType.Kitty_Litter));
+
+        manager.playKittyLitter();
+
+        assertEquals(1, countType(a.getHand(), CardType.Kitty_Litter));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Kitty_Litter));
+    }
 }
