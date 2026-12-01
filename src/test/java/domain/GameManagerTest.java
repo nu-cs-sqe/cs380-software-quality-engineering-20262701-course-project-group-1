@@ -2376,4 +2376,25 @@ class GameManagerTest {
         assertEquals(1, countType(a.getHand(), CardType.Kitty_Litter));
         assertEquals(1, countType(manager.getDiscardPile(), CardType.Kitty_Litter));
     }
+
+
+    @Test
+    void playKittyLitter_unluckyMidDraw_throwsMustFinishDrawing() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.Gamble_Cat));
+        b.addCard(new Card(CardType.Kitty_Litter));
+        manager.playGambleCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.drawCard();
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playKittyLitter);
+        assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
+        assertEquals(1, countType(b.getHand(), CardType.Kitty_Litter));
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
 }
