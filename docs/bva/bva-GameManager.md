@@ -406,7 +406,7 @@ Plays a Kitty Litter (custom card) from the current player's hand. The Kitty Lit
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
 | TC169 | `playKittyLitter()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes          |
-| TC170 | 3 players, current player `"A"` has no Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, draw pile and discard pile unchanged | no           |
+| TC170 | 3 players, current player `"A"` has no Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, draw pile and discard pile unchanged | yes          |
 | TC171 | 2 players, `"A"` holds 1 Kitty Litter, `playKittyLitter()` | Kitty Litter removed from `"A"`'s hand and is the last card of the discard pile; old top card is now the last card of the draw pile; every other card moves up by one; draw pile size unchanged | no           |
 | TC172 | 2 players, `"A"` holds 1 Kitty Litter, `playKittyLitter()` | current player is still `"A"`; turns remaining is still `1` | no           |
 | TC173 | 2 players, `"A"` attacks `"B"`, `"B"` holds Kitty Litter, `playKittyLitter()` | current player is still `"B"`; turns remaining is still `2` | no           |

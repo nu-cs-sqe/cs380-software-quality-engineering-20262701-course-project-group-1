@@ -160,7 +160,7 @@ public class GameManager {
      *     Kitty Litter card
      */
     public void playKittyLitter() {
-        requireStarted();
+        playFromHand(CardType.Kitty_Litter);
     }
 
     /**
