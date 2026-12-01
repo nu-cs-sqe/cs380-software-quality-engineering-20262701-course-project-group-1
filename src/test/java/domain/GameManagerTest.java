@@ -2415,4 +2415,25 @@ class GameManagerTest {
         assertEquals(pileBefore, manager.getDrawPile());
         assertFalse(manager.isNoped());
     }
+
+    @Test
+    void playKittyLitter_nopeOnNope_topCardMovedToBottom() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Kitty_Litter));
+        a.addCard(new Card(CardType.Nope));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+        manager.playNope(a);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playKittyLitter();
+
+        List<Card> pileAfter = manager.getDrawPile();
+        assertSame(pileBefore.get(0), pileAfter.get(pileAfter.size() - 1));
+        assertSame(pileBefore.get(1), pileAfter.get(0));
+        assertFalse(manager.isNoped());
+    }
 }
