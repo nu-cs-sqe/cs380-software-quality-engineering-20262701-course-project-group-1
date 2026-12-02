@@ -78,4 +78,11 @@ class MessagesTest {
 
         assertEquals("Only English", messages.get("onlyEnglish"));
     }
+
+    @Test
+    void get_escapedApostrophe_printsSingleApostrophe() {
+        Messages messages = new Messages("testmessages", Locale.ENGLISH);
+
+        assertEquals("Don't stop", messages.get("apostrophe"));
+    }
 }

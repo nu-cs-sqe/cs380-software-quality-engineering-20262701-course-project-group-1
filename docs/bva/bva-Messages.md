@@ -30,7 +30,7 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 | TC7 | Unsupported locale (`Locale.FRENCH`) | English text | yes          |
 | TC8 | English requested while JVM default locale is `zh_CN` | English text (does not fall back to the default locale) | yes          |
 | TC9 | Simplified Chinese; key only exists in the English file | English text | yes          |
-| TC10 | English; text contains `''` (escaped apostrophe) | single `'` in output | no           |
+| TC10 | English; text contains `''` (escaped apostrophe) | single `'` in output | yes          |
 
 ---
 
