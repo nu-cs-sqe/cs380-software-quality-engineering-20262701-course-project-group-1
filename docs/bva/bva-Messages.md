@@ -12,7 +12,7 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC1 | `new Messages(Locale.ENGLISH)` | constructs without exception | no |
+| TC1 | `new Messages(Locale.ENGLISH)` | constructs without exception | yes          |
 
 ---
 
