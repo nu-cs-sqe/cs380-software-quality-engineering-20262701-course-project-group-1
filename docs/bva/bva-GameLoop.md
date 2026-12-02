@@ -62,4 +62,4 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC35 | 2 players, `"A"` holds 2 Tacocat, `"B"` holds a Nope, input `2`, `"B"`, then `"B"` plays Nope                           | prints `"Tacocat was Noped"`; `"B"`'s other cards unchanged | yes          |
 | TC36 | 2 players, `"A"` holds 2 Tacocat and chooses one, input `5`                                                             | prints `"Invalid input"`; hand unchanged | yes          |
 | TC37 | 2 players, nobody holds a Nope, `"A"` plays Kitty Litter by index | prints `"Moved the top card to the bottom"`; old top card is now the bottom card of the draw pile; still `"A"`; turns remaining `1` | yes          |
-| TC38 | 2 players, `"A"` plays Kitty Litter by index, `"B"` holds a Nope, input `"B"` | prints `"Kitty_Litter was Noped"` and not `"Moved the top card to the bottom"`; draw pile order unchanged; still `"A"` | no           |
+| TC38 | 2 players, `"A"` plays Kitty Litter by index, `"B"` holds a Nope, input `"B"` | prints `"Kitty_Litter was Noped"` and not `"Moved the top card to the bottom"`; draw pile order unchanged; still `"A"` | yes          |

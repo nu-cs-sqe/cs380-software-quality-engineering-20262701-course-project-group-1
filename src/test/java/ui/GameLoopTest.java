@@ -734,6 +734,30 @@ class GameLoopTest {
         assertEquals(1, manager.getTurnsRemaining());
     }
 
+    @Test
+    void run_playKittyLitter_otherPlayerNopes_drawPileUnchanged() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Kitty_Litter);
+        int index = indexOfType(a, CardType.Kitty_Litter);
+        List<Card> pileBefore = manager.getDrawPile();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nB\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("B played Nope"));
+        assertTrue(printed.contains("Kitty_Litter was Noped"));
+        assertFalse(printed.contains("Moved the top card to the bottom"));
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));
