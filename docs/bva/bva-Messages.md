@@ -25,7 +25,7 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 | TC2 | English; key exists; no args | English text | yes          |
 | TC3 | Simplified Chinese; key exists; no args | Chinese text | yes          |
 | TC4 | English; text has `{0}`; 1 arg `"A"` | `{0}` replaced with `A` | yes          |
-| TC5 | English; text has `{0}` and `{1}`; 2 args | both replaced in order | no           |
+| TC5 | English; text has `{0}` and `{1}`; 2 args | both replaced in order | yes          |
 | TC6 | English; key does not exist | returns the key itself | no           |
 | TC7 | Unsupported locale (`Locale.FRENCH`) | English text | no           |
 | TC8 | English requested while JVM default locale is `zh_CN` | English text (does not fall back to the default locale) | yes          |

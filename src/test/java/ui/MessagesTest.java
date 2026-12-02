@@ -50,4 +50,11 @@ class MessagesTest {
 
         assertEquals("Turn: A", messages.get("turn", "A"));
     }
+
+    @Test
+    void get_twoArgs_replacesBothInOrder() {
+        Messages messages = new Messages("testmessages", Locale.ENGLISH);
+
+        assertEquals("A stole Attack", messages.get("stole", "A", "Attack"));
+    }
 }
