@@ -43,4 +43,11 @@ class MessagesTest {
             ResourceBundle.clearCache();
         }
     }
+
+    @Test
+    void get_oneArg_replacesPlaceholder() {
+        Messages messages = new Messages("testmessages", Locale.ENGLISH);
+
+        assertEquals("Turn: A", messages.get("turn", "A"));
+    }
 }

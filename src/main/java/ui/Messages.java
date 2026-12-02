@@ -1,6 +1,7 @@
 package ui;
 
 import java.util.Locale;
+import java.text.MessageFormat;
 import java.util.ResourceBundle;
 
 /**
@@ -14,6 +15,7 @@ public class Messages {
             ResourceBundle.Control.getNoFallbackControl(ResourceBundle.Control.FORMAT_PROPERTIES);
 
     private final ResourceBundle bundle;
+    private final Locale locale;
 
     /**
      * Creates messages for the given language.
@@ -33,15 +35,17 @@ public class Messages {
      */
     Messages(String baseName, Locale locale) {
         this.bundle = ResourceBundle.getBundle(baseName, locale, NO_FALLBACK);
+        this.locale = locale;
     }
 
     /**
-     * Returns the text for a key.
+     * Returns the text for a key, with {@code {0}}, {@code {1}}, ... replaced by the arguments.
      *
      * @param key the message key
+     * @param args values for the placeholders, in order
      * @return the text in this language
      */
-    public String get(String key) {
-        return bundle.getString(key);
+    public String get(String key, Object... args) {
+        return new MessageFormat(bundle.getString(key), locale).format(args);
     }
 }
