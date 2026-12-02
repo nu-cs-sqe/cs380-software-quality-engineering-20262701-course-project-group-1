@@ -20,4 +20,11 @@ class MessagesTest {
 
         assertEquals("Hello", messages.get("greeting"));
     }
+
+    @Test
+    void get_simplifiedChineseKeyExists_returnsChineseText() {
+        Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
+
+        assertEquals("你好", messages.get("greeting"));
+    }
 }
