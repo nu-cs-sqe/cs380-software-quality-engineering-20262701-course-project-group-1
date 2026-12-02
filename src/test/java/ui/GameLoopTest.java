@@ -711,6 +711,29 @@ class GameLoopTest {
         assertEquals(2, countType(a.getHand(), CardType.Tacocat));
     }
 
+
+    @Test
+    void run_playKittyLitter_byIndex_movesTopCardAndKeepsTurn() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        ensureInHand(a, CardType.Kitty_Litter);
+        int index = indexOfType(a, CardType.Kitty_Litter);
+        Card oldTop = manager.getDrawPile().get(0);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nq\n");
+
+        List<Card> pile = manager.getDrawPile();
+        assertSame(oldTop, pile.get(pile.size() - 1));
+        assertTrue(outputOf(out).contains("Moved the top card to the bottom"));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
     private static void giveAllSpecialCats(Player player) {
         player.addCard(new Card(CardType.Special_Cat_1));
         player.addCard(new Card(CardType.Special_Cat_2));

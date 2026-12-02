@@ -286,6 +286,10 @@ public class GameLoop {
                 case Shuffle:
                     gameManager.playShuffle();
                     break;
+                case Kitty_Litter:
+                    gameManager.playKittyLitter();
+                    printer.printMessage("Moved the top card to the bottom");
+                    break;
                 case See_The_Future:
                     List<Card> seen = gameManager.playSeeTheFuture();
                     printer.printSeeTheFuture(seen);
