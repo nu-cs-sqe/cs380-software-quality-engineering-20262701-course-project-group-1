@@ -43,9 +43,12 @@ public class Messages {
      *
      * @param key the message key
      * @param args values for the placeholders, in order
-     * @return the text in this language
+     * @return the text in this language, or the key itself if it is missing
      */
     public String get(String key, Object... args) {
+        if (!bundle.containsKey(key)) {
+            return key;
+        }
         return new MessageFormat(bundle.getString(key), locale).format(args);
     }
 }

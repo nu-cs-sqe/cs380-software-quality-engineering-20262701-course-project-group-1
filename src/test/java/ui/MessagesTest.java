@@ -57,4 +57,11 @@ class MessagesTest {
 
         assertEquals("A stole Attack", messages.get("stole", "A", "Attack"));
     }
+
+    @Test
+    void get_missingKey_returnsKey() {
+        Messages messages = new Messages("testmessages", Locale.ENGLISH);
+
+        assertEquals("noSuchKey", messages.get("noSuchKey"));
+    }
 }
