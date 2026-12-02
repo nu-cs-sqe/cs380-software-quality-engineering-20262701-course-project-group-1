@@ -207,6 +207,7 @@ class GameManagerTest {
                     + countType(hand, CardType.Shuffle)
                     + countType(hand, CardType.Gamble_Cat)
                     + countType(hand, CardType.Nope)
+                    + countType(hand, CardType.Kitty_Litter)
                     + countType(hand, CardType.Tacocat)
                     + countType(hand, CardType.Cattermelon)
                     + countType(hand, CardType.Beard_Cat)
@@ -232,6 +233,7 @@ class GameManagerTest {
         assertEquals(5, countType(all, CardType.Shuffle));
         assertEquals(4, countType(all, CardType.Gamble_Cat));
         assertEquals(4, countType(all, CardType.Nope));
+        assertEquals(4, countType(all, CardType.Kitty_Litter));
         assertEquals(4, countType(all, CardType.Tacocat));
         assertEquals(4, countType(all, CardType.Cattermelon));
         assertEquals(4, countType(all, CardType.Beard_Cat));
@@ -597,7 +599,7 @@ class GameManagerTest {
 
         List<Card> seen = manager.playSeeTheFuture();
 
-        assertEquals(33, pileBefore.size());
+        assertEquals(37, pileBefore.size());
         for (int i = 0; i < 3; i++) {
             assertSame(pileBefore.get(i), seen.get(i));
         }
@@ -2284,6 +2286,156 @@ class GameManagerTest {
 
         assertEquals("B", manager.getCurrentPlayer().getName());
         assertEquals(1, manager.getTurnsRemaining());
+        assertFalse(manager.isNoped());
+    }
+
+    @Test
+    void playKittyLitter_beforeStartNewGame_throwsIllegalStateException() {
+        GameManager manager = new GameManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playKittyLitter);
+        assertEquals("gameManager.notStarted", ex.getMessage());
+    }
+
+    @Test
+    void playKittyLitter_noKittyLitterInHand_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        List<Card> handBefore = manager.getCurrentPlayer().getHand();
+        List<Card> pileBefore = manager.getDrawPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playKittyLitter);
+        assertEquals("gameManager.play.notInHand", ex.getMessage());
+        assertEquals(handBefore, manager.getCurrentPlayer().getHand());
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertTrue(manager.getDiscardPile().isEmpty());
+    }
+
+    @Test
+    void playKittyLitter_twoPlayers_discardedAndTopCardMovedToBottom() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Card kittyLitter = new Card(CardType.Kitty_Litter);
+        manager.getCurrentPlayer().addCard(kittyLitter);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playKittyLitter();
+
+        Player a = manager.getPlayers().get(0);
+        assertEquals(0, countType(a.getHand(), CardType.Kitty_Litter));
+        List<Card> discard = manager.getDiscardPile();
+        assertSame(kittyLitter, discard.get(discard.size() - 1));
+
+        List<Card> pileAfter = manager.getDrawPile();
+        int size = pileBefore.size();
+        assertEquals(size, pileAfter.size());
+        for (int i = 0; i < size - 1; i++) {
+            assertSame(pileBefore.get(i + 1), pileAfter.get(i));
+        }
+        assertSame(pileBefore.get(0), pileAfter.get(size - 1));
+    }
+
+    @Test
+    void playKittyLitter_twoPlayers_turnDoesNotChange() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Kitty_Litter));
+
+        manager.playKittyLitter();
+
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void playKittyLitter_whileUnderAttack_turnsRemainingUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.playAttack();
+        manager.getCurrentPlayer().addCard(new Card(CardType.Kitty_Litter));
+
+        manager.playKittyLitter();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(2, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void playKittyLitter_twoInHand_removesOnlyOne() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Kitty_Litter));
+        a.addCard(new Card(CardType.Kitty_Litter));
+
+        manager.playKittyLitter();
+
+        assertEquals(1, countType(a.getHand(), CardType.Kitty_Litter));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Kitty_Litter));
+    }
+
+
+    @Test
+    void playKittyLitter_unluckyMidDraw_throwsMustFinishDrawing() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.Gamble_Cat));
+        b.addCard(new Card(CardType.Kitty_Litter));
+        manager.playGambleCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.drawCard();
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playKittyLitter);
+        assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
+        assertEquals(1, countType(b.getHand(), CardType.Kitty_Litter));
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
+
+    @Test
+    void playKittyLitter_noped_discardedAndDrawPileUnchanged() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Kitty_Litter));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playKittyLitter();
+
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Kitty_Litter));
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertFalse(manager.isNoped());
+    }
+
+    @Test
+    void playKittyLitter_nopeOnNope_topCardMovedToBottom() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Kitty_Litter));
+        a.addCard(new Card(CardType.Nope));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+        manager.playNope(a);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playKittyLitter();
+
+        List<Card> pileAfter = manager.getDrawPile();
+        assertSame(pileBefore.get(0), pileAfter.get(pileAfter.size() - 1));
+        assertSame(pileBefore.get(1), pileAfter.get(0));
         assertFalse(manager.isNoped());
     }
 }

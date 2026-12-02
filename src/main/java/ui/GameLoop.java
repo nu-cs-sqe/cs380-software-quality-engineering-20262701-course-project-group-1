@@ -234,7 +234,8 @@ public class GameLoop {
         return type == CardType.Attack
                 || type == CardType.Shuffle
                 || type == CardType.See_The_Future
-                || type == CardType.Gamble_Cat;
+                || type == CardType.Gamble_Cat
+                || type == CardType.Kitty_Litter;
     }
 
     private void offerNopes() {
@@ -285,6 +286,12 @@ public class GameLoop {
                     break;
                 case Shuffle:
                     gameManager.playShuffle();
+                    break;
+                case Kitty_Litter:
+                    gameManager.playKittyLitter();
+                    if (!noped) {
+                        printer.printMessage("Moved the top card to the bottom");
+                    }
                     break;
                 case See_The_Future:
                     List<Card> seen = gameManager.playSeeTheFuture();

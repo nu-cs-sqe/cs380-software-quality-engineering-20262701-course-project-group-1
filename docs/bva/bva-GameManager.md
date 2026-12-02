@@ -20,24 +20,24 @@ Made with assistance from GenAI.
 
 ## Method 2: `public void startNewGame(List<String> playerNames)`
 
-Starting cards: 10 See_The_Future, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 each of Tacocat, Cattermelon, Beard_Cat and Hairy_Potato_Cat, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse + 5 non-EK cards.
+Starting cards: 10 See_The_Future, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 4 each of Tacocat, Cattermelon, Beard_Cat and Hairy_Potato_Cat, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse + 5 non-EK cards.
 
 ##### All-combination or each-choice: each-choice
 
-| Test Case # | System under test | Expected output | Implemented? |
-|-------------|-------------------|-----------------|--------------|
-| TC2 | `startNewGame(List.of("A", "B"))` | 2 alive players named `"A"`, `"B"`; each hand is 6 cards (1 Defuse + 5 non-EK from {See_The_Future, Attack, Shuffle, Gamble_Cat, Nope, Tacocat, Cattermelon, Beard_Cat, Hairy_Potato_Cat}, no EK); pile has 1 EK and 4 Defuse; across hands+pile: 10 STF, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 of each regular cat, 6 Defuse, 1 EK | yes |
-| TC3 | `startNewGame(List.of("A", "B", "C", "D"))` | 4 alive players; each hand same shape as TC2; pile has 3 EK and 2 Defuse; across hands+pile: 10 STF, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 of each regular cat, 6 Defuse, 3 EK | yes |
-| TC4 | `startNewGame(List.of("A"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"` | yes |
-| TC5 | `startNewGame(List.of("A", "B", "C", "D", "E"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"` | yes |
-| TC6 | `startNewGame(List.of())` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"` | yes |
-| TC7 | `startNewGame(List.of("", "B"))` | throws `IllegalArgumentException` with message `"gameManager.playerName.blank"` | yes |
-| TC34 | `startNewGame(List.of("A", "B"))` again after `"A"` played Attack | `getDiscardPile()` is empty; `getTurnsRemaining()` is `1` | yes |
-| TC107 | startNewGame(List.of("A", "B")) | draw pile has exactly one each of Special_Cat_1, Special_Cat_2, Special_Cat_3, Special_Cat_4; no hand has any special cat | yes |
-| TC108 | startNewGame(List.of("A", "B", "C", "D")) | draw pile has 4 special cats; no hand has any special cat | yes 
-| TC152 | `Random` always `0` (a shuffle moves the top card to the bottom), `startNewGame(List.of("A", "B"))` | `"B"`'s hand has exactly 1 Attack (the deck was shuffled before dealing) | yes |
-| TC153 | `Random` always `0`, `startNewGame(List.of("A", "B"))` | the bottom card of the draw pile is Attack, not a special cat (the deck was shuffled after the Exploding Kittens and special cats were added) | yes |
-| TC154 | `startNewGame(List.of("A", "B"))`, then `startNewGame(List.of("C", "D", "E"))` | `getPlayers()` names are `["C", "D", "E"]` (the old players are cleared) | yes |
+| Test Case # | System under test | Expected output                                                                                                                                                                                                                                                                                                                                                          | Implemented? |
+|-------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
+| TC2 | `startNewGame(List.of("A", "B"))` | 2 alive players named `"A"`, `"B"`; each hand is 6 cards (1 Defuse + 5 non-EK from {See_The_Future, Attack, Shuffle, Gamble_Cat, Nope, Kitty_Litter, Tacocat, Cattermelon, Beard_Cat, Hairy_Potato_Cat}, no EK); pile has 1 EK and 4 Defuse; across hands+pile: 10 STF, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 4 of each regular cat, 6 Defuse, 1 EK | yes          |
+| TC3 | `startNewGame(List.of("A", "B", "C", "D"))` | 4 alive players; each hand same shape as TC2; pile has 3 EK and 2 Defuse; across hands+pile: 10 STF, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 4 of each regular cat, 6 Defuse, 3 EK                                                                                                                                                                    | yes          |
+| TC4 | `startNewGame(List.of("A"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
+| TC5 | `startNewGame(List.of("A", "B", "C", "D", "E"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
+| TC6 | `startNewGame(List.of())` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
+| TC7 | `startNewGame(List.of("", "B"))` | throws `IllegalArgumentException` with message `"gameManager.playerName.blank"`                                                                                                                                                                                                                                                                                          | yes          |
+| TC34 | `startNewGame(List.of("A", "B"))` again after `"A"` played Attack | `getDiscardPile()` is empty; `getTurnsRemaining()` is `1`                                                                                                                                                                                                                                                                                                                | yes          |
+| TC107 | startNewGame(List.of("A", "B")) | draw pile has exactly one each of Special_Cat_1, Special_Cat_2, Special_Cat_3, Special_Cat_4; no hand has any special cat                                                                                                                                                                                                                                                | yes          |
+| TC108 | startNewGame(List.of("A", "B", "C", "D")) | draw pile has 4 special cats; no hand has any special cat                                                                                                                                                                                                                                                                                                                | yes          |
+| TC152 | `Random` always `0` (a shuffle moves the top card to the bottom), `startNewGame(List.of("A", "B"))` | `"B"`'s hand has exactly 1 Attack (the deck was shuffled before dealing)                                                                                                                                                                                                                                                                                                 | yes          |
+| TC153 | `Random` always `0`, `startNewGame(List.of("A", "B"))` | the bottom card of the draw pile is Attack, not a special cat (the deck was shuffled after the Exploding Kittens and special cats were added)                                                                                                                                                                                                                            | yes          |
+| TC154 | `startNewGame(List.of("A", "B"))`, then `startNewGame(List.of("C", "D", "E"))` | `getPlayers()` names are `["C", "D", "E"]` (the old players are cleared)                                                                                                                                                                                                                                                                                                 | yes          |
 
 ---
 
@@ -146,13 +146,13 @@ Starting cards: 10 See_The_Future, 5 Attack, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 
 |-------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
 | TC41 | `playSeeTheFuture()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"`                                                                                                                  | yes          |
 | TC42 | 3 players, current player `"A"` has no See the Future (all 5 removed), `playSeeTheFuture()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, draw pile and discard pile unchanged                                                                  | yes          |
-| TC43 | 2 players, `"A"` holds 5 See the Future, `playSeeTheFuture()` | returns the top 3 cards of the draw pile, top first; draw pile unchanged (same 43 cards, same order); See the Future is the last card of the discard pile; `"A"` holds 4 See the Future | yes          |
-| TC44 | 4 players, `Random` always `bound - 1` (`"D"` starts), draw pile has 33 cards (29 plus the 4 special cats), `playSeeTheFuture()` | returns the top 3 of the 33 cards; current player is still `"D"`; turns remaining is still `1`                                                                                          | yes          |
+| TC43 | 2 players, `"A"` holds 5 See the Future, `playSeeTheFuture()` | returns the top 3 cards of the draw pile, top first; draw pile unchanged (same 47 cards, same order); See the Future is the last card of the discard pile; `"A"` holds 4 See the Future | yes          |
+| TC44 | 4 players, `Random` always `bound - 1` (`"D"` starts), draw pile has 37 cards (33 plus the 4 special cats), `playSeeTheFuture()` | returns the top 3 of the 37 cards; current player is still `"D"`; turns remaining is still `1`                                                                                          | yes          |
 | TC45 | 2 players, `"A"` attacks `"B"`, `"B"` plays See the Future | current player is still `"B"`; turns remaining is still `2`                                                                                                                             | yes          |
 | TC46 | 2 players, `"A"` plays See the Future, then `.clear()` on the returned list | later `getDrawPile()` unchanged                                                                                                                                                         | yes          |
 | TC47 | draw pile has fewer than 3 cards, `playSeeTheFuture()` | CAN'T SET: no way to draw from the pile through `GameManager` yet; add once a draw method exists (expected: returns all remaining cards)                                                | no           |
 | TC128 | 2 players, `"A"` holds See the Future, `"B"` plays a Nope, then `playSeeTheFuture()` | returns an empty list; See the Future is on the discard pile; `isNoped()` is `false`                                                                                                    | yes          |
-| TC155 | 2 players, `"B"` Nopes `"A"`'s See the Future, then add a card to the returned list | no exception; the list now has 1 card (a Noped See the Future still returns a list the caller can change, like TC46) | yes |
+| TC155 | 2 players, `"B"` Nopes `"A"`'s See the Future, then add a card to the returned list | no exception; the list now has 1 card (a Noped See the Future still returns a list the caller can change, like TC46)                                                                    | yes |
 
 ---
 
@@ -385,3 +385,32 @@ Deck supply (to match base Exploding Kittens / the example repo): **4 Skip** car
 | TC166 | 2 players, `"B"` unlucky Gamble Cat (extra draw set, no draw yet), `"B"` holds Skip, `playSkip()` | Skip on discard pile; extra-draw / mid-draw cleared; turn ends like a normal Skip (current player is `"A"`; turns remaining `1`); draw pile unchanged | yes |
 | TC167 | 2 players, `"A"` holds Skip, `"B"` plays a Nope, then `playSkip()` | Skip is on the discard pile and not in `"A"`'s hand; current player is still `"A"`; turns remaining is `1`; `isNoped()` is `false` | yes |
 | TC168 | 2 players, `"A"` holds Skip, `"B"` plays a Nope, `"A"` plays a Nope back, then `playSkip()` | the Skip happens: current player is `"B"`; turns remaining is `1`; `isNoped()` is `false` | yes |
+
+
+---
+
+## Method 23: `public void playKittyLitter()`
+
+Plays a Kitty Litter (custom card) from the current player's hand. The Kitty Litter goes to the discard pile and the **top card of the draw pile moves to the bottom**. Nobody sees the card. The turn does **not** end, so turns remaining and current player stay the same. A Noped Kitty Litter is discarded but the draw pile is unchanged. Rejected between the two draws of an unlucky Gamble Cat (`mustFinishDrawing`).
+
+##### Steps 1–3 (intermediate)
+
+| Step | Input / partition | Output / effect |
+|------|-------------------|-----------------|
+| Step 1 | current player holds Kitty Litter; game started | Kitty Litter discarded; top card of draw pile moved to bottom; turn continues |
+| Step 2 | game state | void / `IllegalStateException` |
+| Step 3 | not started; no Kitty Litter; normal turn; under Attack (owe 2); 2 Kitty Litters in hand; Noped / Nope-on-Nope; mid unlucky draw | see Step 4 |
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC169 | `playKittyLitter()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes          |
+| TC170 | 3 players, current player `"A"` has no Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, draw pile and discard pile unchanged | yes          |
+| TC171 | 2 players, `"A"` holds 1 Kitty Litter, `playKittyLitter()` | Kitty Litter removed from `"A"`'s hand and is the last card of the discard pile; old top card is now the last card of the draw pile; every other card moves up by one; draw pile size unchanged | yes          |
+| TC172 | 2 players, `"A"` holds 1 Kitty Litter, `playKittyLitter()` | current player is still `"A"`; turns remaining is still `1` | yes          |
+| TC173 | 2 players, `"A"` attacks `"B"`, `"B"` holds Kitty Litter, `playKittyLitter()` | current player is still `"B"`; turns remaining is still `2` | yes          |
+| TC174 | 3 players, `"A"` holds 2 Kitty Litters, `playKittyLitter()` | exactly one Kitty Litter removed; one still in `"A"`'s hand | yes          |
+| TC175 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Kitty Litter still in hand; draw pile unchanged | yes          |
+| TC176 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, then `playKittyLitter()` | Kitty Litter is on the discard pile; draw pile order unchanged; `isNoped()` is `false` | yes          |
+| TC177 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, `"A"` plays a Nope back, then `playKittyLitter()` | the effect happens: old top card is now at the bottom of the draw pile; `isNoped()` is `false` | yes          |
