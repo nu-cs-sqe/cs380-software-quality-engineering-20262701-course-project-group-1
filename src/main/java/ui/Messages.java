@@ -10,6 +10,9 @@ public class Messages {
 
     private static final String BASE_NAME = "messages";
 
+    private static final ResourceBundle.Control NO_FALLBACK =
+            ResourceBundle.Control.getNoFallbackControl(ResourceBundle.Control.FORMAT_PROPERTIES);
+
     private final ResourceBundle bundle;
 
     /**
@@ -29,7 +32,7 @@ public class Messages {
      * @param locale the language to show
      */
     Messages(String baseName, Locale locale) {
-        this.bundle = ResourceBundle.getBundle(baseName, locale);
+        this.bundle = ResourceBundle.getBundle(baseName, locale, NO_FALLBACK);
     }
 
     /**

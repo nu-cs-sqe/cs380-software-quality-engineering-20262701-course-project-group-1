@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Locale;
+import java.util.ResourceBundle;
 import org.junit.jupiter.api.Test;
 
 class MessagesTest {
@@ -26,5 +27,20 @@ class MessagesTest {
         Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
 
         assertEquals("你好", messages.get("greeting"));
+    }
+
+    @Test
+    void get_englishWhileDefaultLocaleIsChinese_returnsEnglishText() {
+        Locale original = Locale.getDefault();
+        Locale.setDefault(Locale.SIMPLIFIED_CHINESE);
+        ResourceBundle.clearCache();
+        try {
+            Messages messages = new Messages("testmessages", Locale.ENGLISH);
+
+            assertEquals("Hello", messages.get("greeting"));
+        } finally {
+            Locale.setDefault(original);
+            ResourceBundle.clearCache();
+        }
     }
 }

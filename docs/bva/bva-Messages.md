@@ -28,7 +28,7 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 | TC5 | English; text has `{0}` and `{1}`; 2 args | both replaced in order | no           |
 | TC6 | English; key does not exist | returns the key itself | no           |
 | TC7 | Unsupported locale (`Locale.FRENCH`) | English text | no           |
-| TC8 | English requested while JVM default locale is `zh_CN` | English text (does not fall back to the default locale) | no           |
+| TC8 | English requested while JVM default locale is `zh_CN` | English text (does not fall back to the default locale) | yes          |
 | TC9 | Simplified Chinese; key only exists in the English file | English text | no           |
 | TC10 | English; text contains `''` (escaped apostrophe) | single `'` in output | no           |
 
