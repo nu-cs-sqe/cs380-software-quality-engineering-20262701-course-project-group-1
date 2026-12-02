@@ -1,0 +1,41 @@
+# BVA Analysis for `Messages`
+
+`Messages` looks up player-facing text by key in a `ResourceBundle` and fills in `{0}`, `{1}` placeholders with `MessageFormat`. Adding a language only needs a new `messages_xx.properties` file.
+
+Tests use a separate test bundle (`src/test/resources/testmessages*.properties`) so they don't break when real translations change.
+
+---
+
+## Method 1: `public Messages(Locale locale)`
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC1 | `new Messages(Locale.ENGLISH)` | constructs without exception | no |
+
+---
+
+## Method 2: `public String get(String key, Object... args)`
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC2 | English; key exists; no args | English text | no |
+| TC3 | Simplified Chinese; key exists; no args | Chinese text | no |
+| TC4 | English; text has `{0}`; 1 arg `"A"` | `{0}` replaced with `A` | no |
+| TC5 | English; text has `{0}` and `{1}`; 2 args | both replaced in order | no |
+| TC6 | English; key does not exist | returns the key itself | no |
+| TC7 | Unsupported locale (`Locale.FRENCH`) | English text | no |
+| TC8 | English requested while JVM default locale is `zh_CN` | English text (does not fall back to the default locale) | no |
+| TC9 | Simplified Chinese; key only exists in the English file | English text | no |
+| TC10 | English; text contains `''` (escaped apostrophe) | single `'` in output | no |
+
+---
+
+## Real properties files
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC11 | every key in `messages.properties` | also exists in `messages_zh_CN.properties` | no |
