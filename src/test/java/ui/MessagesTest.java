@@ -71,4 +71,11 @@ class MessagesTest {
 
         assertEquals("Hello", messages.get("greeting"));
     }
+
+    @Test
+    void get_chineseKeyOnlyInEnglish_returnsEnglishText() {
+        Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
+
+        assertEquals("Only English", messages.get("onlyEnglish"));
+    }
 }
