@@ -745,7 +745,7 @@ class GameLoopTest {
         b.addCard(new Card(CardType.Nope));
         ensureInHand(a, CardType.Kitty_Litter);
         int index = indexOfType(a, CardType.Kitty_Litter);
-        List<Card> pileBefore = manager.getDrawPile();
+        final List<Card> pileBefore = manager.getDrawPile();
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nB\nq\n");
