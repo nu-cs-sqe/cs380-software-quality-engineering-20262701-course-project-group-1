@@ -64,4 +64,11 @@ class MessagesTest {
 
         assertEquals("noSuchKey", messages.get("noSuchKey"));
     }
+
+    @Test
+    void get_unsupportedLocale_returnsEnglishText() {
+        Messages messages = new Messages("testmessages", Locale.FRENCH);
+
+        assertEquals("Hello", messages.get("greeting"));
+    }
 }
