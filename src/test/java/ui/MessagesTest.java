@@ -3,8 +3,17 @@ package ui;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
+import java.util.Objects;
+import java.util.Properties;
 import java.util.ResourceBundle;
+import java.util.Set;
+import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 
 class MessagesTest {
@@ -84,5 +93,26 @@ class MessagesTest {
         Messages messages = new Messages("testmessages", Locale.ENGLISH);
 
         assertEquals("Don't stop", messages.get("apostrophe"));
+    }
+
+    @Test
+    void realBundles_chineseHasEveryEnglishKey() throws IOException {
+        Properties english = load("/messages.properties");
+        Properties chinese = load("/messages_zh_CN.properties");
+
+        Set<String> missing = new TreeSet<>(english.stringPropertyNames());
+        missing.removeAll(chinese.stringPropertyNames());
+
+        assertEquals(Set.of(), missing);
+    }
+
+    private static Properties load(String path) throws IOException {
+        Properties properties = new Properties();
+        InputStream stream = Objects.requireNonNull(
+                MessagesTest.class.getResourceAsStream(path), path);
+        try (Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+            properties.load(reader);
+        }
+        return properties;
     }
 }
