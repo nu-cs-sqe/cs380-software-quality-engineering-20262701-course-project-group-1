@@ -35,7 +35,7 @@ Valid input is an interval `[1, number of languages]` = `[1, 2]`.
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
 | TC3 | input `"1"` | prints `"1 = English"`, `"2 = 简体中文"`, `"Choose a language / 选择语言:"` | yes          |
-| TC4 | input `"1"` (lower bound) | returns English messages | no           |
+| TC4 | input `"1"` (lower bound) | returns English messages | yes          |
 | TC5 | input `"2"` (upper bound) | returns Simplified Chinese messages | no           |
 | TC6 | input `"0"` then `"1"` (just below lower bound) | prints `"Invalid input / 输入无效"`, asks again, returns English | no           |
 | TC7 | input `"3"` then `"2"` (just above upper bound) | prints `"Invalid input / 输入无效"`, asks again, returns Chinese | no           |

@@ -43,4 +43,11 @@ class LanguageMenuTest {
 
         assertEquals("1 = English\n2 = 简体中文\nChoose a language / 选择语言:\n", output());
     }
+
+    @Test
+    void choose_one_returnsEnglish() {
+        Messages messages = menuWithInput("1\n").choose();
+
+        assertEquals("English", messages.get("language.name"));
+    }
 }
