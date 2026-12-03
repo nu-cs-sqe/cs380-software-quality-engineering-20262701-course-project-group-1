@@ -221,4 +221,11 @@ class TerminalPrintingTest {
 
         assertEquals("0：Attack\n", output());
     }
+
+    @Test
+    void printDiscardTop_chinese_empty() {
+        chinesePrinter().printDiscardTop(List.of());
+
+        assertEquals("弃牌堆：空\n", output());
+    }
 }

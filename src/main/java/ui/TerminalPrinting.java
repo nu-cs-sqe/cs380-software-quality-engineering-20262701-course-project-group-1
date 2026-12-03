@@ -86,7 +86,7 @@ public class TerminalPrinting {
      */
     public void printDiscardTop(List<Card> discardPile) {
         if (discardPile.isEmpty()) {
-            out.println("Discard: empty");
+            out.println(messages.get("terminal.discardEmpty"));
             return;
         }
         Card top = discardPile.get(discardPile.size() - 1);
