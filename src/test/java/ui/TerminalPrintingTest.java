@@ -235,4 +235,11 @@ class TerminalPrintingTest {
 
         assertEquals("弃牌堆顶：Attack\n", output());
     }
+
+    @Test
+    void printSeeTheFuture_chinese_noCards() {
+        chinesePrinter().printSeeTheFuture(List.of());
+
+        assertEquals("预见未来：\n没有牌\n", output());
+    }
 }

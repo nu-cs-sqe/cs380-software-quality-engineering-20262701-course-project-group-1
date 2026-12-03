@@ -142,7 +142,7 @@ The English constructor keeps the existing output, so TC1–TC17 stay the same.
 | TC22 | `printHand`; one `Attack` | `"0：Attack"` | yes          |
 | TC23 | `printDiscardTop`; empty pile | `"弃牌堆：空"` | yes          |
 | TC24 | `printDiscardTop`; top is `Attack` | `"弃牌堆顶：Attack"` | yes          |
-| TC25 | `printSeeTheFuture`; no cards | `"预见未来："`, `"没有牌"` | no           |
+| TC25 | `printSeeTheFuture`; no cards | `"预见未来："`, `"没有牌"` | yes          |
 | TC26 | `printSeeTheFuture`; one `Attack` | `"预见未来："`, `"1：Attack"` | no           |
 | TC27 | `printEliminated("A")` | `"A 已出局"` | no           |
 | TC28 | `printWinner("A")` | `"A 获胜"` | no           |

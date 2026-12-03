@@ -99,9 +99,9 @@ public class TerminalPrinting {
      * @param topCards top of the draw pile first
      */
     public void printSeeTheFuture(List<Card> topCards) {
-        out.println("See the Future:");
+        out.println(messages.get("terminal.seeTheFuture"));
         if (topCards.isEmpty()) {
-            out.println("No cards");
+            out.println(messages.get("terminal.noCards"));
             return;
         }
         for (int i = 0; i < topCards.size(); i++) {
