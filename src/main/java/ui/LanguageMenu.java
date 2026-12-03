@@ -56,6 +56,9 @@ public class LanguageMenu {
     public Messages choose() {
         while (true) {
             out.println(inAllLanguages("language.prompt") + ":");
+            if (!in.hasNextLine()) {
+                return languages.get(0);
+            }
             int choice = toChoice(in.nextLine().trim());
             if (choice >= 1 && choice <= languages.size()) {
                 return languages.get(choice - 1);
