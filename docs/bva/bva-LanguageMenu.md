@@ -12,7 +12,7 @@ Tests for `choose()` use the languages English and Simplified Chinese (`[en, zh-
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC1 | `languages=en,zh-CN` | `[Locale.ENGLISH, Locale.SIMPLIFIED_CHINESE]` in that order | no |
+| TC1 | `languages=en,zh-CN` | `[Locale.ENGLISH, Locale.SIMPLIFIED_CHINESE]` in that order | yes          |
 
 ---
 
