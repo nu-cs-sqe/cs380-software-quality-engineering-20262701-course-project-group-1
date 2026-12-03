@@ -17,6 +17,7 @@ public class LanguageMenu {
 
     private final List<Messages> languages = new ArrayList<>();
     private final PrintStream out;
+    private final Scanner in;
 
     /**
      * Creates a menu with the supported languages.
@@ -29,6 +30,8 @@ public class LanguageMenu {
             languages.add(new Messages(locale));
         }
         this.out = out;
+        this.in = in;
+
     }
 
     /**
@@ -55,7 +58,8 @@ public class LanguageMenu {
             out.println((i + 1) + " = " + languages.get(i).get("language.name"));
         }
         out.println(inAllLanguages("language.prompt") + ":");
-        return languages.get(0);
+        int choice = Integer.parseInt(in.nextLine().trim());
+        return languages.get(choice - 1);
     }
 
     private String inAllLanguages(String key) {
