@@ -120,6 +120,7 @@ public class GameManager {
      */
     public void playAttack() {
         if (playFromHand(CardType.Attack)) {
+            bombSquadArmed = false;
             turnManager.attackNextPlayer();
         }
     }
@@ -135,6 +136,7 @@ public class GameManager {
      */
     public void playSkip() {
         if (playFromHand(CardType.Skip)) {
+            bombSquadArmed = false;
             turnManager.cancelExtraDraw();
             turnManager.endTurn();
         }
@@ -237,6 +239,7 @@ public class GameManager {
         Card card = deck.drawCard();
         Player current = getCurrentPlayer();
         if (card.getTypeofCard() != CardType.Exploding_Kitten) {
+            bombSquadArmed = false;
             current.addCard(card);
             turnManager.endTurn();
         } else if (current.hasCard(CardType.Defuse) || bombSquadArmed) {
@@ -318,6 +321,7 @@ public class GameManager {
             return false;
         }
         if (random.nextInt(GAMBLE_CHOICES) == 0) {
+            bombSquadArmed = false;
             turnManager.endTurn();
             return true;
         }

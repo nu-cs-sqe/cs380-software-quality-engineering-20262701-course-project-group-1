@@ -2737,4 +2737,141 @@ class GameManagerTest {
         assertEquals(pileBefore, manager.getDrawPile());
         assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
     }
+
+    @Test
+    void drawCard_armedBombSquad_normalCard_chargeExpiresAndTurnPasses() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        Card top = new Card(CardType.See_The_Future);
+        manager.placeOnTopOfDrawPile(top);
+
+        Card drawn = manager.drawCard();
+
+        assertSame(top, drawn);
+        assertTrue(a.getHand().contains(top));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertFalse(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void drawCard_chargeDoesNotProtectNextPlayer() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.drawCard();
+        Player b = manager.getPlayers().get(1);
+        b.removeCardOfType(CardType.Defuse);
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+
+        manager.drawCard();
+
+        assertFalse(b.isAlive());
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Exploding_Kitten));
+        assertEquals("A", manager.getCurrentPlayer().getName());
+    }
+
+    @Test
+    void playSkip_armedBombSquad_chargeExpires() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.Skip));
+        manager.playBombSquadCat();
+
+        manager.playSkip();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertFalse(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void playAttack_armedBombSquad_chargeExpires() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.Attack));
+        manager.playBombSquadCat();
+
+        manager.playAttack();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(2, manager.getTurnsRemaining());
+        assertFalse(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void playGambleCat_luckyWhileArmed_chargeExpires() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.Gamble_Cat));
+        manager.playBombSquadCat();
+
+        boolean turnEnded = manager.playGambleCat();
+
+        assertTrue(turnEnded);
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertFalse(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void playShuffle_armedBombSquad_chargeStaysArmed() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.Shuffle));
+        manager.playBombSquadCat();
+
+        manager.playShuffle();
+
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertTrue(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void playSeeTheFuture_armedBombSquad_chargeStaysArmed() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.See_The_Future));
+        manager.playBombSquadCat();
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        List<Card> seen = manager.playSeeTheFuture();
+
+        assertEquals(3, seen.size());
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertTrue(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void playBombSquadCat_afterChargeExpires_canArmAgain() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.Skip));
+        manager.playBombSquadCat();
+        manager.playSkip();
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.drawCard();
+
+        manager.playBombSquadCat();
+
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
+        assertTrue(manager.isBombSquadArmed());
+        assertSame(a, manager.getCurrentPlayer());
+    }
 }
