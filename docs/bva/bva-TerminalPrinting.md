@@ -99,7 +99,7 @@ Top of draw pile first. Does not mutate the list.
 
 ---
 
-## Method 9: `public void printMessage(String message)`
+## Method 9: `public void printMessage(String key, Object... args)`
 
 ##### All-combination or each-choice: each-choice
 

@@ -38,4 +38,4 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC11 | every key in `messages.properties` | also exists in `messages_zh_CN.properties` | no |
+| TC11 | every key in `messages.properties` | also exists in `messages_zh_CN.properties` | yes          |
