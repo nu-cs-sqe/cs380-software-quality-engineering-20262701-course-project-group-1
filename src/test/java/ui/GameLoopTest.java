@@ -520,7 +520,7 @@ class GameLoopTest {
 
         runTurnsWithInput(manager, out, index + "\nA\n\n\nq\n");
 
-        assertTrue(outputOf(out).contains("gameManager.play.notInHand"));
+        assertTrue(outputOf(out).contains("You don't have that card."));
         assertSame(b, manager.getCurrentPlayer());
     }
 

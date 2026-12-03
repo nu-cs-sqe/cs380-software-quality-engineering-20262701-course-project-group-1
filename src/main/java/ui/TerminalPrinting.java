@@ -133,7 +133,7 @@ public class TerminalPrinting {
      * @param message the text to print
      */
     public void printMessage(String message) {
-        out.println(message);
+        out.println(messages.get(message));
     }
 
     /**

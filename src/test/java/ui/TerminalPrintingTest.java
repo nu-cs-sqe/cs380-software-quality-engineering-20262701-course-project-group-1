@@ -270,4 +270,12 @@ class TerminalPrintingTest {
 
         assertEquals("赌徒猫：运气不好！抽两张牌才能结束回合\n", output());
     }
+
+    @Test
+    void printMessage_chinese_translatesKey() {
+        chinesePrinter().printMessage("gameManager.notStarted");
+
+        assertEquals("游戏还没有开始。\n", output());
+    }
+    
 }
