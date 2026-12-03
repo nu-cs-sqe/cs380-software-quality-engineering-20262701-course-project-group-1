@@ -228,4 +228,11 @@ class TerminalPrintingTest {
 
         assertEquals("弃牌堆：空\n", output());
     }
+
+    @Test
+    void printDiscardTop_chinese_attackOnTop() {
+        chinesePrinter().printDiscardTop(List.of(new Card(CardType.Attack)));
+
+        assertEquals("弃牌堆顶：Attack\n", output());
+    }
 }

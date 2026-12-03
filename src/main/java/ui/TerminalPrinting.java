@@ -90,7 +90,7 @@ public class TerminalPrinting {
             return;
         }
         Card top = discardPile.get(discardPile.size() - 1);
-        out.println("Discard top: " + top.getTypeofCard());
+        out.println(messages.get("terminal.discardTop", top.getTypeofCard()));
     }
 
     /**
