@@ -105,7 +105,8 @@ public class TerminalPrinting {
             return;
         }
         for (int i = 0; i < topCards.size(); i++) {
-            out.println(messages.get("terminal.futureCard", i + 1, topCards.get(i).getTypeofCard()));
+            out.println(messages.get(
+                    "terminal.futureCard", i + 1, topCards.get(i).getTypeofCard()));
         }
     }
 
