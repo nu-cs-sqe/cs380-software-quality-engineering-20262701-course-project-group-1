@@ -242,4 +242,11 @@ class TerminalPrintingTest {
 
         assertEquals("预见未来：\n没有牌\n", output());
     }
+
+    @Test
+    void printSeeTheFuture_chinese_oneAttack() {
+        chinesePrinter().printSeeTheFuture(List.of(new Card(CardType.Attack)));
+
+        assertEquals("预见未来：\n1：Attack\n", output());
+    }
 }
