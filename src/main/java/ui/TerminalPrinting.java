@@ -43,12 +43,12 @@ public class TerminalPrinting {
     public void printSetup(List<Player> players, Player currentPlayer) {
         for (Player player : players) {
             if (player.isAlive()) {
-                out.println(player.getName() + " alive");
+                out.println(messages.get("terminal.playerAlive", player.getName()));
             } else {
-                out.println(player.getName() + " eliminated");
+                out.println(messages.get("terminal.playerEliminated", player.getName()));
             }
         }
-        out.println("Current turn: " + currentPlayer.getName());
+        out.println(messages.get("terminal.currentTurn", currentPlayer.getName()));
     }
 
     /**

@@ -136,17 +136,17 @@ The English constructor keeps the existing output, so TC1–TC17 stay the same.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC19 | `printSetup`; `"A"`, `"B"`; current `"A"` | `"A 存活"`, `"B 存活"`, `"当前回合：A"` | no |
-| TC20 | `printTurn("A", 1, 5)` | `"回合：A"`, `"剩余回合数：1"`, `"牌堆剩余：5"` | no |
-| TC21 | `printHand`; empty hand | `"手牌为空"` | no |
-| TC22 | `printHand`; one `Attack` | `"0：Attack"` | no |
-| TC23 | `printDiscardTop`; empty pile | `"弃牌堆：空"` | no |
-| TC24 | `printDiscardTop`; top is `Attack` | `"弃牌堆顶：Attack"` | no |
-| TC25 | `printSeeTheFuture`; no cards | `"预见未来："`, `"没有牌"` | no |
-| TC26 | `printSeeTheFuture`; one `Attack` | `"预见未来："`, `"1：Attack"` | no |
-| TC27 | `printEliminated("A")` | `"A 已出局"` | no |
-| TC28 | `printWinner("A")` | `"A 获胜"` | no |
-| TC29 | `printGambleResult(true)` | `"赌徒猫：运气不错！本回合结束，不用抽牌"` | no |
-| TC30 | `printGambleResult(false)` | `"赌徒猫：运气不好！抽两张牌才能结束回合"` | no |
-| TC31 | `printMessage("gameManager.notStarted")` | `"游戏还没有开始。"` | no |
-| TC32 | `printMessage("gameLoop.enterPlayerName", 1)` | `"请输入玩家 1 的名字："` | no |
+| TC19 | `printSetup`; `"A"`, `"B"`; current `"A"` | `"A 存活"`, `"B 存活"`, `"当前回合：A"` | yes          |
+| TC20 | `printTurn("A", 1, 5)` | `"回合：A"`, `"剩余回合数：1"`, `"牌堆剩余：5"` | no           |
+| TC21 | `printHand`; empty hand | `"手牌为空"` | no           |
+| TC22 | `printHand`; one `Attack` | `"0：Attack"` | no           |
+| TC23 | `printDiscardTop`; empty pile | `"弃牌堆：空"` | no           |
+| TC24 | `printDiscardTop`; top is `Attack` | `"弃牌堆顶：Attack"` | no           |
+| TC25 | `printSeeTheFuture`; no cards | `"预见未来："`, `"没有牌"` | no           |
+| TC26 | `printSeeTheFuture`; one `Attack` | `"预见未来："`, `"1：Attack"` | no           |
+| TC27 | `printEliminated("A")` | `"A 已出局"` | no           |
+| TC28 | `printWinner("A")` | `"A 获胜"` | no           |
+| TC29 | `printGambleResult(true)` | `"赌徒猫：运气不错！本回合结束，不用抽牌"` | no           |
+| TC30 | `printGambleResult(false)` | `"赌徒猫：运气不好！抽两张牌才能结束回合"` | no           |
+| TC31 | `printMessage("gameManager.notStarted")` | `"游戏还没有开始。"` | no           |
+| TC32 | `printMessage("gameLoop.enterPlayerName", 1)` | `"请输入玩家 1 的名字："` | no           |

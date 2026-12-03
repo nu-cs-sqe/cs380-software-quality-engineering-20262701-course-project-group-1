@@ -30,6 +30,12 @@ class TerminalPrintingTest {
         return buffer.toString(StandardCharsets.UTF_8);
     }
 
+    private TerminalPrinting chinesePrinter() {
+        return new TerminalPrinting(
+                new PrintStream(buffer, true, StandardCharsets.UTF_8),
+                new Messages(Locale.SIMPLIFIED_CHINESE));
+    }
+
     @Test
     void constructor_doesNotThrow() {
         assertDoesNotThrow(() -> new TerminalPrinting(System.out));
@@ -183,5 +189,15 @@ class TerminalPrintingTest {
     @Test
     void constructor_withMessages_doesNotThrow() {
         assertDoesNotThrow(() -> new TerminalPrinting(System.out, new Messages(Locale.ENGLISH)));
+    }
+
+    @Test
+    void printSetup_chinese_twoPlayers_currentA() {
+        Player a = new Player("A");
+        Player b = new Player("B");
+
+        chinesePrinter().printSetup(List.of(a, b), a);
+
+        assertEquals("A 存活\nB 存活\n当前回合：A\n", output());
     }
 }
