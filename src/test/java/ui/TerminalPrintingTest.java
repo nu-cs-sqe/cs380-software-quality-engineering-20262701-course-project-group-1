@@ -11,6 +11,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -177,5 +178,10 @@ class TerminalPrintingTest {
         printer.printHand(List.of(new Card(CardType.Special_Cat_1)));
 
         assertEquals("0: Fire Cat\n", output());
+    }
+
+    @Test
+    void constructor_withMessages_doesNotThrow() {
+        assertDoesNotThrow(() -> new TerminalPrinting(System.out, new Messages(Locale.ENGLISH)));
     }
 }

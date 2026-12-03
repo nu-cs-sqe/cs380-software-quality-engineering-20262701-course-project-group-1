@@ -4,6 +4,7 @@ import domain.Card;
 import domain.Player;
 import java.io.PrintStream;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Terminal output for Exploding Kittens session.
@@ -11,14 +12,26 @@ import java.util.List;
 public class TerminalPrinting {
 
     private final PrintStream out;
+    private final Messages messages;
 
     /**
-     * Creates a printer that writes to the given stream.
+     * Creates a printer that shows English text.
      *
      * @param out where to print
      */
     public TerminalPrinting(PrintStream out) {
+        this(out, new Messages(Locale.ENGLISH));
+    }
+
+    /**
+     * Creates a printer that shows text in the given language.
+     *
+     * @param out where to print
+     * @param messages the text for the chosen language
+     */
+    public TerminalPrinting(PrintStream out, Messages messages) {
         this.out = out;
+        this.messages = messages;
     }
 
     /**

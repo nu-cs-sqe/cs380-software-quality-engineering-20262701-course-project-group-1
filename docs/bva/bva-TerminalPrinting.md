@@ -126,7 +126,7 @@ Top of draw pile first. Does not mutate the list.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC18 | `new TerminalPrinting(out, new Messages(Locale.ENGLISH))` | constructs without exception | no |
+| TC18 | `new TerminalPrinting(out, new Messages(Locale.ENGLISH))` | constructs without exception | yes          |
 
 ---
 
