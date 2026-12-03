@@ -2500,4 +2500,60 @@ class GameManagerTest {
         assertEquals(1, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
         assertTrue(manager.isBombSquadArmed());
     }
+
+    @Test
+    void playBombSquadCat_alreadyArmed_secondPlayRejected() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playBombSquadCat);
+        assertEquals("gameManager.bombSquad.alreadyArmed", ex.getMessage());
+        assertEquals(1, countType(a.getHand(), CardType.Bomb_Squad_Cat));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
+        assertTrue(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void playBombSquadCat_kittenPending_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.drawCard();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        final List<Card> discardBefore = manager.getDiscardPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playBombSquadCat);
+        assertEquals("gameManager.kittenPending", ex.getMessage());
+        assertEquals(1, countType(a.getHand(), CardType.Bomb_Squad_Cat));
+        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(discardBefore, manager.getDiscardPile());
+    }
+
+    @Test
+    void playBombSquadCat_unluckyMidDraw_throwsMustFinishDrawing() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.Gamble_Cat));
+        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playGambleCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.drawCard();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playBombSquadCat);
+        assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
+        assertSame(b, manager.getCurrentPlayer());
+        assertEquals(1, countType(b.getHand(), CardType.Bomb_Squad_Cat));
+    }
 }

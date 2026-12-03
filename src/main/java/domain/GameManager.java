@@ -17,6 +17,8 @@ public class GameManager {
     private static final String NO_KITTEN = "gameManager.defuse.noKitten";
     private static final String NOT_OVER = "gameManager.notOver";
     private static final String MUST_FINISH_DRAWING = "gameManager.play.mustFinishDrawing";
+    private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
+    private static final String KITTEN_PENDING = "gameManager.kittenPending";
     private static final String INVALID_REINSERT_INDEX = "gameManager.defuse.invalidIndex";
     private static final int TOTAL_DEFUSES = 6;
     private static final int STARTING_GENERIC_CARDS = 5;
@@ -177,6 +179,13 @@ public class GameManager {
      *     Bomb Squad Cat card
      */
     public void playBombSquadCat() {
+        requireStarted();
+        if (bombSquadArmed) {
+            throw new IllegalStateException(ALREADY_ARMED);
+        }
+        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+            throw new IllegalStateException(KITTEN_PENDING);
+        }
         playFromHand(CardType.Bomb_Squad_Cat);
         bombSquadArmed = true;
     }
