@@ -178,6 +178,7 @@ public class GameManager {
      */
     public void playBombSquadCat() {
         playFromHand(CardType.Bomb_Squad_Cat);
+        bombSquadArmed = true;
     }
 
     /**

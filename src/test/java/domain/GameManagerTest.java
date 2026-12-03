@@ -2465,4 +2465,24 @@ class GameManagerTest {
         assertEquals(discardBefore, manager.getDiscardPile());
         assertFalse(manager.isBombSquadArmed());
     }
+
+    @Test
+    void playBombSquadCat_twoPlayers_cardDiscardedAndChargeArmed() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Card bombSquadCat = new Card(CardType.Bomb_Squad_Cat);
+        manager.getCurrentPlayer().addCard(bombSquadCat);
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playBombSquadCat();
+
+        Player a = manager.getPlayers().get(0);
+        assertEquals(0, countType(a.getHand(), CardType.Bomb_Squad_Cat));
+        List<Card> discard = manager.getDiscardPile();
+        assertSame(bombSquadCat, discard.get(discard.size() - 1));
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertTrue(manager.isBombSquadArmed());
+    }
 }
