@@ -263,4 +263,11 @@ class TerminalPrintingTest {
 
         assertEquals("A 获胜\n", output());
     }
+
+    @Test
+    void printGambleResult_chinese_unlucky() {
+        chinesePrinter().printGambleResult(false);
+
+        assertEquals("赌徒猫：运气不好！抽两张牌才能结束回合\n", output());
+    }
 }

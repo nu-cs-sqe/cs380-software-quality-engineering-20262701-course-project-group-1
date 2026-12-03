@@ -145,7 +145,7 @@ public class TerminalPrinting {
         if (turnEnded) {
             out.println("Gamble Cat: lucky! Your turn ends without drawing");
         } else {
-            out.println("Gamble Cat: unlucky! Draw two cards to end your turn");
+            out.println(messages.get("terminal.gambleUnlucky"));
         }
     }
 }
