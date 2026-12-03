@@ -2448,4 +2448,21 @@ class GameManagerTest {
                 manager::playBombSquadCat);
         assertEquals("gameManager.notStarted", ex.getMessage());
     }
+
+    @Test
+    void playBombSquadCat_noBombSquadCatInHand_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        final List<Card> handBefore = manager.getCurrentPlayer().getHand();
+        final List<Card> discardBefore = manager.getDiscardPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playBombSquadCat);
+        assertEquals("gameManager.play.notInHand", ex.getMessage());
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(handBefore, manager.getCurrentPlayer().getHand());
+        assertEquals(discardBefore, manager.getDiscardPile());
+        assertFalse(manager.isBombSquadArmed());
+    }
 }

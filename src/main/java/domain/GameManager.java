@@ -57,6 +57,7 @@ public class GameManager {
     private final Random random;
     private Deck deck;
     private boolean noped;
+    private boolean bombSquadArmed;
 
     /**
      * Creates a game manager that uses a new {@link Random} for shuffling and turn order.
@@ -176,7 +177,16 @@ public class GameManager {
      *     Bomb Squad Cat card
      */
     public void playBombSquadCat() {
-        requireStarted();
+        playFromHand(CardType.Bomb_Squad_Cat);
+    }
+
+    /**
+     * Returns whether the current player has an armed Bomb Squad Cat charge.
+     *
+     * @return true if a charge is armed for the current player's next draw
+     */
+    public boolean isBombSquadArmed() {
+        return bombSquadArmed;
     }
 
     /**
