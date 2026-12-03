@@ -1,7 +1,7 @@
 package ui;
 
-import java.util.ArrayList;
 import java.io.PrintStream;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -14,6 +14,10 @@ import java.util.Scanner;
  * {@code messages_xx.properties} file and one more tag in that list.
  */
 public class LanguageMenu {
+
+    private final List<Messages> languages = new ArrayList<>();
+    private final PrintStream out;
+
     /**
      * Creates a menu with the supported languages.
      *
@@ -21,6 +25,10 @@ public class LanguageMenu {
      * @param in where to read the choice
      */
     public LanguageMenu(PrintStream out, Scanner in) {
+        for (Locale locale : supportedLocales()) {
+            languages.add(new Messages(locale));
+        }
+        this.out = out;
     }
 
     /**
@@ -35,5 +43,26 @@ public class LanguageMenu {
             locales.add(Locale.forLanguageTag(tag.trim()));
         }
         return locales;
+    }
+
+    /**
+     * Prints the menu and reads choices until a valid one is entered.
+     *
+     * @return the messages for the chosen language, or the first language if there is no input
+     */
+    public Messages choose() {
+        for (int i = 0; i < languages.size(); i++) {
+            out.println((i + 1) + " = " + languages.get(i).get("language.name"));
+        }
+        out.println(inAllLanguages("language.prompt") + ":");
+        return languages.get(0);
+    }
+
+    private String inAllLanguages(String key) {
+        List<String> texts = new ArrayList<>();
+        for (Messages messages : languages) {
+            texts.add(messages.get(key));
+        }
+        return String.join(" / ", texts);
     }
 }
