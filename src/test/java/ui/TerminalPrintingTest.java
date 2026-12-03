@@ -198,7 +198,7 @@ class TerminalPrintingTest {
 
         chinesePrinter().printSetup(List.of(a, b), a);
 
-        assertEquals("A 存活\nB 存活\n当前回合：A\n", output());
+        assertEquals("A 还活着\nB 还活着\n当前回合：A\n", output());
     }
 
     @Test
@@ -212,7 +212,7 @@ class TerminalPrintingTest {
     void printHand_chinese_empty() {
         chinesePrinter().printHand(List.of());
 
-        assertEquals("手牌为空\n", output());
+        assertEquals("两手空空，一张牌都没有\n", output());
     }
 
     @Test
@@ -240,7 +240,7 @@ class TerminalPrintingTest {
     void printSeeTheFuture_chinese_noCards() {
         chinesePrinter().printSeeTheFuture(List.of());
 
-        assertEquals("预见未来：\n没有牌\n", output());
+        assertEquals("预见未来：\n牌堆已经空空如也\n", output());
     }
 
     @Test
@@ -254,21 +254,21 @@ class TerminalPrintingTest {
     void printEliminated_chinese_playerA() {
         chinesePrinter().printEliminated(new Player("A"));
 
-        assertEquals("A 已出局\n", output());
+        assertEquals("A 被炸飞了，出局！\n", output());
     }
 
     @Test
     void printWinner_chinese_playerA() {
         chinesePrinter().printWinner(new Player("A"));
 
-        assertEquals("A 获胜\n", output());
+        assertEquals("A 是最后的幸存者，获胜！\n", output());
     }
 
     @Test
     void printGambleResult_chinese_unlucky() {
         chinesePrinter().printGambleResult(false);
 
-        assertEquals("赌徒猫：运气不好！抽两张牌才能结束回合\n", output());
+        assertEquals("赌徒猫：赌输了:(要抽两张牌才能结束回合\n", output());
     }
 
     @Test
@@ -289,6 +289,6 @@ class TerminalPrintingTest {
     void printGambleResult_chinese_lucky() {
         chinesePrinter().printGambleResult(true);
 
-        assertEquals("赌徒猫：运气不错！本回合结束，不用抽牌\n", output());
+        assertEquals("赌徒猫：赌赢了^^本回合直接结束，不用抽牌\n", output());
     }
 }
