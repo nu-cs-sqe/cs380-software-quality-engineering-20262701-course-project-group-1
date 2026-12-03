@@ -139,7 +139,7 @@ The English constructor keeps the existing output, so TC1–TC17 stay the same.
 | TC19 | `printSetup`; `"A"`, `"B"`; current `"A"` | `"A 存活"`, `"B 存活"`, `"当前回合：A"` | yes          |
 | TC20 | `printTurn("A", 1, 5)` | `"回合：A"`, `"剩余回合数：1"`, `"牌堆剩余：5"` | yes          |
 | TC21 | `printHand`; empty hand | `"手牌为空"` | yes          |
-| TC22 | `printHand`; one `Attack` | `"0：Attack"` | no           |
+| TC22 | `printHand`; one `Attack` | `"0：Attack"` | yes          |
 | TC23 | `printDiscardTop`; empty pile | `"弃牌堆：空"` | no           |
 | TC24 | `printDiscardTop`; top is `Attack` | `"弃牌堆顶：Attack"` | no           |
 | TC25 | `printSeeTheFuture`; no cards | `"预见未来："`, `"没有牌"` | no           |

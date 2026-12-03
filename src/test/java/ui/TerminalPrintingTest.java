@@ -214,4 +214,11 @@ class TerminalPrintingTest {
 
         assertEquals("手牌为空\n", output());
     }
+
+    @Test
+    void printHand_chinese_oneAttack() {
+        chinesePrinter().printHand(List.of(new Card(CardType.Attack)));
+
+        assertEquals("0：Attack\n", output());
+    }
 }

@@ -75,7 +75,7 @@ public class TerminalPrinting {
             return;
         }
         for (int i = 0; i < hand.size(); i++) {
-            out.println(i + ": " + hand.get(i).getTypeofCard());
+            out.println(messages.get("terminal.handCard", i, hand.get(i).getTypeofCard()));
         }
     }
 
