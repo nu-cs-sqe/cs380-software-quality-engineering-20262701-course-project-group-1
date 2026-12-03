@@ -2,6 +2,7 @@ package ui;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -56,5 +57,13 @@ class LanguageMenuTest {
         Messages messages = menuWithInput("2\n").choose();
 
         assertEquals("简体中文", messages.get("language.name"));
+    }
+
+    @Test
+    void choose_zeroThenOne_printsInvalidAndReturnsEnglish() {
+        Messages messages = menuWithInput("0\n1\n").choose();
+
+        assertTrue(output().contains("Invalid input / 输入无效\n"));
+        assertEquals("English", messages.get("language.name"));
     }
 }

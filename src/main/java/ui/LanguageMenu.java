@@ -54,12 +54,14 @@ public class LanguageMenu {
      * @return the messages for the chosen language, or the first language if there is no input
      */
     public Messages choose() {
-        for (int i = 0; i < languages.size(); i++) {
-            out.println((i + 1) + " = " + languages.get(i).get("language.name"));
+        while (true) {
+            out.println(inAllLanguages("language.prompt") + ":");
+            int choice = Integer.parseInt(in.nextLine().trim());
+            if (choice >= 1) {
+                return languages.get(choice - 1);
+            }
+            out.println(inAllLanguages("language.invalid"));
         }
-        out.println(inAllLanguages("language.prompt") + ":");
-        int choice = Integer.parseInt(in.nextLine().trim());
-        return languages.get(choice - 1);
     }
 
     private String inAllLanguages(String key) {
