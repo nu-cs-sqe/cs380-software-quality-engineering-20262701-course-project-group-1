@@ -249,4 +249,11 @@ class TerminalPrintingTest {
 
         assertEquals("预见未来：\n1：Attack\n", output());
     }
+
+    @Test
+    void printEliminated_chinese_playerA() {
+        chinesePrinter().printEliminated(new Player("A"));
+
+        assertEquals("A 已出局\n", output());
+    }
 }

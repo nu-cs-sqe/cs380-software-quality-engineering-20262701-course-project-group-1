@@ -115,7 +115,7 @@ public class TerminalPrinting {
      * @param player the eliminated player
      */
     public void printEliminated(Player player) {
-        out.println(player.getName() + " eliminated");
+        out.println(messages.get("terminal.playerEliminated", player.getName())););
     }
 
     /**
