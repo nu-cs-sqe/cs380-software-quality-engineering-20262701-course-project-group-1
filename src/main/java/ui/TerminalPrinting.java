@@ -115,7 +115,7 @@ public class TerminalPrinting {
      * @param player the eliminated player
      */
     public void printEliminated(Player player) {
-        out.println(messages.get("terminal.playerEliminated", player.getName())););
+        out.println(messages.get("terminal.playerEliminated", player.getName()));
     }
 
     /**
@@ -124,7 +124,7 @@ public class TerminalPrinting {
      * @param winner the winning player
      */
     public void printWinner(Player winner) {
-        out.println(winner.getName() + " won");
+        out.println(messages.get("terminal.winner", winner.getName()));
     }
 
     /**

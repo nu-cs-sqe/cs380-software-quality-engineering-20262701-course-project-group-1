@@ -256,4 +256,11 @@ class TerminalPrintingTest {
 
         assertEquals("A 已出局\n", output());
     }
+
+    @Test
+    void printWinner_chinese_playerA() {
+        chinesePrinter().printWinner(new Player("A"));
+
+        assertEquals("A 获胜\n", output());
+    }
 }

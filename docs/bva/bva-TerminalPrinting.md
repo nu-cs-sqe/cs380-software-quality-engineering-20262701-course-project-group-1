@@ -145,7 +145,7 @@ The English constructor keeps the existing output, so TC1–TC17 stay the same.
 | TC25 | `printSeeTheFuture`; no cards | `"预见未来："`, `"没有牌"` | yes          |
 | TC26 | `printSeeTheFuture`; one `Attack` | `"预见未来："`, `"1：Attack"` | yes          |
 | TC27 | `printEliminated("A")` | `"A 已出局"` | yes          |
-| TC28 | `printWinner("A")` | `"A 获胜"` | no           |
+| TC28 | `printWinner("A")` | `"A 获胜"` | yes          |
 | TC29 | `printGambleResult(true)` | `"赌徒猫：运气不错！本回合结束，不用抽牌"` | no           |
 | TC30 | `printGambleResult(false)` | `"赌徒猫：运气不好！抽两张牌才能结束回合"` | no           |
 | TC31 | `printMessage("gameManager.notStarted")` | `"游戏还没有开始。"` | no           |
