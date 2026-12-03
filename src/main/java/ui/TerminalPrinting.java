@@ -71,7 +71,7 @@ public class TerminalPrinting {
      */
     public void printHand(List<Card> hand) {
         if (hand.isEmpty()) {
-            out.println("Hand empty");
+            out.println(messages.get("terminal.handEmpty"));
             return;
         }
         for (int i = 0; i < hand.size(); i++) {

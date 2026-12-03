@@ -207,4 +207,11 @@ class TerminalPrintingTest {
 
         assertEquals("回合：A\n剩余回合数：1\n牌堆剩余：5\n", output());
     }
+
+    @Test
+    void printHand_chinese_empty() {
+        chinesePrinter().printHand(List.of());
+
+        assertEquals("手牌为空\n", output());
+    }
 }
