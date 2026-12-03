@@ -2485,4 +2485,19 @@ class GameManagerTest {
         assertEquals(pileBefore, manager.getDrawPile());
         assertTrue(manager.isBombSquadArmed());
     }
+
+    @Test
+    void playBombSquadCat_twoInHand_removesOnlyOne() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+
+        manager.playBombSquadCat();
+
+        assertEquals(1, countType(a.getHand(), CardType.Bomb_Squad_Cat));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
+        assertTrue(manager.isBombSquadArmed());
+    }
 }
