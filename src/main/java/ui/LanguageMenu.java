@@ -57,7 +57,7 @@ public class LanguageMenu {
         while (true) {
             out.println(inAllLanguages("language.prompt") + ":");
             int choice = Integer.parseInt(in.nextLine().trim());
-            if (choice >= 1) {
+            if (choice >= 1 && choice <= languages.size()) {
                 return languages.get(choice - 1);
             }
             out.println(inAllLanguages("language.invalid"));

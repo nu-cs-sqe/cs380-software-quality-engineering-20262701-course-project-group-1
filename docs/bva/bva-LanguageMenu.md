@@ -38,7 +38,7 @@ Valid input is an interval `[1, number of languages]` = `[1, 2]`.
 | TC4 | input `"1"` (lower bound) | returns English messages | yes          |
 | TC5 | input `"2"` (upper bound) | returns Simplified Chinese messages | yes          |
 | TC6 | input `"0"` then `"1"` (just below lower bound) | prints `"Invalid input / 输入无效"`, asks again, returns English | yes          |
-| TC7 | input `"3"` then `"2"` (just above upper bound) | prints `"Invalid input / 输入无效"`, asks again, returns Chinese | no           |
+| TC7 | input `"3"` then `"2"` (just above upper bound) | prints `"Invalid input / 输入无效"`, asks again, returns Chinese | yes          |
 | TC8 | input `"abc"` then `"1"` (not a number) | prints `"Invalid input / 输入无效"`, asks again, returns English | no           |
 | TC9 | input `" 2 "` (spaces around) | returns Simplified Chinese messages | no           |
 | TC10 | no input at all | returns English messages (default) | no           |
