@@ -56,7 +56,7 @@ public class LanguageMenu {
     public Messages choose() {
         while (true) {
             out.println(inAllLanguages("language.prompt") + ":");
-            int choice = Integer.parseInt(in.nextLine().trim());
+            int choice = toChoice(in.nextLine().trim());
             if (choice >= 1 && choice <= languages.size()) {
                 return languages.get(choice - 1);
             }
@@ -70,5 +70,13 @@ public class LanguageMenu {
             texts.add(messages.get(key));
         }
         return String.join(" / ", texts);
+    }
+
+    private static int toChoice(String line) {
+        try {
+            return Integer.parseInt(line);
+        } catch (NumberFormatException ex) {
+            return 0;
+        }
     }
 }

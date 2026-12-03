@@ -74,4 +74,12 @@ class LanguageMenuTest {
         assertTrue(output().contains("Invalid input / 输入无效\n"));
         assertEquals("简体中文", messages.get("language.name"));
     }
+
+    @Test
+    void choose_notANumberThenOne_printsInvalidAndReturnsEnglish() {
+        Messages messages = menuWithInput("abc\n1\n").choose();
+
+        assertTrue(output().contains("Invalid input / 输入无效\n"));
+        assertEquals("English", messages.get("language.name"));
+    }
 }
