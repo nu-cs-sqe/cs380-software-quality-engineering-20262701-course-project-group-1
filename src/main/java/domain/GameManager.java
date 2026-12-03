@@ -231,6 +231,9 @@ public class GameManager {
      */
     public Card drawCard() {
         requireStarted();
+        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+            throw new IllegalStateException(KITTEN_PENDING);
+        }
         Card card = deck.drawCard();
         Player current = getCurrentPlayer();
         if (card.getTypeofCard() != CardType.Exploding_Kitten) {
@@ -593,6 +596,9 @@ public class GameManager {
 
     private boolean playFromHand(CardType type) {
         requireStarted();
+        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+            throw new IllegalStateException(KITTEN_PENDING);
+        }
         if (turnManager.isMidDraw()) {
             throw new IllegalStateException(MUST_FINISH_DRAWING);
         }

@@ -2614,4 +2614,127 @@ class GameManagerTest {
         assertEquals(0, countType(manager.getDiscardPile(), CardType.Defuse));
         assertEquals("B", manager.getCurrentPlayer().getName());
     }
+
+    @Test
+    void playDefuse_bombSquadTriggered_reinsertTop_noDefuseDiscarded() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.removeCardOfType(CardType.Defuse);
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        Card kitten = new Card(CardType.Exploding_Kitten);
+        manager.placeOnTopOfDrawPile(kitten);
+        manager.drawCard();
+
+        manager.playDefuse(0);
+
+        List<Card> pile = manager.getDrawPile();
+        assertSame(kitten, pile.get(0));
+        assertEquals(0, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(0, countType(manager.getDiscardPile(), CardType.Defuse));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void playDefuse_bombSquadTriggered_reinsertBottom() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.removeCardOfType(CardType.Defuse);
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        Card kitten = new Card(CardType.Exploding_Kitten);
+        manager.placeOnTopOfDrawPile(kitten);
+        manager.drawCard();
+
+        manager.playDefuse(manager.getDrawPile().size());
+
+        List<Card> pile = manager.getDrawPile();
+        assertSame(kitten, pile.get(pile.size() - 1));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+    }
+
+    @Test
+    void playDefuse_bombSquadTriggered_invalidIndex_kittenStaysWaiting() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.removeCardOfType(CardType.Defuse);
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.drawCard();
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> manager.playDefuse(-1));
+        assertEquals("gameManager.defuse.invalidIndex", ex.getMessage());
+        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertTrue(a.isAlive());
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void playBombSquadCat_bombSquadKittenPending_secondPlayRejected() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.removeCardOfType(CardType.Defuse);
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.drawCard();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playBombSquadCat);
+        assertEquals("gameManager.kittenPending", ex.getMessage());
+        assertEquals(1, countType(a.getHand(), CardType.Bomb_Squad_Cat));
+        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+    }
+
+    @Test
+    void playShuffle_bombSquadKittenPending_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.removeCardOfType(CardType.Defuse);
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.drawCard();
+        a.addCard(new Card(CardType.Shuffle));
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playShuffle);
+        assertEquals("gameManager.kittenPending", ex.getMessage());
+        assertEquals(1, countType(a.getHand(), CardType.Shuffle));
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+    }
+
+    @Test
+    void drawCard_bombSquadKittenPending_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.removeCardOfType(CardType.Defuse);
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.drawCard();
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::drawCard);
+        assertEquals("gameManager.kittenPending", ex.getMessage());
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+    }
 }
