@@ -128,12 +128,13 @@ public class TerminalPrinting {
     }
 
     /**
-     * Prints a single message line.
+     * Prints the text for a key in the chosen language. Text that is not a key is printed as is.
      *
-     * @param message the text to print
+     * @param key the message key
+     * @param args values for the placeholders, in order
      */
-    public void printMessage(String message) {
-        out.println(messages.get(message));
+    public void printMessage(String key, Object... args) {
+        out.println(messages.get(key, args));
     }
 
     /**

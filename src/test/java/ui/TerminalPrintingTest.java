@@ -277,5 +277,11 @@ class TerminalPrintingTest {
 
         assertEquals("游戏还没有开始。\n", output());
     }
-    
+
+    @Test
+    void printMessage_chinese_withArg() {
+        chinesePrinter().printMessage("gameLoop.enterPlayerName", 1);
+
+        assertEquals("请输入玩家 1 的名字：\n", output());
+    }
 }
