@@ -200,4 +200,11 @@ class TerminalPrintingTest {
 
         assertEquals("A 存活\nB 存活\n当前回合：A\n", output());
     }
+
+    @Test
+    void printTurn_chinese_playerA_oneTurn_fiveInPile() {
+        chinesePrinter().printTurn(new Player("A"), 1, 5);
+
+        assertEquals("回合：A\n剩余回合数：1\n牌堆剩余：5\n", output());
+    }
 }

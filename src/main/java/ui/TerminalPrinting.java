@@ -59,9 +59,9 @@ public class TerminalPrinting {
      * @param drawPileSize how many cards remain in the draw pile
      */
     public void printTurn(Player current, int turnsRemaining, int drawPileSize) {
-        out.println("Turn: " + current.getName());
-        out.println("Turns remaining: " + turnsRemaining);
-        out.println("Draw pile size: " + drawPileSize);
+        out.println(messages.get("terminal.turn", current.getName()));
+        out.println(messages.get("terminal.turnsRemaining", turnsRemaining));
+        out.println(messages.get("terminal.drawPileSize", drawPileSize));
     }
 
     /**
