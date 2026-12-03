@@ -257,7 +257,7 @@ class GameLoopTest {
 
     @Test
     void main_startsWithoutThrowing_whenQuitImmediately() {
-        String input = "2\nA\nB\nq\n";
+        String input = "1\n2\nA\nB\nq\n";
         ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;

@@ -31,7 +31,6 @@ public class LanguageMenu {
         }
         this.out = out;
         this.in = in;
-
     }
 
     /**
@@ -54,6 +53,9 @@ public class LanguageMenu {
      * @return the messages for the chosen language, or the first language if there is no input
      */
     public Messages choose() {
+        for (int i = 0; i < languages.size(); i++) {
+            out.println((i + 1) + " = " + languages.get(i).get("language.name"));
+        }
         while (true) {
             out.println(inAllLanguages("language.prompt") + ":");
             if (!in.hasNextLine()) {

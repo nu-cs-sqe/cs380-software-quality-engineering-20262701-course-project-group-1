@@ -76,7 +76,7 @@ class LanguageMenuTest {
     }
 
     @Test
-    void choose_notANumberThenOne_printsInvalidAndReturnsEnglish() {
+    void choose_notNumberThenOne_printsInvalidAndReturnsEnglish() {
         Messages messages = menuWithInput("abc\n1\n").choose();
 
         assertTrue(output().contains("Invalid input / 输入无效\n"));
