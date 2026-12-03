@@ -60,6 +60,7 @@ public class GameManager {
     private Deck deck;
     private boolean noped;
     private boolean bombSquadArmed;
+    private boolean bombSquadDefusePending;
 
     /**
      * Creates a game manager that uses a new {@link Random} for shuffling and turn order.
@@ -235,7 +236,11 @@ public class GameManager {
         if (card.getTypeofCard() != CardType.Exploding_Kitten) {
             current.addCard(card);
             turnManager.endTurn();
-        } else if (current.hasCard(CardType.Defuse)) {
+        } else if (current.hasCard(CardType.Defuse) || bombSquadArmed) {
+            if (bombSquadArmed) {
+                bombSquadArmed = false;
+                bombSquadDefusePending = true;
+            }
             current.addCard(card);
         } else {
             current.eliminate();
@@ -263,14 +268,18 @@ public class GameManager {
         if (!current.hasCard(CardType.Exploding_Kitten)) {
             throw new IllegalStateException(NO_KITTEN);
         }
-        if (!current.hasCard(CardType.Defuse)) {
+        if (!bombSquadDefusePending && !current.hasCard(CardType.Defuse)) {
             throw new IllegalStateException(NOT_IN_HAND);
         }
         if (reinsertIndex < 0 || reinsertIndex > deck.getDeckSize()) {
             throw new IllegalArgumentException(INVALID_REINSERT_INDEX);
         }
         Card kitten = current.removeCardOfType(CardType.Exploding_Kitten);
-        discardPile.add(current.removeCardOfType(CardType.Defuse));
+        if (bombSquadDefusePending) {
+            bombSquadDefusePending = false;
+        } else {
+            discardPile.add(current.removeCardOfType(CardType.Defuse));
+        }
         deck.insertCardAt(kitten, reinsertIndex);
         turnManager.endTurn();
     }

@@ -2556,4 +2556,62 @@ class GameManagerTest {
         assertSame(b, manager.getCurrentPlayer());
         assertEquals(1, countType(b.getHand(), CardType.Bomb_Squad_Cat));
     }
+
+    @Test
+    void playBombSquadCat_noped_chargeStillArmed() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        b.addCard(new Card(CardType.Nope));
+        manager.playNope(b);
+
+        manager.playBombSquadCat();
+
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
+        assertTrue(manager.isBombSquadArmed());
+        assertFalse(manager.isNoped());
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void drawCard_armedBombSquad_kittenWaitsWithoutDefuse() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.removeCardOfType(CardType.Defuse);
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        Card kitten = new Card(CardType.Exploding_Kitten);
+        manager.placeOnTopOfDrawPile(kitten);
+
+        Card drawn = manager.drawCard();
+
+        assertSame(kitten, drawn);
+        assertTrue(a.getHand().contains(kitten));
+        assertTrue(a.isAlive());
+        assertSame(a, manager.getCurrentPlayer());
+        assertFalse(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void playDefuse_bombSquadTriggered_defuseCardNotUsed() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        Card kitten = new Card(CardType.Exploding_Kitten);
+        manager.placeOnTopOfDrawPile(kitten);
+        manager.drawCard();
+
+        manager.playDefuse(0);
+
+        List<Card> pile = manager.getDrawPile();
+        assertSame(kitten, pile.get(0));
+        assertEquals(1, countType(a.getHand(), CardType.Defuse));
+        assertEquals(0, countType(manager.getDiscardPile(), CardType.Defuse));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+    }
 }
