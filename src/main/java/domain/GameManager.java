@@ -167,6 +167,19 @@ public class GameManager {
     }
 
     /**
+     * Plays a Bomb Squad Cat card from the current player's hand.
+     *
+     * <p>The card goes to the discard pile and arms a charge that protects the current player
+     * on their next draw only. It cannot be Noped.
+     *
+     * @throws IllegalStateException if the game has not started or the current player has no
+     *     Bomb Squad Cat card
+     */
+    public void playBombSquadCat() {
+        requireStarted();
+    }
+
+    /**
      * Plays a See the Future card from the current player's hand and shows them the top three
      * cards of the draw pile.
      *

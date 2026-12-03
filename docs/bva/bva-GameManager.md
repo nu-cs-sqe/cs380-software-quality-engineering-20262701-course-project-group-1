@@ -435,7 +435,7 @@ Deck supply: **2 Bomb_Squad_Cat** cards in `startingCards()`, dealt like the oth
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC178 | `playBombSquadCat()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | no |
+| TC178 | `playBombSquadCat()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes |
 | TC179 | 3 players, current player `"A"` has no Bomb Squad Cat, `playBombSquadCat()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, discard pile and current player unchanged; `isBombSquadArmed()` is `false` | no |
 | TC180 | 2 players, `"A"` holds 1 Bomb Squad Cat, `playBombSquadCat()` | Bomb Squad Cat removed from `"A"`'s hand and is the last card of the discard pile; current player is still `"A"`; turns remaining is `1`; draw pile unchanged; `isBombSquadArmed()` is `true` | no |
 | TC181 | 3 players, `"A"` holds 2 Bomb Squad Cats, `playBombSquadCat()` | exactly one Bomb Squad Cat removed; one still in `"A"`'s hand; one on the discard pile; `isBombSquadArmed()` is `true` | no |

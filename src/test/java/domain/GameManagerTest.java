@@ -2438,4 +2438,14 @@ class GameManagerTest {
         assertSame(pileBefore.get(1), pileAfter.get(0));
         assertFalse(manager.isNoped());
     }
+
+    @Test
+    void playBombSquadCat_beforeStartNewGame_throwsIllegalStateException() {
+        GameManager manager = new GameManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playBombSquadCat);
+        assertEquals("gameManager.notStarted", ex.getMessage());
+    }
 }
