@@ -22,7 +22,7 @@ Tests for `choose()` use the languages English and Simplified Chinese (`[en, zh-
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC2 | `new LanguageMenu(out, in)` | constructs without exception | no |
+| TC2 | `new LanguageMenu(out, in)` | constructs without exception | yes          |
 
 ---
 
