@@ -57,6 +57,16 @@ public class Messages {
         return new MessageFormat(bundle.getString(key), locale).format(localized);
     }
 
+    /**
+     * Returns the name of a card in this language.
+     *
+     * @param type the card type
+     * @return the translated card name, or the card's {@code toString()} if it has no translation
+     */
+    public String cardName(CardType type) {
+        return localize(type).toString();
+    }
+
     private Object localize(Object arg) {
         if (!(arg instanceof CardType)) {
             return arg;

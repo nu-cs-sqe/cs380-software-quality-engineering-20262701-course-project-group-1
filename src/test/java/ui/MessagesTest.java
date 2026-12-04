@@ -138,4 +138,11 @@ class MessagesTest {
 
         assertEquals("Drew: Fire Cat", messages.get("drew", CardType.Special_Cat_1));
     }
+
+    @Test
+    void cardName_chinese_returnsChineseName() {
+        Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
+
+        assertEquals("攻击", messages.cardName(CardType.Attack));
+    }
 }
