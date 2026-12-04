@@ -219,7 +219,7 @@ class TerminalPrintingTest {
     void printHand_chinese_oneAttack() {
         chinesePrinter().printHand(List.of(new Card(CardType.Attack)));
 
-        assertEquals("0：Attack\n", output());
+        assertEquals("0：攻击\n", output());
     }
 
     @Test
@@ -233,7 +233,7 @@ class TerminalPrintingTest {
     void printDiscardTop_chinese_attackOnTop() {
         chinesePrinter().printDiscardTop(List.of(new Card(CardType.Attack)));
 
-        assertEquals("弃牌堆顶：Attack\n", output());
+        assertEquals("弃牌堆顶：攻击\n", output());
     }
 
     @Test
@@ -247,7 +247,7 @@ class TerminalPrintingTest {
     void printSeeTheFuture_chinese_oneAttack() {
         chinesePrinter().printSeeTheFuture(List.of(new Card(CardType.Attack)));
 
-        assertEquals("预见未来：\n1：Attack\n", output());
+        assertEquals("预见未来：\n1：攻击\n", output());
     }
 
     @Test
