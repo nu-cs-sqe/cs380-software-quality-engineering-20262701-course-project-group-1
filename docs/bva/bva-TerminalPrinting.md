@@ -157,4 +157,4 @@ The English constructor keeps the existing output, so TC1–TC17 stay the same.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC33 | Simplified Chinese; `CardType.Attack` | `"攻击"` | no |
+| TC33 | Simplified Chinese; `CardType.Attack` | `"攻击"` | yes          |

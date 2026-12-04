@@ -1,6 +1,7 @@
 package ui;
 
 import domain.Card;
+import domain.CardType;
 import domain.Player;
 import java.io.PrintStream;
 import java.util.List;
@@ -149,5 +150,15 @@ public class TerminalPrinting {
         } else {
             out.println(messages.get("terminal.gambleUnlucky"));
         }
+    }
+
+    /**
+     * Returns the name of a card in the chosen language.
+     *
+     * @param type the card type
+     * @return the card name shown to players
+     */
+    public String cardName(CardType type) {
+        return messages.cardName(type);
     }
 }

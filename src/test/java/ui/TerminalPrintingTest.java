@@ -291,4 +291,9 @@ class TerminalPrintingTest {
 
         assertEquals("赌徒猫：赌赢了^^本回合直接结束，不用抽牌\n", output());
     }
+
+    @Test
+    void cardName_chinese_attack() {
+        assertEquals("攻击", chinesePrinter().cardName(CardType.Attack));
+    }
 }
