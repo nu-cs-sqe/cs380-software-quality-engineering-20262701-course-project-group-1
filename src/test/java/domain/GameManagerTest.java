@@ -204,10 +204,12 @@ class GameManagerTest {
             assertEquals(0, countType(hand, CardType.Exploding_Kitten));
             int generics = countType(hand, CardType.See_The_Future)
                     + countType(hand, CardType.Attack)
+                    + countType(hand, CardType.Skip)
                     + countType(hand, CardType.Shuffle)
                     + countType(hand, CardType.Gamble_Cat)
                     + countType(hand, CardType.Nope)
                     + countType(hand, CardType.Kitty_Litter)
+                    + countType(hand, CardType.Bomb_Squad_Cat)
                     + countType(hand, CardType.Tacocat)
                     + countType(hand, CardType.Cattermelon)
                     + countType(hand, CardType.Beard_Cat)
@@ -230,10 +232,12 @@ class GameManagerTest {
         all.addAll(manager.getDrawPile());
         assertEquals(10, countType(all, CardType.See_The_Future));
         assertEquals(5, countType(all, CardType.Attack));
+        assertEquals(4, countType(all, CardType.Skip));
         assertEquals(5, countType(all, CardType.Shuffle));
         assertEquals(4, countType(all, CardType.Gamble_Cat));
         assertEquals(4, countType(all, CardType.Nope));
         assertEquals(4, countType(all, CardType.Kitty_Litter));
+        assertEquals(2, countType(all, CardType.Bomb_Squad_Cat));
         assertEquals(4, countType(all, CardType.Tacocat));
         assertEquals(4, countType(all, CardType.Cattermelon));
         assertEquals(4, countType(all, CardType.Beard_Cat));
@@ -599,7 +603,7 @@ class GameManagerTest {
 
         List<Card> seen = manager.playSeeTheFuture();
 
-        assertEquals(37, pileBefore.size());
+        assertEquals(43, pileBefore.size());
         for (int i = 0; i < 3; i++) {
             assertSame(pileBefore.get(i), seen.get(i));
         }
