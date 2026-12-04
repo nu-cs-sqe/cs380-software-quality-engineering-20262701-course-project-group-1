@@ -3,6 +3,7 @@ package ui;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import domain.CardType;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -114,5 +115,12 @@ class MessagesTest {
             properties.load(reader);
         }
         return properties;
+    }
+
+    @Test
+    void get_chineseCardArg_usesChineseCardName() {
+        Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
+
+        assertEquals("抽到了：攻击", messages.get("drew", CardType.Attack));
     }
 }

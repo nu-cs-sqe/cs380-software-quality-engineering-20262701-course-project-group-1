@@ -1,5 +1,5 @@
 package ui;
-
+import domain.CardType;
 import java.text.MessageFormat;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -49,6 +49,21 @@ public class Messages {
         if (!bundle.containsKey(key)) {
             return key;
         }
-        return new MessageFormat(bundle.getString(key), locale).format(args);
+        Object[] localized = new Object[args.length];
+        for (int i = 0; i < args.length; i++) {
+            localized[i] = localize(args[i]);
+        }
+        return new MessageFormat(bundle.getString(key), locale).format(localized);
+    }
+
+    private Object localize(Object arg) {
+        if (!(arg instanceof CardType)) {
+            return arg;
+        }
+        String key = "card." + ((CardType) arg).name();
+        if (!bundle.containsKey(key)) {
+            return arg;
+        }
+        return bundle.getString(key);
     }
 }
