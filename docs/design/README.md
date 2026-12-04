@@ -12,3 +12,9 @@ your first draw you may still play Attack, which ends your turn as usual and can
 When played, the top card of the draw pile is moved to the bottom. Nobody sees the card, and your
 turn does not end, so you can keep playing cards or draw. Kitty Litter can be Noped. It works well
 with See the Future: if you see an Exploding Kitten on top, you can bury it before you draw.
+
+### Bomb Squad Cat (custom card)
+Play Bomb Squad Cat before you draw. If the next card you draw is an Exploding Kitten, it defuses
+it — pick where the Kitten goes back, just like a Defuse, and you don't spend a Defuse card. If
+that draw isn't a Kitten, or your turn ends before you draw, the effect fades. Only one can be
+active at a time, and it can't be Noped.

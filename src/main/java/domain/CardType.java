@@ -16,6 +16,7 @@ public enum CardType {
     Gamble_Cat,
     Nope,
     Kitty_Litter,
+    Bomb_Squad_Cat,
     Tacocat,
     Cattermelon,
     Beard_Cat,
