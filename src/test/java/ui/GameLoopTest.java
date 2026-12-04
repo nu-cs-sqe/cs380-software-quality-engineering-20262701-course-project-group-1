@@ -990,6 +990,7 @@ class GameLoopTest {
         chineseLoopWithInput(manager, out, index + "\n3\nB\n拆弹\nq\n").runTurns();
 
         String printed = outputOf(out);
+        assertTrue(printed.contains("输入 2：随机顺走一张牌；输入 3：指定一张牌："));
         assertTrue(printed.contains("要对哪位玩家下手？"));
         assertTrue(printed.contains("顺到了：拆弹"));
         assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));

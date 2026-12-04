@@ -156,7 +156,7 @@ public class GameLoop {
     }
 
     private void playCats(CardType cat) {
-        printer.printMessage("Play 2 to steal a random card, or 3 to name a card:");
+        printer.printMessage("gameLoop.catCountPrompt");
         String count = nextLineOrEmpty();
         if (!count.equals("2") && !count.equals("3")) {
             printer.printMessage("gameLoop.invalidInput");
