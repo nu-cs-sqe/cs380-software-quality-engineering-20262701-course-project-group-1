@@ -297,7 +297,7 @@ public class GameLoop {
                 case Kitty_Litter:
                     gameManager.playKittyLitter();
                     if (!noped) {
-                        printer.printMessage("Moved the top card to the bottom");
+                        printer.printMessage("gameLoop.kittyLitterMoved");
                     }
                     break;
                 case Bomb_Squad_Cat:
@@ -321,11 +321,11 @@ public class GameLoop {
                     printer.printEliminated(gameManager.playSpecialCatSet());
                     break;
                 default:
-                    printer.printMessage("Cannot play that card now");
+                    printer.printMessage("gameLoop.cannotPlayNow");
                     break;
             }
             if (noped) {
-                printer.printMessage(type + " was Noped");
+                printer.printMessage("gameLoop.cardNoped", type);
             }
         } catch (IllegalStateException ex) {
             printer.printMessage(ex.getMessage());

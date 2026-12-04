@@ -922,4 +922,20 @@ class GameLoopTest {
         assertTrue(printed.contains("你抽到了：攻击"));
         assertTrue(printed.contains("把设备交给 B"));
     }
+
+    @Test
+    void runTurns_chinese_playKittyLitter_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(manager.getPlayers().get(1), CardType.Nope);
+        ensureInHand(a, CardType.Kitty_Litter);
+        int index = indexOfType(a, CardType.Kitty_Litter);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\nq\n").runTurns();
+
+        assertTrue(outputOf(out).contains("猫砂一铲，牌堆顶的牌被埋到了最底下"));
+    }
 }
