@@ -348,8 +348,7 @@ public class GameLoop {
     private void resolveDefuse() {
         while (true) {
             int maxIndex = gameManager.getDrawPile().size();
-            printer.printMessage(
-                    "Exploding Kitten! Enter reinsert index (0=top .. " + maxIndex + "=bottom):");
+            printer.printMessage("gameLoop.reinsertPrompt", maxIndex);
             if (!in.hasNextLine()) {
                 return;
             }

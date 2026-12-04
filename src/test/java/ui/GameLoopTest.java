@@ -994,4 +994,16 @@ class GameLoopTest {
         assertTrue(printed.contains("顺到了：拆弹"));
         assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));
     }
+
+    @Test
+    void runTurns_chinese_drawKittenWithDefuse_printsChineseReinsertPrompt() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.Exploding_Kitten));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, "d\n0\n\nq\n").runTurns();
+
+        assertTrue(outputOf(out).contains("爆炸猫！还好你有拆弹牌，把它偷偷塞回牌堆吧"));
+    }
 }
