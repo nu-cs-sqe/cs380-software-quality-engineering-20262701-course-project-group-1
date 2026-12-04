@@ -17,6 +17,8 @@ public class GameManager {
     private static final String NO_KITTEN = "gameManager.defuse.noKitten";
     private static final String NOT_OVER = "gameManager.notOver";
     private static final String MUST_FINISH_DRAWING = "gameManager.play.mustFinishDrawing";
+    private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
+    private static final String KITTEN_PENDING = "gameManager.kittenPending";
     private static final String INVALID_REINSERT_INDEX = "gameManager.defuse.invalidIndex";
     private static final int TOTAL_DEFUSES = 6;
     private static final int STARTING_GENERIC_CARDS = 5;
@@ -57,6 +59,8 @@ public class GameManager {
     private final Random random;
     private Deck deck;
     private boolean noped;
+    private boolean bombSquadArmed;
+    private boolean bombSquadDefusePending;
 
     /**
      * Creates a game manager that uses a new {@link Random} for shuffling and turn order.
@@ -81,6 +85,8 @@ public class GameManager {
         players.clear();
         discardPile.clear();
         noped = false;
+        bombSquadArmed = false;
+        bombSquadDefusePending = false;
         for (String name : playerNames) {
             players.add(new Player(name));
         }
@@ -116,6 +122,7 @@ public class GameManager {
      */
     public void playAttack() {
         if (playFromHand(CardType.Attack)) {
+            bombSquadArmed = false;
             turnManager.attackNextPlayer();
         }
     }
@@ -131,6 +138,7 @@ public class GameManager {
      */
     public void playSkip() {
         if (playFromHand(CardType.Skip)) {
+            bombSquadArmed = false;
             turnManager.cancelExtraDraw();
             turnManager.endTurn();
         }
@@ -167,6 +175,36 @@ public class GameManager {
     }
 
     /**
+     * Plays a Bomb Squad Cat card from the current player's hand.
+     *
+     * <p>The card goes to the discard pile and arms a charge that protects the current player
+     * on their next draw only. It cannot be Noped.
+     *
+     * @throws IllegalStateException if the game has not started or the current player has no
+     *     Bomb Squad Cat card
+     */
+    public void playBombSquadCat() {
+        requireStarted();
+        if (bombSquadArmed) {
+            throw new IllegalStateException(ALREADY_ARMED);
+        }
+        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+            throw new IllegalStateException(KITTEN_PENDING);
+        }
+        playFromHand(CardType.Bomb_Squad_Cat);
+        bombSquadArmed = true;
+    }
+
+    /**
+     * Returns whether the current player has an armed Bomb Squad Cat charge.
+     *
+     * @return true if a charge is armed for the current player's next draw
+     */
+    public boolean isBombSquadArmed() {
+        return bombSquadArmed;
+    }
+
+    /**
      * Plays a See the Future card from the current player's hand and shows them the top three
      * cards of the draw pile.
      *
@@ -197,12 +235,20 @@ public class GameManager {
      */
     public Card drawCard() {
         requireStarted();
+        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+            throw new IllegalStateException(KITTEN_PENDING);
+        }
         Card card = deck.drawCard();
         Player current = getCurrentPlayer();
         if (card.getTypeofCard() != CardType.Exploding_Kitten) {
+            bombSquadArmed = false;
             current.addCard(card);
             turnManager.endTurn();
-        } else if (current.hasCard(CardType.Defuse)) {
+        } else if (current.hasCard(CardType.Defuse) || bombSquadArmed) {
+            if (bombSquadArmed) {
+                bombSquadArmed = false;
+                bombSquadDefusePending = true;
+            }
             current.addCard(card);
         } else {
             current.eliminate();
@@ -230,14 +276,18 @@ public class GameManager {
         if (!current.hasCard(CardType.Exploding_Kitten)) {
             throw new IllegalStateException(NO_KITTEN);
         }
-        if (!current.hasCard(CardType.Defuse)) {
+        if (!bombSquadDefusePending && !current.hasCard(CardType.Defuse)) {
             throw new IllegalStateException(NOT_IN_HAND);
         }
         if (reinsertIndex < 0 || reinsertIndex > deck.getDeckSize()) {
             throw new IllegalArgumentException(INVALID_REINSERT_INDEX);
         }
         Card kitten = current.removeCardOfType(CardType.Exploding_Kitten);
-        discardPile.add(current.removeCardOfType(CardType.Defuse));
+        if (bombSquadDefusePending) {
+            bombSquadDefusePending = false;
+        } else {
+            discardPile.add(current.removeCardOfType(CardType.Defuse));
+        }
         deck.insertCardAt(kitten, reinsertIndex);
         turnManager.endTurn();
     }
@@ -273,6 +323,7 @@ public class GameManager {
             return false;
         }
         if (random.nextInt(GAMBLE_CHOICES) == 0) {
+            bombSquadArmed = false;
             turnManager.endTurn();
             return true;
         }
@@ -551,6 +602,9 @@ public class GameManager {
 
     private boolean playFromHand(CardType type) {
         requireStarted();
+        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+            throw new IllegalStateException(KITTEN_PENDING);
+        }
         if (turnManager.isMidDraw()) {
             throw new IllegalStateException(MUST_FINISH_DRAWING);
         }

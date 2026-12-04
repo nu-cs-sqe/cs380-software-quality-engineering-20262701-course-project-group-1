@@ -16,3 +16,4 @@
 | TC4 | `CardType.Special_Cat_4.toString()` | `"Air Cat"` | yes |
 | TC5 | `CardType.See_The_Future.toString()` (a card with no display name) | `"See_The_Future"` (the constant name, unchanged) | yes |
 | TC6 | `CardType.Skip.toString()` | `"Skip"` (the constant name) | yes |
+| TC7 | `CardType.Bomb_Squad_Cat.toString()` | `"Bomb_Squad_Cat"` (the constant name) | yes |

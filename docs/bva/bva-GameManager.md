@@ -414,3 +414,67 @@ Plays a Kitty Litter (custom card) from the current player's hand. The Kitty Lit
 | TC175 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Kitty Litter, `playKittyLitter()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Kitty Litter still in hand; draw pile unchanged | yes          |
 | TC176 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, then `playKittyLitter()` | Kitty Litter is on the discard pile; draw pile order unchanged; `isNoped()` is `false` | yes          |
 | TC177 | 2 players, `"A"` holds Kitty Litter, `"B"` plays a Nope, `"A"` plays a Nope back, then `playKittyLitter()` | the effect happens: old top card is now at the bottom of the draw pile; `isNoped()` is `false` | yes          |
+
+---
+
+## Method 24: `public void playBombSquadCat()`
+
+Plays a Bomb Squad Cat (custom card) from the current player's hand. The card goes to the discard pile and arms a single charge that protects the current player on their **next draw only**; playing it has no other immediate effect and does not end the turn. If that draw is an Exploding Kitten, Bomb Squad Cat itself acts as the Defuse (see TC186–TC193): the kitten waits in the player's hand and is resolved by `playDefuse(int)`, which for a Bomb-Squad-triggered kitten requires and consumes **no** Defuse card — Bomb Squad Cat wins even if the player also holds a Defuse. The charge expires after any first draw, or when the turn (or first owed turn) ends without drawing. It cannot be Noped and cannot stack. Player-facing rule: `docs/design/README.md`.
+
+Deck supply: **2 Bomb_Squad_Cat** cards in `startingCards()`, dealt like the other action cards (can be in starting hands). When Bomb Squad Cat is wired into dealing, update Method 2 (`startNewGame`) counts accordingly (across hands+pile: 2 Bomb_Squad_Cat).
+
+##### Steps 1–3 (intermediate)
+
+| Step | Input / partition | Output / effect |
+|------|-------------------|-----------------|
+| Step 1 | current player holds Bomb Squad Cat; game started; no charge armed; no kitten waiting; not mid-draw | Bomb Squad Cat discarded; charge armed; turn continues |
+| Step 2 | game state (+ later `drawCard()` / `playDefuse(int)` / turn-ending plays) | void / `IllegalStateException` / `IllegalArgumentException` on bad reinsert index |
+| Step 3 | not started; no Bomb Squad Cat; already armed; kitten waiting (normal or Bomb-Squad-triggered); mid unlucky draw; pending Nope; next draw normal / Exploding Kitten with 0 or ≥1 Defuse; reinsert at top / bottom / out of range; expiry by Skip / Attack / lucky Gamble Cat; no expiry by Shuffle / See the Future; second Bomb Squad Cat after expiry; under Attack (2 draws); unlucky Gamble Cat before / between draws; 4 players; new game | see Step 4 |
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC178 | `playBombSquadCat()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes |
+| TC179 | 3 players, current player `"A"` has no Bomb Squad Cat, `playBombSquadCat()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, discard pile and current player unchanged; `isBombSquadArmed()` is `false` | yes |
+| TC180 | 2 players, `"A"` holds 1 Bomb Squad Cat, `playBombSquadCat()` | Bomb Squad Cat removed from `"A"`'s hand and is the last card of the discard pile; current player is still `"A"`; turns remaining is `1`; draw pile unchanged; `isBombSquadArmed()` is `true` | yes |
+| TC181 | 3 players, `"A"` holds 2 Bomb Squad Cats, `playBombSquadCat()` | exactly one Bomb Squad Cat removed; one still in `"A"`'s hand; one on the discard pile; `isBombSquadArmed()` is `true` | yes |
+| TC182 | 2 players, `"A"` holds 2 Bomb Squad Cats, `playBombSquadCat()` then `playBombSquadCat()` again | second play throws `IllegalStateException` with message `"gameManager.bombSquad.alreadyArmed"`; second Bomb Squad Cat still in `"A"`'s hand; only one on the discard pile; `isBombSquadArmed()` is still `true` | yes |
+| TC183 | 2 players, `"A"` draws an Exploding Kitten with a Defuse in hand (kitten waiting), `"A"` holds Bomb Squad Cat, `playBombSquadCat()` | throws `IllegalStateException` with message `"gameManager.kittenPending"`; Bomb Squad Cat and Exploding Kitten still in `"A"`'s hand; discard pile unchanged | yes |
+| TC184 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Bomb Squad Cat, `playBombSquadCat()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Bomb Squad Cat still in hand; still `"B"` | yes |
+| TC185 | 2 players, `"A"` holds Bomb Squad Cat, `"B"` plays a Nope, then `playBombSquadCat()` | Bomb Squad Cat is on the discard pile; `isBombSquadArmed()` is `true` (a pending Nope does not cancel it); `isNoped()` is `false`; current player is still `"A"` | yes |
+| TC186 | 2 players, `"A"` has no Defuse, arms Bomb Squad Cat, top card is Exploding Kitten, `drawCard()` | returns the Exploding Kitten; it is in `"A"`'s hand; `"A"` is alive; current player is still `"A"`; `isBombSquadArmed()` is `false` | yes |
+| TC187 | 2 players, `"A"` holds a Defuse, arms Bomb Squad Cat, draws Exploding Kitten, then `playDefuse(0)` | Exploding Kitten is the top card of the draw pile; the Defuse is still in `"A"`'s hand and no Defuse is on the discard pile (Bomb Squad Cat wins); current player is `"B"` | yes |
+| TC188 | 2 players, `"A"` has no Defuse, Bomb-Squad-triggered Exploding Kitten waiting, `playDefuse(0)` | Exploding Kitten is the top card of the draw pile and not in `"A"`'s hand; no Defuse on the discard pile; current player is `"B"`; turns remaining is `1` | yes |
+| TC189 | 2 players, `"A"` has no Defuse, Bomb-Squad-triggered Exploding Kitten waiting, `playDefuse` at bottom (index = draw-pile size) | Exploding Kitten is the bottom card of the draw pile; current player is `"B"` | yes |
+| TC190 | 2 players, `"A"` has no Defuse, Bomb-Squad-triggered Exploding Kitten waiting, `playDefuse(-1)` | throws `IllegalArgumentException` with message `"gameManager.defuse.invalidIndex"`; Exploding Kitten still in `"A"`'s hand; `"A"` still alive and current | yes |
+| TC191 | 2 players, Bomb-Squad-triggered Exploding Kitten waiting, `"A"` holds a second Bomb Squad Cat, `playBombSquadCat()` | throws `IllegalStateException` with message `"gameManager.kittenPending"`; second Bomb Squad Cat and Exploding Kitten still in `"A"`'s hand | yes |
+| TC192 | 2 players, Bomb-Squad-triggered Exploding Kitten waiting, `"A"` holds Shuffle, `playShuffle()` | throws `IllegalStateException` with message `"gameManager.kittenPending"`; Shuffle still in hand; draw pile unchanged; Exploding Kitten still in `"A"`'s hand | yes |
+| TC193 | 2 players, Bomb-Squad-triggered Exploding Kitten waiting, `drawCard()` | throws `IllegalStateException` with message `"gameManager.kittenPending"`; draw pile unchanged; Exploding Kitten still in `"A"`'s hand | yes |
+| TC194 | 2 players, `"A"` arms Bomb Squad Cat, top card is See the Future, `drawCard()` | drawn card is in `"A"`'s hand; current player is `"B"`; `isBombSquadArmed()` is `false` | yes |
+| TC195 | 2 players, `"A"` arms Bomb Squad Cat and draws See the Future, then `"B"` (no Defuse) draws an Exploding Kitten | `"B"` is eliminated (the charge does not protect the next player); Exploding Kitten is on the discard pile; current player is `"A"` | yes |
+| TC196 | 2 players, `"A"` arms Bomb Squad Cat and holds Skip, `playSkip()` | current player is `"B"`; `isBombSquadArmed()` is `false` (turn ended without drawing) | yes |
+| TC197 | 2 players, `"A"` arms Bomb Squad Cat and holds Attack, `playAttack()` | current player is `"B"`; turns remaining is `2`; `isBombSquadArmed()` is `false` | yes |
+| TC198 | 2 players, `Random` always `0` (`"A"` starts, lucky), `"A"` arms Bomb Squad Cat and holds Gamble Cat, `playGambleCat()` | returns `true`; current player is `"B"`; `isBombSquadArmed()` is `false` | yes |
+| TC199 | 2 players, `"A"` arms Bomb Squad Cat and holds Shuffle, `playShuffle()` | current player is still `"A"`; turns remaining is `1`; `isBombSquadArmed()` is still `true` | yes |
+| TC200 | 2 players, `"A"` arms Bomb Squad Cat and holds See the Future, `playSeeTheFuture()` | returns the top 3 cards; draw pile unchanged; `isBombSquadArmed()` is still `true` | yes |
+| TC201 | 2 players, `"A"` holds 2 Bomb Squad Cats, arms one, plays Skip (charge expires), `"B"` draws See the Future, back to `"A"`, `playBombSquadCat()` | second Bomb Squad Cat is on the discard pile; `isBombSquadArmed()` is `true`; current player is still `"A"` | yes |
+| TC202 | 2 players, `"A"` attacks `"B"`, `"B"` has no Defuse and arms Bomb Squad Cat, `"B"` draws Exploding Kitten, `playDefuse(0)` | after the draw the kitten waits in `"B"`'s hand; after `playDefuse(0)`: current player is still `"B"`; turns remaining is `1` (one owed turn used) | yes |
+| TC203 | 2 players, `"A"` attacks `"B"`, `"B"` has no Defuse and arms Bomb Squad Cat, top two cards are See the Future then Exploding Kitten, `"B"` draws twice | after first draw: still `"B"`, `isBombSquadArmed()` is `false`; after second draw: `"B"` is eliminated; current player is `"A"`; turns remaining is `1` | yes |
+| TC204 | 2 players, `"B"` has no Defuse, arms Bomb Squad Cat, plays Gamble Cat (unlucky), draws Exploding Kitten, `playDefuse` at bottom, then draws See the Future | after the Defuse: still `"B"` (defused kitten counts as the first of the two draws); after the second draw: current player is `"A"` | yes |
+| TC205 | 2 players, `"B"` plays Gamble Cat (unlucky), then arms Bomb Squad Cat before drawing, top card is Exploding Kitten, `drawCard()` | Exploding Kitten is in `"B"`'s hand; `"B"` is alive; current player is still `"B"`; `isBombSquadArmed()` is `false` | yes |
+| TC206 | 4 players, `Random` always `bound - 1` (`"D"` starts), `"D"` holds Bomb Squad Cat, `playBombSquadCat()` | current player is still `"D"`; turns remaining is `1`; `isBombSquadArmed()` is `true` | yes |
+| TC207 | 2 players, `"A"` arms Bomb Squad Cat, then `startNewGame(List.of("A", "B"))` again | `isBombSquadArmed()` is `false`; `getDiscardPile()` is empty (a charge does not carry into a new game) | yes |
+
+---
+
+## Method 25: `public boolean isBombSquadArmed()`
+
+Returns whether the current player has an armed Bomb Squad Cat charge (for the UI to remind the player). Other armed/expired states are asserted through this getter in TC180–TC207.
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC208 | `isBombSquadArmed()` before `startNewGame` | `false` | yes |
+| TC209 | `isBombSquadArmed()` after `startNewGame(List.of("A", "B"))`, no Bomb Squad Cat played | `false` | yes |
