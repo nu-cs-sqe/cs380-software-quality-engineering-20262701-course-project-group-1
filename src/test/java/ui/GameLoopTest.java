@@ -907,4 +907,19 @@ class GameLoopTest {
         assertTrue(printed.contains("请输入玩家人数（2-4）："));
         assertTrue(printed.contains("人数不对哦"));
     }
+
+    @Test
+    void runTurns_chinese_invalidInputThenDraw_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.Attack));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, "x\nd\n\nq\n").runTurns();
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("看不懂你的输入，再试一次"));
+        assertTrue(printed.contains("你抽到了：攻击"));
+        assertTrue(printed.contains("把设备交给 B"));
+    }
 }

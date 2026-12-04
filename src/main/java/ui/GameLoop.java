@@ -95,7 +95,7 @@ public class GameLoop {
         printer.printDiscardTop(gameManager.getDiscardPile());
         List<Card> hand = current.getHand();
         printer.printHand(hand);
-        printer.printMessage("Enter card index, d to draw, or q to quit:");
+        printer.printMessage("gameLoop.turnPrompt");
         if (!in.hasNextLine()) {
             return false;
         }
@@ -113,11 +113,11 @@ public class GameLoop {
         try {
             index = Integer.parseInt(line);
         } catch (NumberFormatException ex) {
-            printer.printMessage("Invalid input");
+            printer.printMessage("gameLoop.invalidInput");
             return true;
         }
         if (index < 0 || index >= hand.size()) {
-            printer.printMessage("Invalid card index");
+            printer.printMessage("gameLoop.invalidCardIndex");
             return true;
         }
         String seatName = current.getName();
@@ -142,7 +142,7 @@ public class GameLoop {
         if (current.getName().equals(previousName)) {
             return;
         }
-        printer.printMessage("Pass device to " + current.getName() + ". Press Enter:");
+        printer.printMessage("gameLoop.passDevice", current.getName());
         if (in.hasNextLine()) {
             in.nextLine();
         }
@@ -159,7 +159,7 @@ public class GameLoop {
         printer.printMessage("Play 2 to steal a random card, or 3 to name a card:");
         String count = nextLineOrEmpty();
         if (!count.equals("2") && !count.equals("3")) {
-            printer.printMessage("Invalid input");
+            printer.printMessage("gameLoop.invalidInput");
             return;
         }
         int needed = Integer.parseInt(count);
@@ -335,7 +335,7 @@ public class GameLoop {
     private void drawForCurrentPlayer() {
         Player beforeDraw = gameManager.getCurrentPlayer();
         Card drawn = gameManager.drawCard();
-        printer.printMessage("Drew: " + drawn.getTypeofCard());
+        printer.printMessage("gameLoop.drew", drawn.getTypeofCard());
         if (drawn.getTypeofCard() != CardType.Exploding_Kitten) {
             return;
         }
@@ -359,7 +359,7 @@ public class GameLoop {
             try {
                 index = Integer.parseInt(line);
             } catch (NumberFormatException ex) {
-                printer.printMessage("Invalid input");
+                printer.printMessage("gameLoop.invalidInput");
                 continue;
             }
             try {
