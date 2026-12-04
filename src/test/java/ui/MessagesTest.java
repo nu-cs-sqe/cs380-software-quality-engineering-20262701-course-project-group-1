@@ -123,4 +123,19 @@ class MessagesTest {
 
         assertEquals("抽到了：攻击", messages.get("drew", CardType.Attack));
     }
+
+
+    @Test
+    void get_chineseCardArgWithoutName_fallsBackToCardName() {
+        Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
+
+        assertEquals("抽到了：Skip", messages.get("drew", CardType.Skip));
+    }
+
+    @Test
+    void get_englishSpecialCatWithoutName_usesDisplayName() {
+        Messages messages = new Messages("testmessages", Locale.ENGLISH);
+
+        assertEquals("Drew: Fire Cat", messages.get("drew", CardType.Special_Cat_1));
+    }
 }
