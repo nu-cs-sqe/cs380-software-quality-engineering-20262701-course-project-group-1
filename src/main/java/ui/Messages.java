@@ -1,4 +1,5 @@
 package ui;
+
 import domain.CardType;
 import java.text.MessageFormat;
 import java.util.Locale;
