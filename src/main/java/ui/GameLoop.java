@@ -54,22 +54,22 @@ public class GameLoop {
     }
 
     boolean startFromInput() {
-        printer.printMessage("Enter number of players (2-4):");
+        printer.printMessage("gameLoop.enterPlayerCount");
         if (!in.hasNextInt()) {
-            printer.printMessage("Invalid player count");
+            printer.printMessage("gameLoop.invalidPlayerCount");
             return false;
         }
         int count = in.nextInt();
         in.nextLine();
         if (count < MIN_PLAYERS || count > MAX_PLAYERS) {
-            printer.printMessage("Invalid player count");
+            printer.printMessage("gameLoop.invalidPlayerCount");
             return false;
         }
         List<String> names = new ArrayList<>();
         for (int i = 1; i <= count; i++) {
-            printer.printMessage("Enter name for player " + i + ":");
+            printer.printMessage("gameLoop.enterPlayerName", i);
             if (!in.hasNextLine()) {
-                printer.printMessage("Missing player name");
+                printer.printMessage("gameLoop.missingPlayerName");
                 return false;
             }
             names.add(in.nextLine());

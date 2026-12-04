@@ -16,6 +16,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 import org.junit.jupiter.api.Test;
 
@@ -25,6 +26,17 @@ class GameLoopTest {
             GameManager manager, ByteArrayOutputStream out, String input) {
         TerminalPrinting printer = new TerminalPrinting(
                 new PrintStream(out, true, StandardCharsets.UTF_8));
+        Scanner scanner = new Scanner(
+                new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
+                StandardCharsets.UTF_8.name());
+        return new GameLoop(manager, printer, scanner);
+    }
+
+    private static GameLoop chineseLoopWithInput(
+            GameManager manager, ByteArrayOutputStream out, String input) {
+        TerminalPrinting printer = new TerminalPrinting(
+                new PrintStream(out, true, StandardCharsets.UTF_8),
+                new Messages(Locale.SIMPLIFIED_CHINESE));
         Scanner scanner = new Scanner(
                 new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
                 StandardCharsets.UTF_8.name());
@@ -883,5 +895,16 @@ class GameLoopTest {
             }
         }
         return count;
+    }
+
+    @Test
+    void startFromInput_chinese_invalidCount_printsChinese() {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        GameLoop loop = chineseLoopWithInput(new GameManager(), out, "1\n");
+
+        assertFalse(loop.startFromInput());
+        String printed = outputOf(out);
+        assertTrue(printed.contains("请输入玩家人数（2-4）："));
+        assertTrue(printed.contains("人数不对哦"));
     }
 }
