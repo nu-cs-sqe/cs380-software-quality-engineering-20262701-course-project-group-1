@@ -2960,4 +2960,45 @@ class GameManagerTest {
         assertSame(b, manager.getCurrentPlayer());
         assertFalse(manager.isBombSquadArmed());
     }
+
+    @Test
+    void playBombSquadCat_fourPlayers_turnDoesNotChange() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B", "C", "D"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Bomb_Squad_Cat));
+
+        manager.playBombSquadCat();
+
+        assertEquals("D", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertTrue(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void playBombSquadCat_newGame_chargeDoesNotCarryOver() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+
+        manager.startNewGame(List.of("A", "B"));
+
+        assertFalse(manager.isBombSquadArmed());
+        assertTrue(manager.getDiscardPile().isEmpty());
+    }
+
+    @Test
+    void isBombSquadArmed_beforeStartNewGame_isFalse() {
+        GameManager manager = new GameManager();
+
+        assertFalse(manager.isBombSquadArmed());
+    }
+
+    @Test
+    void isBombSquadArmed_afterStartNoPlay_isFalse() {
+        GameManager manager = new GameManager();
+        manager.startNewGame(List.of("A", "B"));
+
+        assertFalse(manager.isBombSquadArmed());
+    }
 }

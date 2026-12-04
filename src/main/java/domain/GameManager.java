@@ -85,6 +85,8 @@ public class GameManager {
         players.clear();
         discardPile.clear();
         noped = false;
+        bombSquadArmed = false;
+        bombSquadDefusePending = false;
         for (String name : playerNames) {
             players.add(new Player(name));
         }

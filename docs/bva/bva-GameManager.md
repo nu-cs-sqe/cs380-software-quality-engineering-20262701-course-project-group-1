@@ -463,8 +463,8 @@ Deck supply: **2 Bomb_Squad_Cat** cards in `startingCards()`, dealt like the oth
 | TC203 | 2 players, `"A"` attacks `"B"`, `"B"` has no Defuse and arms Bomb Squad Cat, top two cards are See the Future then Exploding Kitten, `"B"` draws twice | after first draw: still `"B"`, `isBombSquadArmed()` is `false`; after second draw: `"B"` is eliminated; current player is `"A"`; turns remaining is `1` | yes |
 | TC204 | 2 players, `"B"` has no Defuse, arms Bomb Squad Cat, plays Gamble Cat (unlucky), draws Exploding Kitten, `playDefuse` at bottom, then draws See the Future | after the Defuse: still `"B"` (defused kitten counts as the first of the two draws); after the second draw: current player is `"A"` | yes |
 | TC205 | 2 players, `"B"` plays Gamble Cat (unlucky), then arms Bomb Squad Cat before drawing, top card is Exploding Kitten, `drawCard()` | Exploding Kitten is in `"B"`'s hand; `"B"` is alive; current player is still `"B"`; `isBombSquadArmed()` is `false` | yes |
-| TC206 | 4 players, `Random` always `bound - 1` (`"D"` starts), `"D"` holds Bomb Squad Cat, `playBombSquadCat()` | current player is still `"D"`; turns remaining is `1`; `isBombSquadArmed()` is `true` | no |
-| TC207 | 2 players, `"A"` arms Bomb Squad Cat, then `startNewGame(List.of("A", "B"))` again | `isBombSquadArmed()` is `false`; `getDiscardPile()` is empty (a charge does not carry into a new game) | no |
+| TC206 | 4 players, `Random` always `bound - 1` (`"D"` starts), `"D"` holds Bomb Squad Cat, `playBombSquadCat()` | current player is still `"D"`; turns remaining is `1`; `isBombSquadArmed()` is `true` | yes |
+| TC207 | 2 players, `"A"` arms Bomb Squad Cat, then `startNewGame(List.of("A", "B"))` again | `isBombSquadArmed()` is `false`; `getDiscardPile()` is empty (a charge does not carry into a new game) | yes |
 
 ---
 
@@ -476,5 +476,5 @@ Returns whether the current player has an armed Bomb Squad Cat charge (for the U
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC208 | `isBombSquadArmed()` before `startNewGame` | `false` | no |
-| TC209 | `isBombSquadArmed()` after `startNewGame(List.of("A", "B"))`, no Bomb Squad Cat played | `false` | no |
+| TC208 | `isBombSquadArmed()` before `startNewGame` | `false` | yes |
+| TC209 | `isBombSquadArmed()` after `startNewGame(List.of("A", "B"))`, no Bomb Squad Cat played | `false` | yes |
