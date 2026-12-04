@@ -89,6 +89,9 @@ public class GameLoop {
         Player current = gameManager.getCurrentPlayer();
         printer.printTurn(
                 current, gameManager.getTurnsRemaining(), gameManager.getDrawPile().size());
+        if (gameManager.isBombSquadArmed()) {
+            printer.printMessage("Bomb Squad armed for your next draw");
+        }
         printer.printDiscardTop(gameManager.getDiscardPile());
         List<Card> hand = current.getHand();
         printer.printHand(hand);
@@ -232,6 +235,7 @@ public class GameLoop {
 
     private static boolean isNopeable(CardType type) {
         return type == CardType.Attack
+                || type == CardType.Skip
                 || type == CardType.Shuffle
                 || type == CardType.See_The_Future
                 || type == CardType.Gamble_Cat
@@ -284,6 +288,9 @@ public class GameLoop {
                 case Attack:
                     gameManager.playAttack();
                     break;
+                case Skip:
+                    gameManager.playSkip();
+                    break;
                 case Shuffle:
                     gameManager.playShuffle();
                     break;
@@ -292,6 +299,10 @@ public class GameLoop {
                     if (!noped) {
                         printer.printMessage("Moved the top card to the bottom");
                     }
+                    break;
+                case Bomb_Squad_Cat:
+                    gameManager.playBombSquadCat();
+                    printer.printMessage("Bomb Squad armed for your next draw");
                     break;
                 case See_The_Future:
                     List<Card> seen = gameManager.playSeeTheFuture();

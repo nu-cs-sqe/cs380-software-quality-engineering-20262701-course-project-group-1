@@ -713,6 +713,116 @@ class GameLoopTest {
 
 
     @Test
+    void run_playSkip_byIndex_endsTurnWithoutDrawing() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        ensureInHand(a, CardType.Skip);
+        int index = indexOfType(a, CardType.Skip);
+        final List<Card> pileBefore = manager.getDrawPile();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n\nq\n");
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.Skip));
+    }
+
+    @Test
+    void run_playSkip_otherPlayerNopes_turnUnchanged() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Skip);
+        int index = indexOfType(a, CardType.Skip);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nB\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("B played Nope"));
+        assertTrue(printed.contains("Skip was Noped"));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void run_playBombSquadCat_byIndex_armsChargeAndKeepsTurn() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        ensureInHand(a, CardType.Bomb_Squad_Cat);
+        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nq\n");
+
+        assertTrue(manager.isBombSquadArmed());
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Bomb Squad armed for your next draw"));
+        assertFalse(printed.contains("Nope?"));
+    }
+
+    @Test
+    void run_playBombSquadCat_otherPlayerHoldsNope_noNopePromptAndChargeArms() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Bomb_Squad_Cat);
+        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nq\n");
+
+        assertTrue(manager.isBombSquadArmed());
+        assertEquals(1, countType(b.getHand(), CardType.Nope));
+        assertFalse(outputOf(out).contains("Nope?"));
+        assertSame(a, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void run_drawExplodingKitten_withBombSquadArmed_reinsertsWithoutDefuse() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        a.removeCardOfType(CardType.Defuse);
+        ensureInHand(a, CardType.Bomb_Squad_Cat);
+        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
+        Card kitten = new Card(CardType.Exploding_Kitten);
+        GameManagerFixtures.putOnTop(manager, kitten);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nd\n0\n\nq\n");
+
+        assertSame(kitten, manager.getDrawPile().get(0));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(0, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(0, countType(manager.getDiscardPile(), CardType.Defuse));
+        assertTrue(a.isAlive());
+    }
+
+    @Test
     void run_playKittyLitter_byIndex_movesTopCardAndKeepsTurn() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
