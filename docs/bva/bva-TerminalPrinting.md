@@ -150,3 +150,11 @@ The English constructor keeps the existing output, so TC1–TC17 stay the same.
 | TC30 | `printGambleResult(false)` | `"赌徒猫：赌输了:(要抽两张牌才能结束回合\n"`        | yes          |
 | TC31 | `printMessage("gameManager.notStarted")` | `"游戏还没有开始。"`                      | yes          |
 | TC32 | `printMessage("gameLoop.enterPlayerName", 1)` | `"请输入玩家 1 的名字："`                  | yes          |
+
+---
+
+## Method 12: `public String cardName(CardType type)`
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC33 | Simplified Chinese; `CardType.Attack` | `"攻击"` | no |

@@ -37,6 +37,14 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 
 ---
 
+## Method 3: `public String cardName(CardType type)`
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC15 | Simplified Chinese; `CardType.Attack` | `"攻击"` | no |
+
+---
+
 ## Real properties files
 
 | Test Case # | System under test | Expected output | Implemented? |
