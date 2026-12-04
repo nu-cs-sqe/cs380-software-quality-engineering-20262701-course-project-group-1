@@ -2874,4 +2874,90 @@ class GameManagerTest {
         assertTrue(manager.isBombSquadArmed());
         assertSame(a, manager.getCurrentPlayer());
     }
+
+    @Test
+    void playBombSquadCat_underAttack_firstKittenProtected() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.playAttack();
+        Player b = manager.getCurrentPlayer();
+        b.removeCardOfType(CardType.Defuse);
+        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+
+        manager.drawCard();
+        assertEquals(1, countType(b.getHand(), CardType.Exploding_Kitten));
+        assertSame(b, manager.getCurrentPlayer());
+
+        manager.playDefuse(0);
+        assertSame(b, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void playBombSquadCat_underAttack_onlyFirstDrawProtected() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.playAttack();
+        Player b = manager.getCurrentPlayer();
+        b.removeCardOfType(CardType.Defuse);
+        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+
+        manager.drawCard();
+        assertSame(b, manager.getCurrentPlayer());
+        assertFalse(manager.isBombSquadArmed());
+
+        manager.drawCard();
+        assertFalse(b.isAlive());
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+    }
+
+    @Test
+    void playBombSquadCat_armedBeforeUnluckyGambleCat_firstKittenProtected() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.removeCardOfType(CardType.Defuse);
+        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        b.addCard(new Card(CardType.Gamble_Cat));
+        manager.playBombSquadCat();
+        manager.playGambleCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+
+        manager.drawCard();
+        manager.playDefuse(manager.getDrawPile().size());
+        assertSame(b, manager.getCurrentPlayer());
+
+        manager.drawCard();
+        assertEquals("A", manager.getCurrentPlayer().getName());
+    }
+
+    @Test
+    void playBombSquadCat_afterUnluckyGambleCatBeforeDrawing_firstKittenProtected() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.removeCardOfType(CardType.Defuse);
+        b.addCard(new Card(CardType.Gamble_Cat));
+        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.playGambleCat();
+
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        Card drawn = manager.drawCard();
+
+        assertEquals(CardType.Exploding_Kitten, drawn.getTypeofCard());
+        assertTrue(b.getHand().contains(drawn));
+        assertTrue(b.isAlive());
+        assertSame(b, manager.getCurrentPlayer());
+        assertFalse(manager.isBombSquadArmed());
+    }
 }
