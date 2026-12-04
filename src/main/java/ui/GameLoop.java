@@ -164,23 +164,23 @@ public class GameLoop {
         }
         int needed = Integer.parseInt(count);
         if (countInHand(gameManager.getCurrentPlayer(), cat) < needed) {
-            printer.printMessage("You need " + needed + " " + cat + " cards");
+            printer.printMessage("gameLoop.catNeedMore", needed, cat);
             return;
         }
-        printer.printMessage("Steal from which player?");
+        printer.printMessage("gameLoop.stealFromWhom");
         Optional<Player> named = playerNamed(nextLineOrEmpty());
         if (named.isEmpty() || named.get() == gameManager.getCurrentPlayer()
                 || !named.get().isAlive()) {
-            printer.printMessage("Pick another living player");
+            printer.printMessage("gameLoop.pickAnotherPlayer");
             return;
         }
         Player target = named.get();
         Optional<CardType> wanted = Optional.empty();
         if (needed == 3) {
-            printer.printMessage("Which card do you want?");
+            printer.printMessage("gameLoop.whichCard");
             wanted = cardTypeNamed(nextLineOrEmpty());
             if (wanted.isEmpty()) {
-                printer.printMessage("No such card");
+                printer.printMessage("gameLoop.noSuchCard");
                 return;
             }
         }
@@ -190,11 +190,11 @@ public class GameLoop {
                 ? gameManager.playCatTriple(cat, target, wanted.get())
                 : gameManager.playCatPair(cat, target);
         if (noped) {
-            printer.printMessage(cat + " was Noped");
+            printer.printMessage("gameLoop.cardNoped", cat);
         } else if (stolen.isPresent()) {
-            printer.printMessage("Stole: " + stolen.get().getTypeofCard());
+            printer.printMessage("gameLoop.stole", stolen.get().getTypeofCard());
         } else {
-            printer.printMessage("Nothing to steal");
+            printer.printMessage("gameLoop.nothingToSteal");
         }
     }
 
@@ -214,9 +214,9 @@ public class GameLoop {
         return Optional.empty();
     }
 
-    private static Optional<CardType> cardTypeNamed(String name) {
+    private Optional<CardType> cardTypeNamed(String name) {
         for (CardType type : CardType.values()) {
-            if (type.name().equals(name)) {
+            if (type.name().equals(name) || printer.cardName(type).equals(name)) {
                 return Optional.of(type);
             }
         }

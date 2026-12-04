@@ -976,4 +976,22 @@ class GameLoopTest {
         assertTrue(printed.contains("B 大喊一声：Nope！"));
         assertTrue(printed.contains("猫砂 被 Nope 了，白打！"));
     }
+
+    @Test
+    void runTurns_chinese_catTripleNamedInChinese_stealsCard() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 3);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        final int defusesBefore = countType(a.getHand(), CardType.Defuse);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\n3\nB\n拆弹\nq\n").runTurns();
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("要对哪位玩家下手？"));
+        assertTrue(printed.contains("顺到了：拆弹"));
+        assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));
+    }
 }
