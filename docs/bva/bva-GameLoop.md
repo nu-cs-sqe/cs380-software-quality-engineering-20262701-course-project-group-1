@@ -72,6 +72,6 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC45 | Simplified Chinese; Attack on top; input `x`, then `d` | prints `"看不懂你的输入，再试一次"`, `"你抽到了：攻击"`, `"把设备交给 B"` | yes          |
 | TC46 | Simplified Chinese; `"A"` plays Kitty Litter | prints `"猫砂一铲，牌堆顶的牌被埋到了最底下"` | yes          |
 | TC47 | Simplified Chinese; `"A"` plays Bomb Squad Cat | prints `"拆弹猫已待命，下一次抽牌有保护"` | yes          |
-| TC48 | Simplified Chinese; `"A"` plays Kitty Litter, `"B"` Nopes it | prints `"有人要 Nope 吗？"`, `"B 大喊一声：Nope！"`, `"猫砂 被 Nope 了，白打！"` | no           |
+| TC48 | Simplified Chinese; `"A"` plays Kitty Litter, `"B"` Nopes it | prints `"有人要 Nope 吗？"`, `"B 大喊一声：Nope！"`, `"猫砂 被 Nope 了，白打！"` | yes          |
 | TC49 | Simplified Chinese; `"A"` plays 3 Tacocats, targets `"B"`, names `拆弹` | prints `"要对哪位玩家下手？"`, `"顺到了：拆弹"`; `"A"` gains a Defuse | no           |
 | TC50 | Simplified Chinese; Exploding Kitten on top, `"A"` has a Defuse, input `d` | prints `"爆炸猫！还好你有拆弹牌，把它偷偷塞回牌堆吧..."` | no           |

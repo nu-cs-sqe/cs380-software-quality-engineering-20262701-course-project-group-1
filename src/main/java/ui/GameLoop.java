@@ -244,8 +244,7 @@ public class GameLoop {
 
     private void offerNopes() {
         while (someoneHoldsNope()) {
-            printer.printMessage(
-                    "Nope? Enter a player name to play Nope, or press Enter to skip:");
+            printer.printMessage("gameLoop.nopePrompt");
             if (!in.hasNextLine()) {
                 return;
             }
@@ -271,14 +270,14 @@ public class GameLoop {
             if (player.getName().equals(name)) {
                 try {
                     gameManager.playNope(player);
-                    printer.printMessage(name + " played Nope");
+                    printer.printMessage("gameLoop.playedNope", name);
                 } catch (IllegalStateException ex) {
                     printer.printMessage(ex.getMessage());
                 }
                 return;
             }
         }
-        printer.printMessage("No such player");
+        printer.printMessage("gameLoop.noSuchPlayer");
     }
 
     private void playHandIndex(CardType type) {

@@ -955,4 +955,25 @@ class GameLoopTest {
 
         assertTrue(outputOf(out).contains("拆弹猫已待命，下一次抽牌有保护"));
     }
+
+    @Test
+    void runTurns_chinese_otherPlayerNopes_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Kitty_Litter);
+        int index = indexOfType(a, CardType.Kitty_Litter);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\nB\nq\n").runTurns();
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("有人要 Nope 吗？"));
+        assertTrue(printed.contains("B 大喊一声：Nope！"));
+        assertTrue(printed.contains("猫砂 被 Nope 了，白打！"));
+    }
 }
