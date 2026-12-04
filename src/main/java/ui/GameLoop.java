@@ -90,7 +90,7 @@ public class GameLoop {
         printer.printTurn(
                 current, gameManager.getTurnsRemaining(), gameManager.getDrawPile().size());
         if (gameManager.isBombSquadArmed()) {
-            printer.printMessage("Bomb Squad armed for your next draw");
+            printer.printMessage("gameLoop.bombSquadArmed");
         }
         printer.printDiscardTop(gameManager.getDiscardPile());
         List<Card> hand = current.getHand();
@@ -302,7 +302,7 @@ public class GameLoop {
                     break;
                 case Bomb_Squad_Cat:
                     gameManager.playBombSquadCat();
-                    printer.printMessage("Bomb Squad armed for your next draw");
+                    printer.printMessage("gameLoop.bombSquadArmed");
                     break;
                 case See_The_Future:
                     List<Card> seen = gameManager.playSeeTheFuture();

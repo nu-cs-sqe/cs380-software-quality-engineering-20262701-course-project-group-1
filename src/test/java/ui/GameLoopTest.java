@@ -938,4 +938,21 @@ class GameLoopTest {
 
         assertTrue(outputOf(out).contains("猫砂一铲，牌堆顶的牌被埋到了最底下"));
     }
+
+
+    @Test
+    void runTurns_chinese_playBombSquadCat_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(manager.getPlayers().get(1), CardType.Nope);
+        ensureInHand(a, CardType.Bomb_Squad_Cat);
+        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\nq\n").runTurns();
+
+        assertTrue(outputOf(out).contains("拆弹猫已待命，下一次抽牌有保护"));
+    }
 }
