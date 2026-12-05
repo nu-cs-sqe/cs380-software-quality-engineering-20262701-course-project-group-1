@@ -11,6 +11,7 @@ import java.util.Random;
  */
 final class CatCombo {
     private static final String TARGET_SELF = "gameManager.cat.targetSelf";
+    private static final String TARGET_ELIMINATED = "gameManager.cat.targetEliminated";
 
     /** How many matching cats a combo uses, and the message when a player has too few. */
     enum Size {
@@ -57,6 +58,9 @@ final class CatCombo {
         }
         if (target == current) {
             throw new IllegalArgumentException(TARGET_SELF);
+        }
+        if (!target.isAlive()) {
+            throw new IllegalStateException(TARGET_ELIMINATED);
         }
     }
 

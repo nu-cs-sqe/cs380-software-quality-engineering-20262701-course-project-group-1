@@ -107,4 +107,17 @@ class CatComboTest {
                 () -> combo.requirePlayable(a, CardType.TACOCAT, CatCombo.Size.PAIR, a));
         assertEquals("gameManager.cat.targetSelf", ex.getMessage());
     }
+
+    @Test
+    void requirePlayable_targetEliminated_throwsIllegalStateException() {
+        Player a = playerWith("A", CardType.TACOCAT, CardType.TACOCAT);
+        Player b = playerWith("B");
+        b.eliminate();
+        CatCombo combo = new CatCombo(new Random());
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> combo.requirePlayable(a, CardType.TACOCAT, CatCombo.Size.PAIR, b));
+        assertEquals("gameManager.cat.targetEliminated", ex.getMessage());
+    }
 }
