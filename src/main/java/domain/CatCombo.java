@@ -103,6 +103,20 @@ final class CatCombo {
         return Optional.of(stolen);
     }
 
+    /**
+     * Moves one card of the named type from the target to the current player (a triple).
+     *
+     * @param current the player who takes
+     * @param target the player taken from
+     * @param wanted the card type asked for
+     * @return the card taken, or empty if the target has none
+     */
+    Optional<Card> takeNamed(Player current, Player target, CardType wanted) {
+        Card taken = target.removeCardOfType(wanted);
+        current.addCard(taken);
+        return Optional.of(taken);
+    }
+
     private static int countOf(Player player, CardType type) {
         int count = 0;
         for (Card card : player.getHand()) {

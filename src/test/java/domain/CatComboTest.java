@@ -200,4 +200,17 @@ class CatComboTest {
         assertEquals(1, countType(a.getHand(), CardType.ATTACK));
         assertEquals(1, countType(b.getHand(), CardType.DEFUSE));
     }
+
+    @Test
+    void takeNamed_targetHasCard_movesOneToCurrentPlayer() {
+        Player a = playerWith("A");
+        Player b = playerWith("B", CardType.DEFUSE, CardType.DEFUSE, CardType.NOPE);
+
+        Optional<Card> taken = new CatCombo(new Random()).takeNamed(a, b, CardType.DEFUSE);
+
+        assertEquals(CardType.DEFUSE, taken.orElseThrow().getTypeofCard());
+        assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
+        assertEquals(1, countType(b.getHand(), CardType.DEFUSE));
+        assertEquals(1, countType(b.getHand(), CardType.NOPE));
+    }
 }
