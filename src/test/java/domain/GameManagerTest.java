@@ -973,6 +973,26 @@ class GameManagerTest {
     }
 
     @Test
+    void playDefuse_reinsertIndexPastBottom_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Card kitten = new Card(CardType.Exploding_Kitten);
+        manager.placeOnTopOfDrawPile(kitten);
+        Player a = manager.getCurrentPlayer();
+        manager.drawCard();
+        List<Card> handBefore = a.getHand();
+        int pastBottom = manager.getDrawPileSize() + 1;
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> manager.playDefuse(pastBottom));
+        assertEquals("gameManager.defuse.invalidIndex", ex.getMessage());
+        assertEquals(handBefore, a.getHand());
+        assertTrue(a.getHand().contains(kitten));
+        assertTrue(manager.getDiscardPile().isEmpty());
+    }
+
+    @Test
     void playDefuse_noDefuseInHand_throwsAndKittenStays() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));

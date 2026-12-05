@@ -8,14 +8,31 @@
 
 ## Dependencies
 - JDK 11
-- JUnit 5.10
-- EasyMock 5.4
+- JUnit 5.10.0
+- EasyMock 5.4.0
+- Cucumber 7.20.1
 - Gradle 8.10
 
 ## Exceptions
 ### Code Coverage
-N/A
+Every class in the `domain` package (the game logic: `Card`, `CardType`, `Deck`, `GameManager`, `GameRules`, `Player`, `TurnManager`) has 100% branch and line coverage.
+
+The `ui` package is the View layer (terminal input and output), so it is excluded from the 100% requirement. It is still tested by `GameLoopTest`, `TerminalPrintingTest`, `LanguageMenuTest` and `MessagesTest`:
+
+| Class | Branch coverage | Not covered |
+| --- | --- | --- |
+| `ui.LanguageMenu` | 14/14 (100%) | — |
+| `ui.Messages` | 8/8 (100%) | — |
+| `ui.GameLoop` | 120/133 (90%) | A non-number or too-large player count; a negative card index; input ending early at the name, hot-seat, Nope and reinsert prompts; a non-number or rejected reinsert index; naming an eliminated player as a cat-combo target |
+| `ui.TerminalPrinting` | 15/16 (94%) | `printSetup` printing an eliminated player |
+| `ui.Main` | no branches; 6/7 lines | `main(String[])` itself, which only calls `run(System.in, System.out)`; `run` is tested |
+
 ### Mutation Testing
-N/A
+PIT targets the `domain` package (`targetClasses = domain.*`). All 230 mutants are killed (100%), so no equivalent mutants are excluded.
+
+The `ui` package (View layer) is not mutation tested, for the same reason it is excluded from the coverage requirement.
+
 ### Others
-N/A
+SpotBugs findings excluded on purpose (`config/spotbugs/excludeFilter.xml`):
+- **`EI_EXPOSE_REP2` in the `ui` package:** `GameLoop` and `TerminalPrinting` keep the `GameManager`, `Scanner` and `PrintStream` they are given. This is dependency injection by design, so tests can pass in their own objects.
+- **`RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT` in test classes:** `assertThrows(..., () -> obj.method())` calls a method only to check that it throws, so its return value is ignored on purpose.
