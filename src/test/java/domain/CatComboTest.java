@@ -120,4 +120,13 @@ class CatComboTest {
                 () -> combo.requirePlayable(a, CardType.TACOCAT, CatCombo.Size.PAIR, b));
         assertEquals("gameManager.cat.targetEliminated", ex.getMessage());
     }
+
+    @Test
+    void requirePlayable_pairOfRegularCats_doesNotThrow() {
+        Player a = playerWith("A", CardType.TACOCAT, CardType.TACOCAT);
+        Player b = playerWith("B");
+
+        assertDoesNotThrow(() -> new CatCombo(new Random())
+                .requirePlayable(a, CardType.TACOCAT, CatCombo.Size.PAIR, b));
+    }
 }
