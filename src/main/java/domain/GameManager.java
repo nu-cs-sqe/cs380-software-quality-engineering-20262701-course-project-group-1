@@ -21,24 +21,18 @@ public class GameManager {
     private static final String INVALID_REINSERT_INDEX = "gameManager.defuse.invalidIndex";
     private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
     private static final String NOPE_ELIMINATED = "gameManager.nope.eliminated";
-    private static final String NOT_A_CAT = "gameManager.cat.notACat";
-    private static final String NEED_TWO_CATS = "gameManager.catPair.needTwo";
-    private static final String NEED_THREE_CATS = "gameManager.catTriple.needThree";
-    private static final String TARGET_SELF = "gameManager.cat.targetSelf";
-    private static final String TARGET_ELIMINATED = "gameManager.cat.targetEliminated";
     private static final String CAT_SET_NEEDS_TWO = "gameManager.catSet.needTwoPlayers";
     private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
 
     private static final int SEE_THE_FUTURE_COUNT = 3;
     private static final int GAMBLE_CHOICES = 2;
-    private static final int PAIR = 2;
-    private static final int TRIPLE = 3;
     private static final int FINAL_TWO = 2;
 
     private final List<Player> players = new ArrayList<>();
     private final List<Card> discardPile = new ArrayList<>();
     private final TurnManager turnManager = new TurnManager();
     private final Random random;
+    private final CatCombo catCombo;
     private Deck deck;
     private boolean noped;
     private boolean bombSquadArmed;
@@ -53,6 +47,7 @@ public class GameManager {
 
     GameManager(Random random) {
         this.random = random;
+        this.catCombo = new CatCombo(random);
     }
 
     /**
@@ -389,20 +384,11 @@ public class GameManager {
      * @throws IllegalStateException if the game has not started
      */
     public Optional<Card> playCatPair(CardType cat, Player target) {
-        requireCatPlay(cat, target, PAIR, NEED_TWO_CATS);
-        Player current = getCurrentPlayer();
-        discardCats(current, cat, PAIR);
+        Player current = startCatPlay(cat, CatCombo.Size.PAIR, target);
         if (!consumeNope()) {
             return Optional.empty();
         }
-        List<Card> targetHand = target.getHand();
-        if (targetHand.isEmpty()) {
-            return Optional.empty();
-        }
-        Card picked = targetHand.get(random.nextInt(targetHand.size()));
-        Card stolen = target.removeCardOfType(picked.getTypeofCard());
-        current.addCard(stolen);
-        return Optional.of(stolen);
+        return catCombo.stealRandom(current, target);
     }
 
     /**
@@ -415,18 +401,21 @@ public class GameManager {
      * @throws IllegalStateException if the game has not started
      */
     public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted) {
-        requireCatPlay(cat, target, TRIPLE, NEED_THREE_CATS);
-        Player current = getCurrentPlayer();
-        discardCats(current, cat, TRIPLE);
+        Player current = startCatPlay(cat, CatCombo.Size.TRIPLE, target);
         if (!consumeNope()) {
             return Optional.empty();
         }
-        if (!target.hasCard(wanted)) {
-            return Optional.empty();
-        }
-        Card taken = target.removeCardOfType(wanted);
-        current.addCard(taken);
-        return Optional.of(taken);
+        return catCombo.takeNamed(current, target, wanted);
+    }
+
+    private Player startCatPlay(CardType cat, CatCombo.Size size, Player target) {
+        requireStarted();
+        requireNoKittenPending();
+        requireNotMidDraw();
+        Player current = getCurrentPlayer();
+        catCombo.requirePlayable(current, cat, size, target);
+        discardPile.addAll(catCombo.removeCats(current, cat, size));
+        return current;
     }
 
     private static void validatePlayerNames(List<String> playerNames) {
@@ -504,48 +493,6 @@ public class GameManager {
         } else {
             discardPile.add(current.removeCardOfType(CardType.DEFUSE));
         }
-    }
-
-    private void discardCats(Player player, CardType cat, int count) {
-        for (int i = 0; i < count; i++) {
-            discardPile.add(player.removeCardOfType(cat));
-        }
-    }
-
-    private void requireCatPlay(CardType cat, Player target, int needed, String notEnough) {
-        requireStarted();
-        requireNoKittenPending();
-        requireNotMidDraw();
-        requireRegularCat(cat);
-        requireCats(getCurrentPlayer(), cat, needed, notEnough);
-        if (target == getCurrentPlayer()) {
-            throw new IllegalArgumentException(TARGET_SELF);
-        }
-        if (!target.isAlive()) {
-            throw new IllegalStateException(TARGET_ELIMINATED);
-        }
-    }
-
-    private static void requireRegularCat(CardType cat) {
-        if (!GameRules.REGULAR_CATS.contains(cat)) {
-            throw new IllegalArgumentException(NOT_A_CAT);
-        }
-    }
-
-    private static void requireCats(Player player, CardType cat, int needed, String message) {
-        if (countOf(player, cat) < needed) {
-            throw new IllegalStateException(message);
-        }
-    }
-
-    private static int countOf(Player player, CardType type) {
-        int count = 0;
-        for (Card card : player.getHand()) {
-            if (card.getTypeofCard() == type) {
-                count++;
-            }
-        }
-        return count;
     }
 
     private List<Player> alivePlayers() {
