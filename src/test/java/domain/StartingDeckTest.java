@@ -57,4 +57,19 @@ class StartingDeckTest {
             assertEquals(0, countType(hand, CardType.EXPLODING_KITTEN));
         }
     }
+
+    @Test
+    void deal_twoPlayers_pileHasOneKittenFourDefusesAndEachSpecialCat() {
+        List<Player> players = players(2);
+
+        Deck pile = new StartingDeck(new Random()).deal(players);
+
+        List<Card> cards = pile.getCards();
+        assertEquals(1, countType(cards, CardType.EXPLODING_KITTEN));
+        assertEquals(4, countType(cards, CardType.DEFUSE));
+        for (CardType cat : GameRules.SPECIAL_CATS) {
+            assertEquals(1, countType(cards, cat));
+        }
+        assertEquals(53, cards.size());
+    }
 }
