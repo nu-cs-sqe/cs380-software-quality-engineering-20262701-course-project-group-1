@@ -20,21 +20,10 @@ public class GameManager {
     private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
     private static final String KITTEN_PENDING = "gameManager.kittenPending";
     private static final String INVALID_REINSERT_INDEX = "gameManager.defuse.invalidIndex";
-    private static final int TOTAL_DEFUSES = 6;
-    private static final int STARTING_GENERIC_CARDS = 5;
-    private static final int SEE_THE_FUTURE_SUPPLY = 10;
-    private static final int ATTACK_SUPPLY = 5;
-    private static final int SKIP_SUPPLY = 4;
-    private static final int SHUFFLE_SUPPLY = 5;
-    private static final int GAMBLE_CAT_SUPPLY = 4;
-    private static final int NOPE_SUPPLY = 4;
-    private static final int KITTY_LITTER_SUPPLY = 4;
-    private static final int BOMB_SQUAD_CAT_SUPPLY = 2;
-    private static final int CAT_SUPPLY = 4;
-    private static final int SEE_THE_FUTURE_COUNT = 3;
-    private static final int GAMBLE_CHOICES = 2;
     private static final String CAT_SET_NEEDS_TWO = "gameManager.catSet.needTwoPlayers";
     private static final int FINAL_TWO = 2;
+    private static final int SEE_THE_FUTURE_COUNT = 3;
+    private static final int GAMBLE_CHOICES = 2;
     private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
     private static final String NOPE_ELIMINATED = "gameManager.nope.eliminated";
     private static final String NOT_A_CAT = "gameManager.cat.notACat";
@@ -82,7 +71,7 @@ public class GameManager {
         for (String name : playerNames) {
             players.add(new Player(name));
         }
-        dealStartingHands();
+        deck = new StartingDeck(random).deal(players);
         turnManager.pickStart(players.size(), random);
     }
 
@@ -479,62 +468,6 @@ public class GameManager {
         }
     }
 
-    private void dealStartingHands() {
-        deck = new Deck(startingCards(), random);
-        List<Card> defuses = deck.removeAllCardsofType(CardType.DEFUSE);
-        deck.shuffleDeck();
-        dealHands(defuses);
-        returnLeftoverDefuses(defuses);
-        addExplodingKittens(players.size() - 1);
-        addSpecialCats();
-        deck.shuffleDeck();
-    }
-
-    private void dealHands(List<Card> defuses) {
-        for (Player player : players) {
-            for (int i = 0; i < STARTING_GENERIC_CARDS; i++) {
-                player.addCard(deck.drawCard());
-            }
-            player.addCard(defuses.remove(0));
-        }
-    }
-
-    private void returnLeftoverDefuses(List<Card> defuses) {
-        for (Card defuse : defuses) {
-            deck.addCard(defuse);
-        }
-    }
-
-    private void addExplodingKittens(int count) {
-        for (int i = 0; i < count; i++) {
-            deck.addCard(new Card(CardType.EXPLODING_KITTEN));
-        }
-    }
-
-    private void addSpecialCats() {
-        for (CardType cat : GameRules.SPECIAL_CATS) {
-            deck.addCard(new Card(cat));
-        }
-    }
-
-    private static List<Card> startingCards() {
-        List<Card> cards = new ArrayList<>();
-        addCopies(cards, CardType.SEE_THE_FUTURE, SEE_THE_FUTURE_SUPPLY);
-        addCopies(cards, CardType.ATTACK, ATTACK_SUPPLY);
-        addCopies(cards, CardType.SKIP, SKIP_SUPPLY);
-        addCopies(cards, CardType.SHUFFLE, SHUFFLE_SUPPLY);
-        addCopies(cards, CardType.GAMBLE_CAT, GAMBLE_CAT_SUPPLY);
-        addCopies(cards, CardType.NOPE, NOPE_SUPPLY);
-        addCopies(cards, CardType.KITTY_LITTER, KITTY_LITTER_SUPPLY);
-        addCopies(cards, CardType.BOMB_SQUAD_CAT, BOMB_SQUAD_CAT_SUPPLY);
-        for (CardType cat : GameRules.REGULAR_CATS) {
-            addCopies(cards, cat, CAT_SUPPLY);
-        }
-        addCopies(cards, CardType.DEFUSE, TOTAL_DEFUSES);
-        return cards;
-    }
-
-
     private void requireStarted() {
         if (players.isEmpty()) {
             throw new IllegalStateException(NOT_STARTED);
@@ -614,12 +547,6 @@ public class GameManager {
         boolean takesEffect = !noped;
         noped = false;
         return takesEffect;
-    }
-
-    private static void addCopies(List<Card> cards, CardType type, int count) {
-        for (int i = 0; i < count; i++) {
-            cards.add(new Card(type));
-        }
     }
 
     private Player opponentOf(Player current) {
