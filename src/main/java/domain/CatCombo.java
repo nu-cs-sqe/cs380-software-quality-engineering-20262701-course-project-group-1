@@ -31,6 +31,7 @@ final class CatCombo {
     }
 
     private static final String NOT_A_CAT = "gameManager.cat.notACat";
+    private final Random random;
 
     /**
      * Creates the cat-combo rules.
@@ -38,6 +39,7 @@ final class CatCombo {
      * @param random the source used to pick the card a pair steals
      */
     CatCombo(Random random) {
+        this.random = random;
     }
 
     /**
@@ -95,7 +97,7 @@ final class CatCombo {
         if (targetHand.isEmpty()) {
             return Optional.empty();
         }
-        Card picked = targetHand.get(0);
+        Card picked = targetHand.get(random.nextInt(targetHand.size()));
         Card stolen = target.removeCardOfType(picked.getTypeofCard());
         current.addCard(stolen);
         return Optional.of(stolen);

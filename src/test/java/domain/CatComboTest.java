@@ -188,4 +188,16 @@ class CatComboTest {
         assertEquals(CardType.ATTACK, b.getHand().get(0).getTypeofCard());
         assertEquals(1, b.getHand().size());
     }
+
+    @Test
+    void stealRandom_randomLast_takesTargetsLastCard() {
+        Player a = playerWith("A");
+        Player b = playerWith("B", CardType.DEFUSE, CardType.ATTACK);
+
+        Optional<Card> stolen = new CatCombo(alwaysLast()).stealRandom(a, b);
+
+        assertEquals(CardType.ATTACK, stolen.orElseThrow().getTypeofCard());
+        assertEquals(1, countType(a.getHand(), CardType.ATTACK));
+        assertEquals(1, countType(b.getHand(), CardType.DEFUSE));
+    }
 }
