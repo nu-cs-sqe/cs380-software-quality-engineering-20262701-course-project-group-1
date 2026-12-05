@@ -335,6 +335,7 @@ public class GameManager {
      */
     public Player playSpecialCatSet() {
         requireStarted();
+        requireNoKittenPending();
         requireNotMidDraw();
         if (alivePlayers().size() != FINAL_TWO) {
             throw new IllegalStateException(CAT_SET_NEEDS_TWO);
@@ -366,6 +367,7 @@ public class GameManager {
         if (!player.isAlive()) {
             throw new IllegalStateException(NOPE_ELIMINATED);
         }
+        requireNoKittenPending();
         requireNotMidDraw();
         if (!player.hasCard(CardType.NOPE)) {
             throw new IllegalStateException(NOT_IN_HAND);
@@ -512,6 +514,7 @@ public class GameManager {
 
     private void requireCatPlay(CardType cat, Player target, int needed, String notEnough) {
         requireStarted();
+        requireNoKittenPending();
         requireNotMidDraw();
         requireRegularCat(cat);
         requireCats(getCurrentPlayer(), cat, needed, notEnough);

@@ -1446,6 +1446,26 @@ class GameManagerTest {
     }
 
     @Test
+    void playSpecialCatSet_kittenPending_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        giveSpecialCats(a, 4);
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
+        manager.drawCard();
+        final List<Card> handBefore = a.getHand();
+        final List<Card> discardBefore = manager.getDiscardPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playSpecialCatSet);
+        assertEquals("gameManager.kittenPending", ex.getMessage());
+        assertEquals(handBefore, a.getHand());
+        assertEquals(discardBefore, manager.getDiscardPile());
+        assertTrue(manager.getPlayers().get(1).isAlive());
+    }
+
+    @Test
     void playNope_beforeStartNewGame_throwsIllegalStateException() {
         GameManager manager = new GameManager();
 
@@ -1557,6 +1577,27 @@ class GameManagerTest {
                 () -> manager.playNope(a));
         assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
         assertEquals(nopesBefore, countType(a.getHand(), CardType.NOPE));
+    }
+
+    @Test
+    void playNope_kittenPending_throwsAndNopeKept() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        b.addCard(new Card(CardType.NOPE));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
+        manager.drawCard();
+        final List<Card> handB = b.getHand();
+        final List<Card> discardBefore = manager.getDiscardPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> manager.playNope(b));
+        assertEquals("gameManager.kittenPending", ex.getMessage());
+        assertEquals(handB, b.getHand());
+        assertEquals(discardBefore, manager.getDiscardPile());
+        assertFalse(manager.isNoped());
     }
 
     @Test
@@ -1862,6 +1903,29 @@ class GameManagerTest {
     }
 
     @Test
+    void playCatPair_kittenPending_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
+        manager.drawCard();
+        final List<Card> handA = a.getHand();
+        final List<Card> handB = b.getHand();
+        final List<Card> discardBefore = manager.getDiscardPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> manager.playCatPair(CardType.TACOCAT, b));
+        assertEquals("gameManager.kittenPending", ex.getMessage());
+        assertEquals(handA, a.getHand());
+        assertEquals(handB, b.getHand());
+        assertEquals(discardBefore, manager.getDiscardPile());
+    }
+
+    @Test
     void playCatTriple_targetIsSelf_throwsAndHandUnchanged() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
@@ -1979,6 +2043,30 @@ class GameManagerTest {
         assertEquals(bDefusesBefore - 1, countType(b.getHand(), CardType.DEFUSE));
         assertEquals(3, countType(manager.getDiscardPile(), CardType.TACOCAT));
         assertSame(a, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void playCatTriple_kittenPending_throwsAndNothingChanges() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
+        manager.drawCard();
+        final List<Card> handA = a.getHand();
+        final List<Card> handB = b.getHand();
+        final List<Card> discardBefore = manager.getDiscardPile();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> manager.playCatTriple(CardType.TACOCAT, b, CardType.DEFUSE));
+        assertEquals("gameManager.kittenPending", ex.getMessage());
+        assertEquals(handA, a.getHand());
+        assertEquals(handB, b.getHand());
+        assertEquals(discardBefore, manager.getDiscardPile());
     }
 
     @Test
