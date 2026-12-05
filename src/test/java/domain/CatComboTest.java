@@ -152,4 +152,16 @@ class CatComboTest {
         assertEquals(1, countType(a.getHand(), CardType.TACOCAT));
         assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
     }
+
+    @Test
+    void removeCats_triple_removesAllThree() {
+        Player a = playerWith("A", CardType.CATTERMELON, CardType.CATTERMELON,
+                CardType.CATTERMELON);
+
+        List<Card> removed = new CatCombo(new Random())
+                .removeCats(a, CardType.CATTERMELON, CatCombo.Size.TRIPLE);
+
+        assertEquals(3, removed.size());
+        assertTrue(a.getHand().isEmpty());
+    }
 }
