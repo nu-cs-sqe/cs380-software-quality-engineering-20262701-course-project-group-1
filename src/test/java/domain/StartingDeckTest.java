@@ -1,0 +1,60 @@
+package domain;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import org.junit.jupiter.api.Test;
+
+class StartingDeckTest {
+
+    private static Random alwaysFirst() {
+        return new Random() {
+            @Override
+            public int nextInt(int bound) {
+                return 0;
+            }
+        };
+    }
+
+    private static List<Player> players(int count) {
+        List<Player> players = new ArrayList<>();
+        for (int i = 1; i <= count; i++) {
+            players.add(new Player("P" + i));
+        }
+        return players;
+    }
+
+    private static int countType(List<Card> cards, CardType type) {
+        int count = 0;
+        for (Card card : cards) {
+            if (card.getTypeofCard() == type) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static List<Card> handsAndPile(List<Player> players, Deck pile) {
+        List<Card> all = new ArrayList<>(pile.getCards());
+        for (Player player : players) {
+            all.addAll(player.getHand());
+        }
+        return all;
+    }
+
+    @Test
+    void deal_twoPlayers_eachHandHasSixCardsWithOneDefuse() {
+        List<Player> players = players(2);
+
+        new StartingDeck(new Random()).deal(players);
+
+        for (Player player : players) {
+            List<Card> hand = player.getHand();
+            assertEquals(6, hand.size());
+            assertEquals(1, countType(hand, CardType.DEFUSE));
+            assertEquals(0, countType(hand, CardType.EXPLODING_KITTEN));
+        }
+    }
+}
