@@ -277,6 +277,7 @@ Alternate win. The current player plays all four special cats at once; the only 
 | TC113 | 3 players, `"B"` eliminated earlier by an Exploding Kitten, back to `"A"`, `"A"` holds all four, `playSpecialCatSet()` | returns `"C"`; game over; winner is `"A"` (counts living players, not seats) | yes |
 | TC114 | 4 players all alive, `"A"` holds all four, `playSpecialCatSet()` | throws `IllegalStateException` with message `"gameManager.catSet.needTwoPlayers"` | yes |
 | TC115 | 2 players, `"B"` unlucky Gamble Cat, has drawn once, holds all four, `playSpecialCatSet()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; hand unchanged; `"A"` alive | yes |
+| TC211 | 2 players, `"A"` holds a drawn Exploding Kitten with a Defuse and all four special cats, `playSpecialCatSet()` | throws `IllegalStateException` with message `"gameManager.kittenPending"`; hand and discard pile unchanged; `"B"` alive | yes |
 
 ---
 
@@ -295,6 +296,7 @@ Any living player (not only the current player) plays a Nope from their hand. Th
 | TC120 | 2 players, `"B"` and `"A"` each hold 1 Nope, `playNope(B)` then `playNope(A)` | `isNoped()` is `false` (a Nope on a Nope); both Nopes on the discard pile | yes          |
 | TC121 | 3 players, `"B"` eliminated earlier, `"B"` holds a Nope, `playNope(B)` | throws `IllegalStateException` with message `"gameManager.nope.eliminated"`; Nope still in `"B"`'s hand; `isNoped()` is `false` | yes          |
 | TC122 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"A"` holds a Nope, `playNope(A)` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Nope still in `"A"`'s hand | yes          |
+| TC212 | 2 players, `"A"` holds a drawn Exploding Kitten with a Defuse, `"B"` holds a Nope, `playNope(B)` | throws `IllegalStateException` with message `"gameManager.kittenPending"`; Nope remains in `"B"`'s hand; discard pile unchanged; `isNoped()` is `false` | yes |
 
 ---
 
@@ -328,6 +330,7 @@ The current player plays two matching regular cat cards (`Tacocat`, `Cattermelon
 | TC134 | 2 players, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, A)` | throws `IllegalArgumentException` with message `"gameManager.cat.targetSelf"`; hands unchanged | yes          |
 | TC135 | 3 players, `"B"` eliminated earlier, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | throws `IllegalStateException` with message `"gameManager.cat.targetEliminated"`; hands unchanged | yes          |
 | TC136 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds 2 Tacocat, `playCatPair(Tacocat, A)` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; hands unchanged | yes          |
+| TC213 | 2 players, `"A"` holds a drawn Exploding Kitten with a Defuse and 2 Tacocat, `playCatPair(Tacocat, B)` | throws `IllegalStateException` with message `"gameManager.kittenPending"`; hands and discard pile unchanged | yes |
 | TC137 | 2 players, `Random` always `0`, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns `"B"`'s first card; that card moved to `"A"`'s hand; `"B"` has one fewer card; both Tacocats on the discard pile; current player is still `"A"`; turns remaining `1` | yes          |
 | TC138 | 2 players, `Random` always `bound - 1`, `"A"` holds 2 Tacocat, `playCatPair(Tacocat, B)` | returns `"B"`'s last card; that card moved to `"A"`'s hand | yes          |
 | TC139 | 2 players, `"A"` holds 3 Tacocat, `playCatPair(Tacocat, B)` | exactly 2 Tacocats on the discard pile; 1 still in `"A"`'s hand | yes          |
@@ -354,6 +357,7 @@ The current player plays three matching regular cat cards and names a card type 
 | TC149 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds no Attack, `playCatTriple(Tacocat, B, Attack)` | returns empty; all three Tacocats on the discard pile; `"B"`'s hand unchanged | yes          |
 | TC150 | 2 players, `"A"` holds 4 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | exactly 3 Tacocats on the discard pile; 1 still in `"A"`'s hand | yes          |
 | TC151 | 2 players, `"A"` holds 3 Tacocat, `"B"` holds a Defuse and plays a Nope, then `playCatTriple(Tacocat, B, Defuse)` | returns empty; all three Tacocats on the discard pile; `"B"` still holds the Defuse; `isNoped()` is `false` | yes          |
+| TC214 | 2 players, `"A"` holds a drawn Exploding Kitten with a Defuse and 3 Tacocat, `playCatTriple(Tacocat, B, Defuse)` | throws `IllegalStateException` with message `"gameManager.kittenPending"`; hands and discard pile unchanged | yes |
 
 ---
 
