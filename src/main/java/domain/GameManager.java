@@ -240,21 +240,10 @@ public class GameManager {
     public void playDefuse(int reinsertIndex) {
         requireStarted();
         Player current = getCurrentPlayer();
-        if (!current.hasCard(CardType.EXPLODING_KITTEN)) {
-            throw new IllegalStateException(NO_KITTEN);
-        }
-        if (!bombSquadDefusePending && !current.hasCard(CardType.DEFUSE)) {
-            throw new IllegalStateException(NOT_IN_HAND);
-        }
-        if (reinsertIndex < 0 || reinsertIndex > deck.getDeckSize()) {
-            throw new IllegalArgumentException(INVALID_REINSERT_INDEX);
-        }
+        requireKittenToDefuse(current);
+        requireReinsertIndexInRange(reinsertIndex);
         Card kitten = current.removeCardOfType(CardType.EXPLODING_KITTEN);
-        if (bombSquadDefusePending) {
-            bombSquadDefusePending = false;
-        } else {
-            discardPile.add(current.removeCardOfType(CardType.DEFUSE));
-        }
+        spendDefuse(current);
         deck.insertCardAt(kitten, reinsertIndex);
         turnManager.endTurn();
     }
@@ -490,6 +479,29 @@ public class GameManager {
         getCurrentPlayer().eliminate();
         discardPile.add(kitten);
         turnManager.eliminateCurrentPlayer();
+    }
+
+    private void requireKittenToDefuse(Player current) {
+        if (!current.hasCard(CardType.EXPLODING_KITTEN)) {
+            throw new IllegalStateException(NO_KITTEN);
+        }
+        if (!bombSquadDefusePending && !current.hasCard(CardType.DEFUSE)) {
+            throw new IllegalStateException(NOT_IN_HAND);
+        }
+    }
+
+    private void requireReinsertIndexInRange(int reinsertIndex) {
+        if (reinsertIndex < 0 || reinsertIndex > deck.getDeckSize()) {
+            throw new IllegalArgumentException(INVALID_REINSERT_INDEX);
+        }
+    }
+
+    private void spendDefuse(Player current) {
+        if (bombSquadDefusePending) {
+            bombSquadDefusePending = false;
+        } else {
+            discardPile.add(current.removeCardOfType(CardType.DEFUSE));
+        }
     }
 
     private void discardCats(Player player, CardType cat, int count) {
