@@ -215,21 +215,12 @@ public class GameManager {
         requireStarted();
         requireNoKittenPending();
         Card card = deck.drawCard();
-        Player current = getCurrentPlayer();
         if (card.getTypeofCard() != CardType.EXPLODING_KITTEN) {
-            bombSquadArmed = false;
-            current.addCard(card);
-            turnManager.endTurn();
-        } else if (current.hasCard(CardType.DEFUSE) || bombSquadArmed) {
-            if (bombSquadArmed) {
-                bombSquadArmed = false;
-                bombSquadDefusePending = true;
-            }
-            current.addCard(card);
+            keepDrawnCard(card);
+        } else if (canDefuse()) {
+            holdKittenForDefuse(card);
         } else {
-            current.eliminate();
-            discardPile.add(card);
-            turnManager.eliminateCurrentPlayer();
+            explodeCurrentPlayer(card);
         }
         return card;
     }
@@ -475,6 +466,30 @@ public class GameManager {
         if (turnManager.isMidDraw()) {
             throw new IllegalStateException(MUST_FINISH_DRAWING);
         }
+    }
+
+    private void keepDrawnCard(Card card) {
+        bombSquadArmed = false;
+        getCurrentPlayer().addCard(card);
+        turnManager.endTurn();
+    }
+
+    private boolean canDefuse() {
+        return bombSquadArmed || getCurrentPlayer().hasCard(CardType.DEFUSE);
+    }
+
+    private void holdKittenForDefuse(Card kitten) {
+        if (bombSquadArmed) {
+            bombSquadArmed = false;
+            bombSquadDefusePending = true;
+        }
+        getCurrentPlayer().addCard(kitten);
+    }
+
+    private void explodeCurrentPlayer(Card kitten) {
+        getCurrentPlayer().eliminate();
+        discardPile.add(kitten);
+        turnManager.eliminateCurrentPlayer();
     }
 
     private void discardCats(Player player, CardType cat, int count) {
