@@ -149,10 +149,10 @@ public class GameLoop {
     }
 
     private static boolean isRegularCat(CardType type) {
-        return type == CardType.Tacocat
-                || type == CardType.Cattermelon
-                || type == CardType.Beard_Cat
-                || type == CardType.Hairy_Potato_Cat;
+        return type == CardType.TACOCAT
+                || type == CardType.CATTERMELON
+                || type == CardType.BEARD_CAT
+                || type == CardType.HAIRY_POTATO_CAT;
     }
 
     private void playCats(CardType cat) {
@@ -234,12 +234,12 @@ public class GameLoop {
     }
 
     private static boolean isNopeable(CardType type) {
-        return type == CardType.Attack
-                || type == CardType.Skip
-                || type == CardType.Shuffle
-                || type == CardType.See_The_Future
-                || type == CardType.Gamble_Cat
-                || type == CardType.Kitty_Litter;
+        return type == CardType.ATTACK
+                || type == CardType.SKIP
+                || type == CardType.SHUFFLE
+                || type == CardType.SEE_THE_FUTURE
+                || type == CardType.GAMBLE_CAT
+                || type == CardType.KITTY_LITTER;
     }
 
     private void offerNopes() {
@@ -258,7 +258,7 @@ public class GameLoop {
 
     private boolean someoneHoldsNope() {
         for (Player player : gameManager.getPlayers()) {
-            if (player.isAlive() && player.hasCard(CardType.Nope)) {
+            if (player.isAlive() && player.hasCard(CardType.NOPE)) {
                 return true;
             }
         }
@@ -284,39 +284,39 @@ public class GameLoop {
         boolean noped = gameManager.isNoped();
         try {
             switch (type) {
-                case Attack:
+                case ATTACK:
                     gameManager.playAttack();
                     break;
-                case Skip:
+                case SKIP:
                     gameManager.playSkip();
                     break;
-                case Shuffle:
+                case SHUFFLE:
                     gameManager.playShuffle();
                     break;
-                case Kitty_Litter:
+                case KITTY_LITTER:
                     gameManager.playKittyLitter();
                     if (!noped) {
                         printer.printMessage("gameLoop.kittyLitterMoved");
                     }
                     break;
-                case Bomb_Squad_Cat:
+                case BOMB_SQUAD_CAT:
                     gameManager.playBombSquadCat();
                     printer.printMessage("gameLoop.bombSquadArmed");
                     break;
-                case See_The_Future:
+                case SEE_THE_FUTURE:
                     List<Card> seen = gameManager.playSeeTheFuture();
                     printer.printSeeTheFuture(seen);
                     break;
-                case Gamble_Cat:
+                case GAMBLE_CAT:
                     boolean turnEnded = gameManager.playGambleCat();
                     if (!noped) {
                         printer.printGambleResult(turnEnded);
                     }
                     break;
-                case Special_Cat_1:
-                case Special_Cat_2:
-                case Special_Cat_3:
-                case Special_Cat_4:
+                case SPECIAL_CAT_1:
+                case SPECIAL_CAT_2:
+                case SPECIAL_CAT_3:
+                case SPECIAL_CAT_4:
                     printer.printEliminated(gameManager.playSpecialCatSet());
                     break;
                 default:
@@ -335,7 +335,7 @@ public class GameLoop {
         Player beforeDraw = gameManager.getCurrentPlayer();
         Card drawn = gameManager.drawCard();
         printer.printMessage("gameLoop.drew", drawn.getTypeofCard());
-        if (drawn.getTypeofCard() != CardType.Exploding_Kitten) {
+        if (drawn.getTypeofCard() != CardType.EXPLODING_KITTEN) {
             return;
         }
         if (!beforeDraw.isAlive()) {

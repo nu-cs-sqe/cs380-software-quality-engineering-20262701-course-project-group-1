@@ -10,8 +10,8 @@ import org.junit.jupiter.params.provider.EnumSource;
 class CardTests {
     @Test
     public void cardConstructor_withDefuse_storesDefuseType() {
-        Card card = new Card(CardType.Defuse);
-        assertEquals(CardType.Defuse, card.getTypeofCard());
+        Card card = new Card(CardType.DEFUSE);
+        assertEquals(CardType.DEFUSE, card.getTypeofCard());
     }
 
     @Test

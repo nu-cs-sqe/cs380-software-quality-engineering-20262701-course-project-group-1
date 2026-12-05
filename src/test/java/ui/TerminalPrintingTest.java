@@ -81,7 +81,7 @@ class TerminalPrintingTest {
 
     @Test
     void printHand_twoCards() {
-        printer.printHand(List.of(new Card(CardType.Defuse), new Card(CardType.Attack)));
+        printer.printHand(List.of(new Card(CardType.DEFUSE), new Card(CardType.ATTACK)));
 
         assertEquals("0: Defuse\n1: Attack\n", output());
     }
@@ -96,9 +96,9 @@ class TerminalPrintingTest {
     @Test
     void printHand_threeCards() {
         printer.printHand(List.of(
-                new Card(CardType.See_The_Future),
-                new Card(CardType.Shuffle),
-                new Card(CardType.Defuse)));
+                new Card(CardType.SEE_THE_FUTURE),
+                new Card(CardType.SHUFFLE),
+                new Card(CardType.DEFUSE)));
 
         assertEquals("0: See_The_Future\n1: Shuffle\n2: Defuse\n", output());
     }
@@ -112,7 +112,7 @@ class TerminalPrintingTest {
 
     @Test
     void printDiscardTop_endsWithAttack() {
-        printer.printDiscardTop(List.of(new Card(CardType.Defuse), new Card(CardType.Attack)));
+        printer.printDiscardTop(List.of(new Card(CardType.DEFUSE), new Card(CardType.ATTACK)));
 
         assertEquals("Discard top: Attack\n", output());
     }
@@ -120,9 +120,9 @@ class TerminalPrintingTest {
     @Test
     void printSeeTheFuture_threeCards() {
         printer.printSeeTheFuture(List.of(
-                new Card(CardType.Exploding_Kitten),
-                new Card(CardType.Defuse),
-                new Card(CardType.Shuffle)));
+                new Card(CardType.EXPLODING_KITTEN),
+                new Card(CardType.DEFUSE),
+                new Card(CardType.SHUFFLE)));
 
         assertEquals(
                 "See the Future:\n1: Exploding_Kitten\n2: Defuse\n3: Shuffle\n",
@@ -181,7 +181,7 @@ class TerminalPrintingTest {
 
     @Test
     void printHand_specialCat_printsDisplayName() {
-        printer.printHand(List.of(new Card(CardType.Special_Cat_1)));
+        printer.printHand(List.of(new Card(CardType.SPECIAL_CAT_1)));
 
         assertEquals("0: Fire Cat\n", output());
     }
@@ -217,7 +217,7 @@ class TerminalPrintingTest {
 
     @Test
     void printHand_chinese_oneAttack() {
-        chinesePrinter().printHand(List.of(new Card(CardType.Attack)));
+        chinesePrinter().printHand(List.of(new Card(CardType.ATTACK)));
 
         assertEquals("0：攻击\n", output());
     }
@@ -231,7 +231,7 @@ class TerminalPrintingTest {
 
     @Test
     void printDiscardTop_chinese_attackOnTop() {
-        chinesePrinter().printDiscardTop(List.of(new Card(CardType.Attack)));
+        chinesePrinter().printDiscardTop(List.of(new Card(CardType.ATTACK)));
 
         assertEquals("弃牌堆顶：攻击\n", output());
     }
@@ -245,7 +245,7 @@ class TerminalPrintingTest {
 
     @Test
     void printSeeTheFuture_chinese_oneAttack() {
-        chinesePrinter().printSeeTheFuture(List.of(new Card(CardType.Attack)));
+        chinesePrinter().printSeeTheFuture(List.of(new Card(CardType.ATTACK)));
 
         assertEquals("预见未来：\n1：攻击\n", output());
     }
@@ -294,6 +294,6 @@ class TerminalPrintingTest {
 
     @Test
     void cardName_chinese_attack() {
-        assertEquals("攻击", chinesePrinter().cardName(CardType.Attack));
+        assertEquals("攻击", chinesePrinter().cardName(CardType.ATTACK));
     }
 }

@@ -34,10 +34,10 @@ public class GameManager {
     private static final int SEE_THE_FUTURE_COUNT = 3;
     private static final int GAMBLE_CHOICES = 2;
     private static final List<CardType> SPECIAL_CATS = List.of(
-            CardType.Special_Cat_1,
-            CardType.Special_Cat_2,
-            CardType.Special_Cat_3,
-            CardType.Special_Cat_4);
+            CardType.SPECIAL_CAT_1,
+            CardType.SPECIAL_CAT_2,
+            CardType.SPECIAL_CAT_3,
+            CardType.SPECIAL_CAT_4);
     private static final String CAT_SET_NEEDS_TWO = "gameManager.catSet.needTwoPlayers";
     private static final int FINAL_TWO = 2;
     private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
@@ -50,10 +50,10 @@ public class GameManager {
     private static final String TARGET_SELF = "gameManager.cat.targetSelf";
     private static final String TARGET_ELIMINATED = "gameManager.cat.targetEliminated";
     private static final List<CardType> REGULAR_CATS = List.of(
-            CardType.Tacocat,
-            CardType.Cattermelon,
-            CardType.Beard_Cat,
-            CardType.Hairy_Potato_Cat);
+            CardType.TACOCAT,
+            CardType.CATTERMELON,
+            CardType.BEARD_CAT,
+            CardType.HAIRY_POTATO_CAT);
 
     private final List<Player> players = new ArrayList<>();
     private final List<Card> discardPile = new ArrayList<>();
@@ -123,7 +123,7 @@ public class GameManager {
      *     Attack card
      */
     public void playAttack() {
-        if (playFromHand(CardType.Attack)) {
+        if (playFromHand(CardType.ATTACK)) {
             bombSquadArmed = false;
             turnManager.attackNextPlayer();
         }
@@ -139,7 +139,7 @@ public class GameManager {
      *     Skip card
      */
     public void playSkip() {
-        if (playFromHand(CardType.Skip)) {
+        if (playFromHand(CardType.SKIP)) {
             bombSquadArmed = false;
             turnManager.cancelExtraDraw();
             turnManager.endTurn();
@@ -155,7 +155,7 @@ public class GameManager {
      *     Shuffle card
      */
     public void playShuffle() {
-        if (playFromHand(CardType.Shuffle)) {
+        if (playFromHand(CardType.SHUFFLE)) {
             deck.shuffleDeck();
         }
     }
@@ -171,7 +171,7 @@ public class GameManager {
      *     Kitty Litter card
      */
     public void playKittyLitter() {
-        if (playFromHand(CardType.Kitty_Litter)) {
+        if (playFromHand(CardType.KITTY_LITTER)) {
             deck.addCard(deck.drawCard());
         }
     }
@@ -190,10 +190,10 @@ public class GameManager {
         if (bombSquadArmed) {
             throw new IllegalStateException(ALREADY_ARMED);
         }
-        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+        if (getCurrentPlayer().hasCard(CardType.EXPLODING_KITTEN)) {
             throw new IllegalStateException(KITTEN_PENDING);
         }
-        playFromHand(CardType.Bomb_Squad_Cat);
+        playFromHand(CardType.BOMB_SQUAD_CAT);
         bombSquadArmed = true;
     }
 
@@ -218,7 +218,7 @@ public class GameManager {
      *     See the Future card
      */
     public List<Card> playSeeTheFuture() {
-        if (!playFromHand(CardType.See_The_Future)) {
+        if (!playFromHand(CardType.SEE_THE_FUTURE)) {
             return new ArrayList<>();
         }
         return deck.peekTopofDeck(SEE_THE_FUTURE_COUNT);
@@ -237,16 +237,16 @@ public class GameManager {
      */
     public Card drawCard() {
         requireStarted();
-        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+        if (getCurrentPlayer().hasCard(CardType.EXPLODING_KITTEN)) {
             throw new IllegalStateException(KITTEN_PENDING);
         }
         Card card = deck.drawCard();
         Player current = getCurrentPlayer();
-        if (card.getTypeofCard() != CardType.Exploding_Kitten) {
+        if (card.getTypeofCard() != CardType.EXPLODING_KITTEN) {
             bombSquadArmed = false;
             current.addCard(card);
             turnManager.endTurn();
-        } else if (current.hasCard(CardType.Defuse) || bombSquadArmed) {
+        } else if (current.hasCard(CardType.DEFUSE) || bombSquadArmed) {
             if (bombSquadArmed) {
                 bombSquadArmed = false;
                 bombSquadDefusePending = true;
@@ -275,20 +275,20 @@ public class GameManager {
     public void playDefuse(int reinsertIndex) {
         requireStarted();
         Player current = getCurrentPlayer();
-        if (!current.hasCard(CardType.Exploding_Kitten)) {
+        if (!current.hasCard(CardType.EXPLODING_KITTEN)) {
             throw new IllegalStateException(NO_KITTEN);
         }
-        if (!bombSquadDefusePending && !current.hasCard(CardType.Defuse)) {
+        if (!bombSquadDefusePending && !current.hasCard(CardType.DEFUSE)) {
             throw new IllegalStateException(NOT_IN_HAND);
         }
         if (reinsertIndex < 0 || reinsertIndex > deck.getDeckSize()) {
             throw new IllegalArgumentException(INVALID_REINSERT_INDEX);
         }
-        Card kitten = current.removeCardOfType(CardType.Exploding_Kitten);
+        Card kitten = current.removeCardOfType(CardType.EXPLODING_KITTEN);
         if (bombSquadDefusePending) {
             bombSquadDefusePending = false;
         } else {
-            discardPile.add(current.removeCardOfType(CardType.Defuse));
+            discardPile.add(current.removeCardOfType(CardType.DEFUSE));
         }
         deck.insertCardAt(kitten, reinsertIndex);
         turnManager.endTurn();
@@ -321,7 +321,7 @@ public class GameManager {
      *     Gamble Cat
      */
     public boolean playGambleCat() {
-        if (!playFromHand(CardType.Gamble_Cat)) {
+        if (!playFromHand(CardType.GAMBLE_CAT)) {
             return false;
         }
         if (random.nextInt(GAMBLE_CHOICES) == 0) {
@@ -417,10 +417,10 @@ public class GameManager {
         if (turnManager.isMidDraw()) {
             throw new IllegalStateException(MUST_FINISH_DRAWING);
         }
-        if (!player.hasCard(CardType.Nope)) {
+        if (!player.hasCard(CardType.NOPE)) {
             throw new IllegalStateException(NOT_IN_HAND);
         }
-        discardPile.add(player.removeCardOfType(CardType.Nope));
+        discardPile.add(player.removeCardOfType(CardType.NOPE));
         noped = !noped;
     }
 
@@ -491,7 +491,7 @@ public class GameManager {
 
     private void dealStartingHands() {
         deck = new Deck(startingCards(), random);
-        List<Card> defuses = deck.removeAllCardsofType(CardType.Defuse);
+        List<Card> defuses = deck.removeAllCardsofType(CardType.DEFUSE);
         deck.shuffleDeck();
         dealHands(defuses);
         returnLeftoverDefuses(defuses);
@@ -517,7 +517,7 @@ public class GameManager {
 
     private void addExplodingKittens(int count) {
         for (int i = 0; i < count; i++) {
-            deck.addCard(new Card(CardType.Exploding_Kitten));
+            deck.addCard(new Card(CardType.EXPLODING_KITTEN));
         }
     }
 
@@ -529,18 +529,18 @@ public class GameManager {
 
     private static List<Card> startingCards() {
         List<Card> cards = new ArrayList<>();
-        addCopies(cards, CardType.See_The_Future, SEE_THE_FUTURE_SUPPLY);
-        addCopies(cards, CardType.Attack, ATTACK_SUPPLY);
-        addCopies(cards, CardType.Skip, SKIP_SUPPLY);
-        addCopies(cards, CardType.Shuffle, SHUFFLE_SUPPLY);
-        addCopies(cards, CardType.Gamble_Cat, GAMBLE_CAT_SUPPLY);
-        addCopies(cards, CardType.Nope, NOPE_SUPPLY);
-        addCopies(cards, CardType.Kitty_Litter, KITTY_LITTER_SUPPLY);
-        addCopies(cards, CardType.Bomb_Squad_Cat, BOMB_SQUAD_CAT_SUPPLY);
+        addCopies(cards, CardType.SEE_THE_FUTURE, SEE_THE_FUTURE_SUPPLY);
+        addCopies(cards, CardType.ATTACK, ATTACK_SUPPLY);
+        addCopies(cards, CardType.SKIP, SKIP_SUPPLY);
+        addCopies(cards, CardType.SHUFFLE, SHUFFLE_SUPPLY);
+        addCopies(cards, CardType.GAMBLE_CAT, GAMBLE_CAT_SUPPLY);
+        addCopies(cards, CardType.NOPE, NOPE_SUPPLY);
+        addCopies(cards, CardType.KITTY_LITTER, KITTY_LITTER_SUPPLY);
+        addCopies(cards, CardType.BOMB_SQUAD_CAT, BOMB_SQUAD_CAT_SUPPLY);
         for (CardType cat : REGULAR_CATS) {
             addCopies(cards, cat, CAT_SUPPLY);
         }
-        addCopies(cards, CardType.Defuse, TOTAL_DEFUSES);
+        addCopies(cards, CardType.DEFUSE, TOTAL_DEFUSES);
         return cards;
     }
 
@@ -606,7 +606,7 @@ public class GameManager {
 
     private boolean playFromHand(CardType type) {
         requireStarted();
-        if (getCurrentPlayer().hasCard(CardType.Exploding_Kitten)) {
+        if (getCurrentPlayer().hasCard(CardType.EXPLODING_KITTEN)) {
             throw new IllegalStateException(KITTEN_PENDING);
         }
         if (turnManager.isMidDraw()) {

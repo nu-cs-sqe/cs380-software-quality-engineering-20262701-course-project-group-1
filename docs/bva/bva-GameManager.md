@@ -22,6 +22,8 @@ Made with assistance from GenAI.
 
 Starting cards: 10 See_The_Future, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 each of Tacocat, Cattermelon, Beard_Cat and Hairy_Potato_Cat, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse + 5 non-EK cards.
 
+Dealing is done by `StartingDeck` (see `bva-StartingDeck.md`). The rows below stay as end-to-end checks that `startNewGame` uses it.
+
 ##### All-combination or each-choice: each-choice
 
 | Test Case # | System under test | Expected output                                                                                                                                                                                                                                                                                                                                                          | Implemented? |
