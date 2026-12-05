@@ -60,4 +60,16 @@ class CatComboTest {
                 () -> combo.requirePlayable(a, CardType.ATTACK, CatCombo.Size.PAIR, b));
         assertEquals("gameManager.cat.notACat", ex.getMessage());
     }
+
+    @Test
+    void requirePlayable_elementalCat_throwsIllegalArgumentException() {
+        Player a = playerWith("A", CardType.SPECIAL_CAT_1, CardType.SPECIAL_CAT_1);
+        Player b = playerWith("B");
+        CatCombo combo = new CatCombo(new Random());
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> combo.requirePlayable(a, CardType.SPECIAL_CAT_1, CatCombo.Size.PAIR, b));
+        assertEquals("gameManager.cat.notACat", ex.getMessage());
+    }
 }
