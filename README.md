@@ -8,8 +8,9 @@
 
 ## Dependencies
 - JDK 11
-- JUnit 5.10
-- EasyMock 5.4
+- JUnit 5.10.0
+- EasyMock 5.4.0
+- Cucumber 7.20.1
 - Gradle 8.10
 
 ## Exceptions
