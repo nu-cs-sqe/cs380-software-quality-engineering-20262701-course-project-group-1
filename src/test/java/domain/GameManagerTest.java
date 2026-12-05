@@ -17,20 +17,20 @@ class GameManagerTest {
 
     private static void giveSpecialCats(Player player, int count) {
         List<CardType> cats = List.of(
-                CardType.Special_Cat_1,
-                CardType.Special_Cat_2,
-                CardType.Special_Cat_3,
-                CardType.Special_Cat_4);
+                CardType.SPECIAL_CAT_1,
+                CardType.SPECIAL_CAT_2,
+                CardType.SPECIAL_CAT_3,
+                CardType.SPECIAL_CAT_4);
         for (int i = 0; i < count; i++) {
             player.addCard(new Card(cats.get(i)));
         }
     }
 
     private static int countSpecialCats(List<Card> cards) {
-        return countType(cards, CardType.Special_Cat_1)
-                + countType(cards, CardType.Special_Cat_2)
-                + countType(cards, CardType.Special_Cat_3)
-                + countType(cards, CardType.Special_Cat_4);
+        return countType(cards, CardType.SPECIAL_CAT_1)
+                + countType(cards, CardType.SPECIAL_CAT_2)
+                + countType(cards, CardType.SPECIAL_CAT_3)
+                + countType(cards, CardType.SPECIAL_CAT_4);
     }
 
     @Test
@@ -200,28 +200,28 @@ class GameManagerTest {
         for (Player player : players) {
             List<Card> hand = player.getHand();
             assertEquals(6, hand.size());
-            assertEquals(1, countType(hand, CardType.Defuse));
-            assertEquals(0, countType(hand, CardType.Exploding_Kitten));
-            int generics = countType(hand, CardType.See_The_Future)
-                    + countType(hand, CardType.Attack)
-                    + countType(hand, CardType.Skip)
-                    + countType(hand, CardType.Shuffle)
-                    + countType(hand, CardType.Gamble_Cat)
-                    + countType(hand, CardType.Nope)
-                    + countType(hand, CardType.Kitty_Litter)
-                    + countType(hand, CardType.Bomb_Squad_Cat)
-                    + countType(hand, CardType.Tacocat)
-                    + countType(hand, CardType.Cattermelon)
-                    + countType(hand, CardType.Beard_Cat)
-                    + countType(hand, CardType.Hairy_Potato_Cat);
+            assertEquals(1, countType(hand, CardType.DEFUSE));
+            assertEquals(0, countType(hand, CardType.EXPLODING_KITTEN));
+            int generics = countType(hand, CardType.SEE_THE_FUTURE)
+                    + countType(hand, CardType.ATTACK)
+                    + countType(hand, CardType.SKIP)
+                    + countType(hand, CardType.SHUFFLE)
+                    + countType(hand, CardType.GAMBLE_CAT)
+                    + countType(hand, CardType.NOPE)
+                    + countType(hand, CardType.KITTY_LITTER)
+                    + countType(hand, CardType.BOMB_SQUAD_CAT)
+                    + countType(hand, CardType.TACOCAT)
+                    + countType(hand, CardType.CATTERMELON)
+                    + countType(hand, CardType.BEARD_CAT)
+                    + countType(hand, CardType.HAIRY_POTATO_CAT);
             assertEquals(5, generics);
         }
     }
 
     private static void assertDrawPile(GameManager manager, int explodingKittens, int defuses) {
         List<Card> pile = manager.getDrawPile();
-        assertEquals(explodingKittens, countType(pile, CardType.Exploding_Kitten));
-        assertEquals(defuses, countType(pile, CardType.Defuse));
+        assertEquals(explodingKittens, countType(pile, CardType.EXPLODING_KITTEN));
+        assertEquals(defuses, countType(pile, CardType.DEFUSE));
     }
 
     private static void assertRoughCardSupply(GameManager manager, int explodingKittens) {
@@ -230,32 +230,32 @@ class GameManagerTest {
             all.addAll(player.getHand());
         }
         all.addAll(manager.getDrawPile());
-        assertEquals(10, countType(all, CardType.See_The_Future));
-        assertEquals(5, countType(all, CardType.Attack));
-        assertEquals(4, countType(all, CardType.Skip));
-        assertEquals(5, countType(all, CardType.Shuffle));
-        assertEquals(4, countType(all, CardType.Gamble_Cat));
-        assertEquals(4, countType(all, CardType.Nope));
-        assertEquals(4, countType(all, CardType.Kitty_Litter));
-        assertEquals(2, countType(all, CardType.Bomb_Squad_Cat));
-        assertEquals(4, countType(all, CardType.Tacocat));
-        assertEquals(4, countType(all, CardType.Cattermelon));
-        assertEquals(4, countType(all, CardType.Beard_Cat));
-        assertEquals(4, countType(all, CardType.Hairy_Potato_Cat));
-        assertEquals(6, countType(all, CardType.Defuse));
-        assertEquals(explodingKittens, countType(all, CardType.Exploding_Kitten));
+        assertEquals(10, countType(all, CardType.SEE_THE_FUTURE));
+        assertEquals(5, countType(all, CardType.ATTACK));
+        assertEquals(4, countType(all, CardType.SKIP));
+        assertEquals(5, countType(all, CardType.SHUFFLE));
+        assertEquals(4, countType(all, CardType.GAMBLE_CAT));
+        assertEquals(4, countType(all, CardType.NOPE));
+        assertEquals(4, countType(all, CardType.KITTY_LITTER));
+        assertEquals(2, countType(all, CardType.BOMB_SQUAD_CAT));
+        assertEquals(4, countType(all, CardType.TACOCAT));
+        assertEquals(4, countType(all, CardType.CATTERMELON));
+        assertEquals(4, countType(all, CardType.BEARD_CAT));
+        assertEquals(4, countType(all, CardType.HAIRY_POTATO_CAT));
+        assertEquals(6, countType(all, CardType.DEFUSE));
+        assertEquals(explodingKittens, countType(all, CardType.EXPLODING_KITTEN));
     }
 
     /**
      * In a 3-player game started at seat 0, plays until "B" explodes and it is "A"'s turn again.
      */
     private static void eliminateSecondPlayerThroughPlay(GameManager manager) {
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();                                     // A's turn ends; B's turn
-        manager.getCurrentPlayer().removeCardOfType(CardType.Defuse);
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.getCurrentPlayer().removeCardOfType(CardType.DEFUSE);
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();                                     // B explodes; C's turn
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();                                     // C's turn ends; A's turn
     }
 
@@ -282,8 +282,8 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
 
         List<Card> pile = manager.getDrawPile();
-        assertEquals(1, countType(pile, CardType.Exploding_Kitten));
-        assertEquals(4, countType(pile, CardType.Defuse));
+        assertEquals(1, countType(pile, CardType.EXPLODING_KITTEN));
+        assertEquals(4, countType(pile, CardType.DEFUSE));
     }
 
     @Test
@@ -293,8 +293,8 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B", "C", "D"));
 
         List<Card> pile = manager.getDrawPile();
-        assertEquals(3, countType(pile, CardType.Exploding_Kitten));
-        assertEquals(2, countType(pile, CardType.Defuse));
+        assertEquals(3, countType(pile, CardType.EXPLODING_KITTEN));
+        assertEquals(2, countType(pile, CardType.DEFUSE));
     }
 
     @Test
@@ -357,13 +357,13 @@ class GameManagerTest {
     void playAttack_twoPlayers_attackDiscardedAndNextPlayerOwesTwo() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card attack = new Card(CardType.Attack);
+        Card attack = new Card(CardType.ATTACK);
         manager.getCurrentPlayer().addCard(attack);
 
         manager.playAttack();
 
         Player a = manager.getPlayers().get(0);
-        assertEquals(0, countType(a.getHand(), CardType.Attack));
+        assertEquals(0, countType(a.getHand(), CardType.ATTACK));
         List<Card> discard = manager.getDiscardPile();
         assertSame(attack, discard.get(discard.size() - 1));
         assertEquals("B", manager.getCurrentPlayer().getName());
@@ -374,7 +374,7 @@ class GameManagerTest {
     void getDiscardPile_returnedListIsDefensiveCopy() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
 
         manager.getDiscardPile().clear();
@@ -386,7 +386,7 @@ class GameManagerTest {
     void startNewGame_afterAttack_discardEmptyAndOneTurn() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
 
         manager.startNewGame(List.of("A", "B"));
@@ -399,7 +399,7 @@ class GameManagerTest {
     void playAttack_fourPlayersFromFirstSeat_nextPlayerIsB() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
 
         manager.playAttack();
 
@@ -411,7 +411,7 @@ class GameManagerTest {
     void playAttack_fourPlayersFromLastSeat_wrapsToA() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
 
         manager.playAttack();
 
@@ -423,29 +423,29 @@ class GameManagerTest {
     void playAttack_twoAttacksInHand_removesOnlyOne() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
 
         manager.playAttack();
 
         Player a = manager.getPlayers().get(0);
-        assertEquals(1, countType(a.getHand(), CardType.Attack));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Attack));
+        assertEquals(1, countType(a.getHand(), CardType.ATTACK));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.ATTACK));
     }
 
     @Test
     void playAttack_stackedAttackThreePlayers_passesToThirdPlayerOwingFour() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();                                   // B, owes 2
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
 
         manager.playAttack();
 
         assertEquals("C", manager.getCurrentPlayer().getName());
         assertEquals(4, manager.getTurnsRemaining());
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Attack));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.ATTACK));
     }
 
     @Test
@@ -478,14 +478,14 @@ class GameManagerTest {
     void playShuffle_twoPlayers_shuffleDiscardedAndDrawPileShuffled() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card shuffle = new Card(CardType.Shuffle);
+        Card shuffle = new Card(CardType.SHUFFLE);
         manager.getCurrentPlayer().addCard(shuffle);
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playShuffle();
 
         Player a = manager.getPlayers().get(0);
-        assertEquals(0, countType(a.getHand(), CardType.Shuffle));
+        assertEquals(0, countType(a.getHand(), CardType.SHUFFLE));
         List<Card> discard = manager.getDiscardPile();
         assertSame(shuffle, discard.get(discard.size() - 1));
 
@@ -502,7 +502,7 @@ class GameManagerTest {
     void playShuffle_fourPlayersFromLastSeat_turnDoesNotChange() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Shuffle));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SHUFFLE));
 
         manager.playShuffle();
 
@@ -514,23 +514,23 @@ class GameManagerTest {
     void playShuffle_twoShufflesInHand_removesOnlyOne() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Shuffle));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Shuffle));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SHUFFLE));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SHUFFLE));
 
         manager.playShuffle();
 
         Player a = manager.getPlayers().get(0);
-        assertEquals(1, countType(a.getHand(), CardType.Shuffle));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Shuffle));
+        assertEquals(1, countType(a.getHand(), CardType.SHUFFLE));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.SHUFFLE));
     }
 
     @Test
     void playShuffle_whileUnderAttack_turnsRemainingUnchanged() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();                                   // B, owes 2
-        manager.getCurrentPlayer().addCard(new Card(CardType.Shuffle));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SHUFFLE));
 
         manager.playShuffle();
 
@@ -553,8 +553,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         Player a = manager.getCurrentPlayer();
-        while (countType(a.getHand(), CardType.See_The_Future) > 0) {
-            a.removeCardOfType(CardType.See_The_Future);
+        while (countType(a.getHand(), CardType.SEE_THE_FUTURE) > 0) {
+            a.removeCardOfType(CardType.SEE_THE_FUTURE);
         }
         final List<Card> handBefore = a.getHand();
         final List<Card> pileBefore = manager.getDrawPile();
@@ -573,14 +573,14 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        while (countType(a.getHand(), CardType.See_The_Future) > 0) {
-            a.removeCardOfType(CardType.See_The_Future);
+        while (countType(a.getHand(), CardType.SEE_THE_FUTURE) > 0) {
+            a.removeCardOfType(CardType.SEE_THE_FUTURE);
         }
-        a.addCard(new Card(CardType.See_The_Future));
-        a.addCard(new Card(CardType.See_The_Future));
-        a.addCard(new Card(CardType.See_The_Future));
-        a.addCard(new Card(CardType.See_The_Future));
-        a.addCard(new Card(CardType.See_The_Future));
+        a.addCard(new Card(CardType.SEE_THE_FUTURE));
+        a.addCard(new Card(CardType.SEE_THE_FUTURE));
+        a.addCard(new Card(CardType.SEE_THE_FUTURE));
+        a.addCard(new Card(CardType.SEE_THE_FUTURE));
+        a.addCard(new Card(CardType.SEE_THE_FUTURE));
         final List<Card> pileBefore = manager.getDrawPile();
 
         List<Card> seen = manager.playSeeTheFuture();
@@ -590,15 +590,15 @@ class GameManagerTest {
             assertSame(pileBefore.get(i), seen.get(i));
         }
         assertEquals(pileBefore, manager.getDrawPile());
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.See_The_Future));
-        assertEquals(4, countType(a.getHand(), CardType.See_The_Future));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.SEE_THE_FUTURE));
+        assertEquals(4, countType(a.getHand(), CardType.SEE_THE_FUTURE));
     }
 
     @Test
     void playSeeTheFuture_fourPlayersFromLastSeat_turnDoesNotChange() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.See_The_Future));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SEE_THE_FUTURE));
         final List<Card> pileBefore = manager.getDrawPile();
 
         List<Card> seen = manager.playSeeTheFuture();
@@ -615,9 +615,9 @@ class GameManagerTest {
     void playSeeTheFuture_whileUnderAttack_turnsRemainingUnchanged() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();                                   // B, owes 2
-        manager.getCurrentPlayer().addCard(new Card(CardType.See_The_Future));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SEE_THE_FUTURE));
 
         manager.playSeeTheFuture();
 
@@ -629,7 +629,7 @@ class GameManagerTest {
     void playSeeTheFuture_returnedListIsDefensiveCopy() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.See_The_Future));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SEE_THE_FUTURE));
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playSeeTheFuture().clear();
@@ -651,7 +651,7 @@ class GameManagerTest {
     void drawCard_twoPlayers_cardGoesToHandAndTurnPasses() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card top = new Card(CardType.See_The_Future);
+        Card top = new Card(CardType.SEE_THE_FUTURE);
         manager.placeOnTopOfDrawPile(top);
         int pileBefore = manager.getDrawPile().size();
         final Player a = manager.getCurrentPlayer();
@@ -668,9 +668,9 @@ class GameManagerTest {
     void drawCard_whileUnderAttack_samePlayerOwesOneMoreTurn() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
 
         manager.drawCard();
 
@@ -683,7 +683,7 @@ class GameManagerTest {
     void drawCard_fourPlayersFromLastSeat_wrapsToA() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
 
         manager.drawCard();
 
@@ -694,7 +694,7 @@ class GameManagerTest {
     void drawCard_explodingKittenWithDefuse_kittenInHandAndTurnWaits() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         Player a = manager.getCurrentPlayer();
 
@@ -710,8 +710,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        a.removeCardOfType(CardType.DEFUSE);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
 
         manager.drawCard();
@@ -729,7 +729,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         eliminateSecondPlayerThroughPlay(manager);
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
 
         manager.drawCard();
 
@@ -742,8 +742,8 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B", "C"));
         eliminateSecondPlayerThroughPlay(manager);
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        a.removeCardOfType(CardType.DEFUSE);
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
 
         manager.drawCard();
 
@@ -757,7 +757,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         eliminateSecondPlayerThroughPlay(manager);
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
 
         manager.playAttack();
 
@@ -787,8 +787,8 @@ class GameManagerTest {
     void isGameOver_onePlayerLeft_true() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().removeCardOfType(CardType.Defuse);
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.getCurrentPlayer().removeCardOfType(CardType.DEFUSE);
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
 
         manager.drawCard();
 
@@ -829,8 +829,8 @@ class GameManagerTest {
     void getWinner_twoPlayersAfterEliminate_returnsSurvivor() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().removeCardOfType(CardType.Defuse);
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.getCurrentPlayer().removeCardOfType(CardType.DEFUSE);
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
 
         manager.drawCard();
 
@@ -877,7 +877,7 @@ class GameManagerTest {
     void playDefuse_afterDrawingKitten_reinsertsAtTopAndEndsTurn() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         Player a = manager.getCurrentPlayer();
         manager.drawCard();
@@ -885,9 +885,9 @@ class GameManagerTest {
         manager.playDefuse(0);
 
         assertFalse(a.getHand().contains(kitten));
-        assertEquals(0, countType(a.getHand(), CardType.Defuse));
+        assertEquals(0, countType(a.getHand(), CardType.DEFUSE));
         List<Card> discard = manager.getDiscardPile();
-        assertEquals(CardType.Defuse, discard.get(discard.size() - 1).getTypeofCard());
+        assertEquals(CardType.DEFUSE, discard.get(discard.size() - 1).getTypeofCard());
         assertSame(kitten, manager.getDrawPile().get(0));
         assertEquals("B", manager.getCurrentPlayer().getName());
     }
@@ -896,7 +896,7 @@ class GameManagerTest {
     void playDefuse_afterDrawingKitten_reinsertsAtBottomAndEndsTurn() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         manager.drawCard();
         int bottomIndex = manager.getDrawPile().size();
@@ -906,7 +906,7 @@ class GameManagerTest {
         List<Card> pile = manager.getDrawPile();
         assertSame(kitten, pile.get(pile.size() - 1));
         List<Card> discard = manager.getDiscardPile();
-        assertEquals(CardType.Defuse, discard.get(discard.size() - 1).getTypeofCard());
+        assertEquals(CardType.DEFUSE, discard.get(discard.size() - 1).getTypeofCard());
         assertEquals("B", manager.getCurrentPlayer().getName());
     }
 
@@ -914,9 +914,9 @@ class GameManagerTest {
     void playDefuse_whileUnderAttack_samePlayerOwesOneMoreTurn() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();
 
         manager.playDefuse(0);
@@ -929,7 +929,7 @@ class GameManagerTest {
     void playDefuse_fourPlayersFromLastSeat_wrapsToA() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();
 
         manager.playDefuse(0);
@@ -942,21 +942,21 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Defuse));
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        a.addCard(new Card(CardType.DEFUSE));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();
 
         manager.playDefuse(0);
 
-        assertEquals(1, countType(a.getHand(), CardType.Defuse));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Defuse));
+        assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.DEFUSE));
     }
 
     @Test
     void playDefuse_invalidReinsertIndex_throwsAndNothingChanges() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         Player a = manager.getCurrentPlayer();
         manager.drawCard();
@@ -968,7 +968,7 @@ class GameManagerTest {
         assertEquals("gameManager.defuse.invalidIndex", ex.getMessage());
         assertEquals(handBefore, a.getHand());
         assertTrue(a.getHand().contains(kitten));
-        assertEquals(1, countType(a.getHand(), CardType.Defuse));
+        assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
         assertTrue(manager.getDiscardPile().isEmpty());
     }
 
@@ -976,7 +976,7 @@ class GameManagerTest {
     void playDefuse_reinsertIndexPastBottom_throwsAndNothingChanges() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         Player a = manager.getCurrentPlayer();
         manager.drawCard();
@@ -996,11 +996,11 @@ class GameManagerTest {
     void playDefuse_noDefuseInHand_throwsAndKittenStays() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         Player a = manager.getCurrentPlayer();
         manager.drawCard();
-        a.removeCardOfType(CardType.Defuse);
+        a.removeCardOfType(CardType.DEFUSE);
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
@@ -1041,14 +1041,14 @@ class GameManagerTest {
     void playGambleCat_twoPlayersLucky_turnEndsWithoutDrawing() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
         final List<Card> pileBefore = manager.getDrawPile();
 
         boolean turnEnded = manager.playGambleCat();
 
         assertTrue(turnEnded);
         List<Card> discard = manager.getDiscardPile();
-        assertEquals(CardType.Gamble_Cat, discard.get(discard.size() - 1).getTypeofCard());
+        assertEquals(CardType.GAMBLE_CAT, discard.get(discard.size() - 1).getTypeofCard());
         assertEquals("B", manager.getCurrentPlayer().getName());
         assertEquals(pileBefore, manager.getDrawPile());
     }
@@ -1057,7 +1057,7 @@ class GameManagerTest {
     void playGambleCat_fourPlayersLucky_nextPlayerIsB() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
 
         assertTrue(manager.playGambleCat());
         assertEquals("B", manager.getCurrentPlayer().getName());
@@ -1067,7 +1067,7 @@ class GameManagerTest {
     void playGambleCat_fourPlayersUnlucky_turnContinues() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
         final List<Card> pileBefore = manager.getDrawPile();
 
         boolean turnEnded = manager.playGambleCat();
@@ -1082,10 +1082,10 @@ class GameManagerTest {
     void playGambleCat_unlucky_turnEndsAfterSecondDraw() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
 
         manager.drawCard();
         assertEquals("D", manager.getCurrentPlayer().getName());
@@ -1099,10 +1099,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.addCard(new Card(CardType.Gamble_Cat));
-        b.addCard(new Card(CardType.Attack));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.ATTACK));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
 
         IllegalStateException ex = assertThrows(
@@ -1110,17 +1110,17 @@ class GameManagerTest {
                 manager::playAttack);
         assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
         assertSame(b, manager.getCurrentPlayer());
-        assertEquals(1, countType(b.getHand(), CardType.Attack));
+        assertEquals(1, countType(b.getHand(), CardType.ATTACK));
     }
 
     @Test
     void playGambleCat_unluckyKittenDefused_countsAsOneDraw() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
 
         manager.drawCard();
         manager.playDefuse(manager.getDrawPile().size());
@@ -1134,9 +1134,9 @@ class GameManagerTest {
     void playGambleCat_luckyWhileUnderAttack_cancelsOneTurn() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();                                   // B, owes 2
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
 
         assertTrue(manager.playGambleCat());
         assertEquals("B", manager.getCurrentPlayer().getName());
@@ -1147,12 +1147,12 @@ class GameManagerTest {
     void playGambleCat_unluckyWhileUnderAttack_twoDrawsThenOneTurnLeft() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();                                   // A, owes 2
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
 
         manager.drawCard();
         manager.drawCard();
@@ -1166,15 +1166,15 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.addCard(new Card(CardType.Gamble_Cat));
-        b.addCard(new Card(CardType.Attack));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.ATTACK));
         manager.playGambleCat();
 
         manager.playAttack();
 
         assertEquals("A", manager.getCurrentPlayer().getName());
         assertEquals(2, manager.getTurnsRemaining());
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
         assertEquals(1, manager.getTurnsRemaining());
     }
@@ -1184,13 +1184,13 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Gamble_Cat));
-        a.addCard(new Card(CardType.Gamble_Cat));
+        a.addCard(new Card(CardType.GAMBLE_CAT));
+        a.addCard(new Card(CardType.GAMBLE_CAT));
 
         manager.playGambleCat();
 
-        assertEquals(1, countType(a.getHand(), CardType.Gamble_Cat));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Gamble_Cat));
+        assertEquals(1, countType(a.getHand(), CardType.GAMBLE_CAT));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.GAMBLE_CAT));
     }
 
     @Test
@@ -1199,7 +1199,7 @@ class GameManagerTest {
         EasyMock.replay(random);
         GameManager manager = new GameManager(random);
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
 
         EasyMock.resetToStrict(random);
         EasyMock.expect(random.nextInt(2)).andReturn(1);
@@ -1218,7 +1218,7 @@ class GameManagerTest {
         EasyMock.replay(random);
         GameManager manager = new GameManager(random);
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
 
         EasyMock.resetToStrict(random);
         EasyMock.expect(random.nextInt(2)).andReturn(0);
@@ -1235,11 +1235,11 @@ class GameManagerTest {
     void playGambleCat_unluckyKittenOnSecondDraw_canStillDefuse() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Gamble_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.GAMBLE_CAT));
         manager.playGambleCat();
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
 
         manager.drawCard();                                   // first draw, now mid-draw
         manager.drawCard();                                   // second draw: the Kitten
@@ -1272,7 +1272,7 @@ class GameManagerTest {
     void getDrawPileSize_afterDraw_isOneSmaller() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         final int sizeBefore = manager.getDrawPileSize();
 
         manager.drawCard();
@@ -1287,10 +1287,10 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
 
         List<Card> pile = manager.getDrawPile();
-        assertEquals(1, countType(pile, CardType.Special_Cat_1));
-        assertEquals(1, countType(pile, CardType.Special_Cat_2));
-        assertEquals(1, countType(pile, CardType.Special_Cat_3));
-        assertEquals(1, countType(pile, CardType.Special_Cat_4));
+        assertEquals(1, countType(pile, CardType.SPECIAL_CAT_1));
+        assertEquals(1, countType(pile, CardType.SPECIAL_CAT_2));
+        assertEquals(1, countType(pile, CardType.SPECIAL_CAT_3));
+        assertEquals(1, countType(pile, CardType.SPECIAL_CAT_4));
         for (Player player : manager.getPlayers()) {
             assertEquals(0, countSpecialCats(player.getHand()));
         }
@@ -1315,7 +1315,7 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
 
         Player b = manager.getPlayers().get(1);
-        assertEquals(1, countType(b.getHand(), CardType.Attack));
+        assertEquals(1, countType(b.getHand(), CardType.ATTACK));
     }
 
     @Test
@@ -1325,7 +1325,7 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
 
         List<Card> pile = manager.getDrawPile();
-        assertEquals(CardType.Attack, pile.get(pile.size() - 1).getTypeofCard());
+        assertEquals(CardType.ATTACK, pile.get(pile.size() - 1).getTypeofCard());
     }
 
     @Test
@@ -1431,10 +1431,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.addCard(new Card(CardType.Gamble_Cat));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
         giveSpecialCats(b, 4);
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
 
         IllegalStateException ex = assertThrows(
@@ -1460,8 +1460,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getPlayers().get(1);
-        while (b.hasCard(CardType.Nope)) {
-            b.removeCardOfType(CardType.Nope);
+        while (b.hasCard(CardType.NOPE)) {
+            b.removeCardOfType(CardType.NOPE);
         }
 
         IllegalStateException ex = assertThrows(
@@ -1478,14 +1478,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         final Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        b.addCard(new Card(CardType.Nope));
-        int nopesBefore = countType(b.getHand(), CardType.Nope);
+        b.addCard(new Card(CardType.NOPE));
+        int nopesBefore = countType(b.getHand(), CardType.NOPE);
 
         manager.playNope(b);
 
         List<Card> discard = manager.getDiscardPile();
-        assertEquals(CardType.Nope, discard.get(discard.size() - 1).getTypeofCard());
-        assertEquals(nopesBefore - 1, countType(b.getHand(), CardType.Nope));
+        assertEquals(CardType.NOPE, discard.get(discard.size() - 1).getTypeofCard());
+        assertEquals(nopesBefore - 1, countType(b.getHand(), CardType.NOPE));
         assertTrue(manager.isNoped());
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, manager.getTurnsRemaining());
@@ -1496,14 +1496,14 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getPlayers().get(1);
-        b.addCard(new Card(CardType.Nope));
-        b.addCard(new Card(CardType.Nope));
-        int nopesBefore = countType(b.getHand(), CardType.Nope);
+        b.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
+        int nopesBefore = countType(b.getHand(), CardType.NOPE);
 
         manager.playNope(b);
 
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Nope));
-        assertEquals(nopesBefore - 1, countType(b.getHand(), CardType.Nope));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.NOPE));
+        assertEquals(nopesBefore - 1, countType(b.getHand(), CardType.NOPE));
     }
 
     @Test
@@ -1512,14 +1512,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Nope));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
 
         manager.playNope(b);
         manager.playNope(a);
 
         assertFalse(manager.isNoped());
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Nope));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.NOPE));
     }
 
     @Test
@@ -1528,14 +1528,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B", "C"));
         eliminateSecondPlayerThroughPlay(manager);
         Player b = manager.getPlayers().get(1);
-        b.addCard(new Card(CardType.Nope));
-        int nopesBefore = countType(b.getHand(), CardType.Nope);
+        b.addCard(new Card(CardType.NOPE));
+        int nopesBefore = countType(b.getHand(), CardType.NOPE);
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
                 () -> manager.playNope(b));
         assertEquals("gameManager.nope.eliminated", ex.getMessage());
-        assertEquals(nopesBefore, countType(b.getHand(), CardType.Nope));
+        assertEquals(nopesBefore, countType(b.getHand(), CardType.NOPE));
         assertFalse(manager.isNoped());
     }
 
@@ -1545,18 +1545,18 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
         final Player a = manager.getPlayers().get(0);
-        b.addCard(new Card(CardType.Gamble_Cat));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
-        a.addCard(new Card(CardType.Nope));
-        int nopesBefore = countType(a.getHand(), CardType.Nope);
+        a.addCard(new Card(CardType.NOPE));
+        int nopesBefore = countType(a.getHand(), CardType.NOPE);
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
                 () -> manager.playNope(a));
         assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
-        assertEquals(nopesBefore, countType(a.getHand(), CardType.Nope));
+        assertEquals(nopesBefore, countType(a.getHand(), CardType.NOPE));
     }
 
     @Test
@@ -1572,7 +1572,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getPlayers().get(1);
-        b.addCard(new Card(CardType.Nope));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
 
         manager.startNewGame(List.of("A", "B"));
@@ -1586,15 +1586,15 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Attack));
-        final int attacksBefore = countType(a.getHand(), CardType.Attack);
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.ATTACK));
+        final int attacksBefore = countType(a.getHand(), CardType.ATTACK);
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
 
         manager.playAttack();
 
-        assertEquals(attacksBefore - 1, countType(a.getHand(), CardType.Attack));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Attack));
+        assertEquals(attacksBefore - 1, countType(a.getHand(), CardType.ATTACK));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.ATTACK));
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, manager.getTurnsRemaining());
         assertFalse(manager.isNoped());
@@ -1606,9 +1606,9 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         final Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Attack));
-        a.addCard(new Card(CardType.Nope));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.ATTACK));
+        a.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
         manager.playNope(a);
 
@@ -1625,15 +1625,15 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         final Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Shuffle));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.SHUFFLE));
+        b.addCard(new Card(CardType.NOPE));
         final List<Card> pileBefore = manager.getDrawPile();
         manager.playNope(b);
 
         manager.playShuffle();
 
         assertEquals(pileBefore, manager.getDrawPile());
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Shuffle));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.SHUFFLE));
         assertFalse(manager.isNoped());
     }
 
@@ -1643,8 +1643,8 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.See_The_Future));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.SEE_THE_FUTURE));
+        b.addCard(new Card(CardType.NOPE));
         final List<Card> pileBefore = manager.getDrawPile();
         manager.playNope(b);
 
@@ -1652,7 +1652,7 @@ class GameManagerTest {
 
         assertTrue(seen.isEmpty());
         assertEquals(pileBefore, manager.getDrawPile());
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.See_The_Future));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.SEE_THE_FUTURE));
         assertFalse(manager.isNoped());
     }
 
@@ -1662,12 +1662,12 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.See_The_Future));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.SEE_THE_FUTURE));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
 
         List<Card> seen = manager.playSeeTheFuture();
-        seen.add(new Card(CardType.Defuse));
+        seen.add(new Card(CardType.DEFUSE));
 
         assertEquals(1, seen.size());
     }
@@ -1678,8 +1678,8 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Gamble_Cat));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
 
         boolean turnEnded = manager.playGambleCat();
@@ -1687,7 +1687,7 @@ class GameManagerTest {
         assertFalse(turnEnded);
         assertSame(a, manager.getCurrentPlayer());
         assertFalse(manager.isNoped());
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
         assertSame(b, manager.getCurrentPlayer());
     }
@@ -1698,7 +1698,7 @@ class GameManagerTest {
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
-                () -> manager.playCatPair(CardType.Tacocat, new Player("A")));
+                () -> manager.playCatPair(CardType.TACOCAT, new Player("A")));
         assertEquals("gameManager.notStarted", ex.getMessage());
     }
 
@@ -1709,7 +1709,7 @@ class GameManagerTest {
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
                 () -> manager.playCatTriple(
-                        CardType.Tacocat, new Player("A"), CardType.Defuse));
+                        CardType.TACOCAT, new Player("A"), CardType.DEFUSE));
         assertEquals("gameManager.notStarted", ex.getMessage());
     }
 
@@ -1719,14 +1719,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Attack));
-        a.addCard(new Card(CardType.Attack));
+        a.addCard(new Card(CardType.ATTACK));
+        a.addCard(new Card(CardType.ATTACK));
         final List<Card> handA = a.getHand();
         final List<Card> handB = b.getHand();
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> manager.playCatPair(CardType.Attack, b));
+                () -> manager.playCatPair(CardType.ATTACK, b));
         assertEquals("gameManager.cat.notACat", ex.getMessage());
         assertEquals(handA, a.getHand());
         assertEquals(handB, b.getHand());
@@ -1738,13 +1738,13 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Special_Cat_1));
-        a.addCard(new Card(CardType.Special_Cat_1));
+        a.addCard(new Card(CardType.SPECIAL_CAT_1));
+        a.addCard(new Card(CardType.SPECIAL_CAT_1));
         final List<Card> handA = a.getHand();
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> manager.playCatPair(CardType.Special_Cat_1, b));
+                () -> manager.playCatPair(CardType.SPECIAL_CAT_1, b));
         assertEquals("gameManager.cat.notACat", ex.getMessage());
         assertEquals(handA, a.getHand());
     }
@@ -1755,14 +1755,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Attack));
-        a.addCard(new Card(CardType.Attack));
-        a.addCard(new Card(CardType.Attack));
+        a.addCard(new Card(CardType.ATTACK));
+        a.addCard(new Card(CardType.ATTACK));
+        a.addCard(new Card(CardType.ATTACK));
         final List<Card> handA = a.getHand();
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> manager.playCatTriple(CardType.Attack, b, CardType.Defuse));
+                () -> manager.playCatTriple(CardType.ATTACK, b, CardType.DEFUSE));
         assertEquals("gameManager.cat.notACat", ex.getMessage());
         assertEquals(handA, a.getHand());
     }
@@ -1773,14 +1773,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
         final List<Card> handA = a.getHand();
         final List<Card> handB = b.getHand();
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
-                () -> manager.playCatPair(CardType.Tacocat, b));
+                () -> manager.playCatPair(CardType.TACOCAT, b));
         assertEquals("gameManager.catPair.needTwo", ex.getMessage());
         assertEquals(handA, a.getHand());
         assertEquals(handB, b.getHand());
@@ -1793,14 +1793,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         final Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
         final List<Card> handA = a.getHand();
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
-                () -> manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse));
+                () -> manager.playCatTriple(CardType.TACOCAT, b, CardType.DEFUSE));
         assertEquals("gameManager.catTriple.needThree", ex.getMessage());
         assertEquals(handA, a.getHand());
         assertTrue(manager.getDiscardPile().isEmpty());
@@ -1811,13 +1811,13 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
         final List<Card> handA = a.getHand();
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> manager.playCatPair(CardType.Tacocat, a));
+                () -> manager.playCatPair(CardType.TACOCAT, a));
         assertEquals("gameManager.cat.targetSelf", ex.getMessage());
         assertEquals(handA, a.getHand());
     }
@@ -1829,13 +1829,13 @@ class GameManagerTest {
         eliminateSecondPlayerThroughPlay(manager);
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
         final List<Card> handA = a.getHand();
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
-                () -> manager.playCatPair(CardType.Tacocat, b));
+                () -> manager.playCatPair(CardType.TACOCAT, b));
         assertEquals("gameManager.cat.targetEliminated", ex.getMessage());
         assertEquals(handA, a.getHand());
     }
@@ -1846,17 +1846,17 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
         final Player a = manager.getPlayers().get(0);
-        b.addCard(new Card(CardType.Gamble_Cat));
-        b.addCard(new Card(CardType.Tacocat));
-        b.addCard(new Card(CardType.Tacocat));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.TACOCAT));
+        b.addCard(new Card(CardType.TACOCAT));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
         final List<Card> handB = b.getHand();
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
-                () -> manager.playCatPair(CardType.Tacocat, a));
+                () -> manager.playCatPair(CardType.TACOCAT, a));
         assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
         assertEquals(handB, b.getHand());
     }
@@ -1866,13 +1866,13 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
-                () -> manager.playCatTriple(CardType.Tacocat, a, CardType.Defuse));
+                () -> manager.playCatTriple(CardType.TACOCAT, a, CardType.DEFUSE));
         assertEquals("gameManager.cat.targetSelf", ex.getMessage());
     }
 
@@ -1882,22 +1882,22 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        removeAllOfType(b, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
+        removeAllOfType(a, CardType.TACOCAT);
+        removeAllOfType(b, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
         final CardType firstType = b.getHand().get(0).getTypeofCard();
         final int aHadBefore = countType(a.getHand(), firstType);
         final int bSizeBefore = b.getHand().size();
 
-        Optional<Card> stolen = manager.playCatPair(CardType.Tacocat, b);
+        Optional<Card> stolen = manager.playCatPair(CardType.TACOCAT, b);
 
         assertTrue(stolen.isPresent());
         assertEquals(firstType, stolen.get().getTypeofCard());
         assertEquals(aHadBefore + 1, countType(a.getHand(), firstType));
         assertEquals(bSizeBefore - 1, b.getHand().size());
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
-        assertEquals(0, countType(a.getHand(), CardType.Tacocat));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.TACOCAT));
+        assertEquals(0, countType(a.getHand(), CardType.TACOCAT));
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, manager.getTurnsRemaining());
     }
@@ -1908,14 +1908,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
         Player a = manager.getPlayers().get(0);
-        removeAllOfType(a, CardType.Tacocat);
-        removeAllOfType(b, CardType.Tacocat);
-        b.addCard(new Card(CardType.Tacocat));
-        b.addCard(new Card(CardType.Tacocat));
+        removeAllOfType(a, CardType.TACOCAT);
+        removeAllOfType(b, CardType.TACOCAT);
+        b.addCard(new Card(CardType.TACOCAT));
+        b.addCard(new Card(CardType.TACOCAT));
         List<Card> handA = a.getHand();
         final CardType lastType = handA.get(handA.size() - 1).getTypeofCard();
 
-        Optional<Card> stolen = manager.playCatPair(CardType.Tacocat, a);
+        Optional<Card> stolen = manager.playCatPair(CardType.TACOCAT, a);
 
         assertEquals(lastType, stolen.get().getTypeofCard());
     }
@@ -1926,16 +1926,16 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        removeAllOfType(b, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
+        removeAllOfType(a, CardType.TACOCAT);
+        removeAllOfType(b, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
 
-        manager.playCatPair(CardType.Tacocat, b);
+        manager.playCatPair(CardType.TACOCAT, b);
 
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
-        assertEquals(1, countType(a.getHand(), CardType.Tacocat));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.TACOCAT));
+        assertEquals(1, countType(a.getHand(), CardType.TACOCAT));
     }
 
     @Test
@@ -1947,15 +1947,15 @@ class GameManagerTest {
         while (!b.getHand().isEmpty()) {
             b.removeCardOfType(b.getHand().get(0).getTypeofCard());
         }
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
         final int aSizeBefore = a.getHand().size();
 
-        Optional<Card> stolen = manager.playCatPair(CardType.Tacocat, b);
+        Optional<Card> stolen = manager.playCatPair(CardType.TACOCAT, b);
 
         assertTrue(stolen.isEmpty());
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.TACOCAT));
         assertEquals(aSizeBefore - 2, a.getHand().size());
     }
 
@@ -1965,19 +1965,19 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         final Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        final int aDefusesBefore = countType(a.getHand(), CardType.Defuse);
-        final int bDefusesBefore = countType(b.getHand(), CardType.Defuse);
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        final int aDefusesBefore = countType(a.getHand(), CardType.DEFUSE);
+        final int bDefusesBefore = countType(b.getHand(), CardType.DEFUSE);
 
-        Optional<Card> taken = manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse);
+        Optional<Card> taken = manager.playCatTriple(CardType.TACOCAT, b, CardType.DEFUSE);
 
-        assertEquals(CardType.Defuse, taken.get().getTypeofCard());
-        assertEquals(aDefusesBefore + 1, countType(a.getHand(), CardType.Defuse));
-        assertEquals(bDefusesBefore - 1, countType(b.getHand(), CardType.Defuse));
-        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(CardType.DEFUSE, taken.get().getTypeofCard());
+        assertEquals(aDefusesBefore + 1, countType(a.getHand(), CardType.DEFUSE));
+        assertEquals(bDefusesBefore - 1, countType(b.getHand(), CardType.DEFUSE));
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.TACOCAT));
         assertSame(a, manager.getCurrentPlayer());
     }
 
@@ -1987,17 +1987,17 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         final Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        removeAllOfType(b, CardType.Defuse);
-        b.addCard(new Card(CardType.Defuse));
-        b.addCard(new Card(CardType.Defuse));
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        removeAllOfType(b, CardType.DEFUSE);
+        b.addCard(new Card(CardType.DEFUSE));
+        b.addCard(new Card(CardType.DEFUSE));
 
-        manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse);
+        manager.playCatTriple(CardType.TACOCAT, b, CardType.DEFUSE);
 
-        assertEquals(1, countType(b.getHand(), CardType.Defuse));
+        assertEquals(1, countType(b.getHand(), CardType.DEFUSE));
     }
 
     @Test
@@ -2006,17 +2006,17 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         final Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        removeAllOfType(b, CardType.Attack);
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        removeAllOfType(b, CardType.ATTACK);
         final List<Card> handB = b.getHand();
 
-        Optional<Card> taken = manager.playCatTriple(CardType.Tacocat, b, CardType.Attack);
+        Optional<Card> taken = manager.playCatTriple(CardType.TACOCAT, b, CardType.ATTACK);
 
         assertTrue(taken.isEmpty());
-        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.TACOCAT));
         assertEquals(handB, b.getHand());
     }
 
@@ -2026,15 +2026,15 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
+        removeAllOfType(a, CardType.TACOCAT);
         for (int i = 0; i < 4; i++) {
-            a.addCard(new Card(CardType.Tacocat));
+            a.addCard(new Card(CardType.TACOCAT));
         }
 
-        manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse);
+        manager.playCatTriple(CardType.TACOCAT, b, CardType.DEFUSE);
 
-        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
-        assertEquals(1, countType(a.getHand(), CardType.Tacocat));
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.TACOCAT));
+        assertEquals(1, countType(a.getHand(), CardType.TACOCAT));
     }
 
     @Test
@@ -2043,17 +2043,17 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         final Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        b.addCard(new Card(CardType.Nope));
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
         final List<Card> handB = b.getHand();
 
-        Optional<Card> stolen = manager.playCatPair(CardType.Tacocat, b);
+        Optional<Card> stolen = manager.playCatPair(CardType.TACOCAT, b);
 
         assertTrue(stolen.isEmpty());
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.TACOCAT));
         assertEquals(handB, b.getHand());
         assertFalse(manager.isNoped());
     }
@@ -2064,16 +2064,16 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         final Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Nope));
-        b.addCard(new Card(CardType.Nope));
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
         manager.playNope(a);
         final int bSizeBefore = b.getHand().size();
 
-        manager.playCatPair(CardType.Tacocat, b);
+        manager.playCatPair(CardType.TACOCAT, b);
 
         assertEquals(bSizeBefore - 1, b.getHand().size());
         assertFalse(manager.isNoped());
@@ -2085,19 +2085,19 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         final Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        b.addCard(new Card(CardType.Nope));
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
-        final int bDefusesBefore = countType(b.getHand(), CardType.Defuse);
+        final int bDefusesBefore = countType(b.getHand(), CardType.DEFUSE);
 
-        Optional<Card> taken = manager.playCatTriple(CardType.Tacocat, b, CardType.Defuse);
+        Optional<Card> taken = manager.playCatTriple(CardType.TACOCAT, b, CardType.DEFUSE);
 
         assertTrue(taken.isEmpty());
-        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
-        assertEquals(bDefusesBefore, countType(b.getHand(), CardType.Defuse));
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.TACOCAT));
+        assertEquals(bDefusesBefore, countType(b.getHand(), CardType.DEFUSE));
         assertFalse(manager.isNoped());
     }
 
@@ -2131,14 +2131,14 @@ class GameManagerTest {
     void playSkip_twoPlayers_skipDiscardedAndTurnPassesWithoutDrawing() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card skip = new Card(CardType.Skip);
+        Card skip = new Card(CardType.SKIP);
         manager.getCurrentPlayer().addCard(skip);
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playSkip();
 
         Player a = manager.getPlayers().get(0);
-        assertEquals(0, countType(a.getHand(), CardType.Skip));
+        assertEquals(0, countType(a.getHand(), CardType.SKIP));
         List<Card> discard = manager.getDiscardPile();
         assertSame(skip, discard.get(discard.size() - 1));
         assertEquals("B", manager.getCurrentPlayer().getName());
@@ -2150,7 +2150,7 @@ class GameManagerTest {
     void playSkip_fourPlayers_nextPlayerIsB() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SKIP));
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playSkip();
@@ -2164,7 +2164,7 @@ class GameManagerTest {
     void playSkip_fourPlayers_wrapsFromLastSeatToA() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SKIP));
 
         manager.playSkip();
 
@@ -2177,22 +2177,22 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Skip));
-        a.addCard(new Card(CardType.Skip));
+        a.addCard(new Card(CardType.SKIP));
+        a.addCard(new Card(CardType.SKIP));
 
         manager.playSkip();
 
-        assertEquals(1, countType(a.getHand(), CardType.Skip));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Skip));
+        assertEquals(1, countType(a.getHand(), CardType.SKIP));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.SKIP));
     }
 
     @Test
     void playSkip_whileUnderAttack_cancelsOneOwedTurn() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
-        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SKIP));
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playSkip();
@@ -2206,11 +2206,11 @@ class GameManagerTest {
     void playSkip_twiceWhileUnderAttack_advancesAfterSecond() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
         Player b = manager.getCurrentPlayer();
-        b.addCard(new Card(CardType.Skip));
-        b.addCard(new Card(CardType.Skip));
+        b.addCard(new Card(CardType.SKIP));
+        b.addCard(new Card(CardType.SKIP));
 
         manager.playSkip();
         assertEquals("B", manager.getCurrentPlayer().getName());
@@ -2226,7 +2226,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         eliminateSecondPlayerThroughPlay(manager);
-        manager.getCurrentPlayer().addCard(new Card(CardType.Skip));
+        manager.getCurrentPlayer().addCard(new Card(CardType.SKIP));
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playSkip();
@@ -2240,10 +2240,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.addCard(new Card(CardType.Gamble_Cat));
-        b.addCard(new Card(CardType.Skip));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.SKIP));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
 
         IllegalStateException ex = assertThrows(
@@ -2251,7 +2251,7 @@ class GameManagerTest {
                 manager::playSkip);
         assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
         assertSame(b, manager.getCurrentPlayer());
-        assertEquals(1, countType(b.getHand(), CardType.Skip));
+        assertEquals(1, countType(b.getHand(), CardType.SKIP));
     }
 
     @Test
@@ -2259,8 +2259,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.addCard(new Card(CardType.Gamble_Cat));
-        Card skip = new Card(CardType.Skip);
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        Card skip = new Card(CardType.SKIP);
         b.addCard(skip);
         manager.playGambleCat();
         final List<Card> pileBefore = manager.getDrawPile();
@@ -2269,7 +2269,7 @@ class GameManagerTest {
 
         List<Card> discard = manager.getDiscardPile();
         assertSame(skip, discard.get(discard.size() - 1));
-        assertEquals(0, countType(b.getHand(), CardType.Skip));
+        assertEquals(0, countType(b.getHand(), CardType.SKIP));
         assertEquals("A", manager.getCurrentPlayer().getName());
         assertEquals(1, manager.getTurnsRemaining());
         assertEquals(pileBefore, manager.getDrawPile());
@@ -2281,14 +2281,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Skip));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.SKIP));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
 
         manager.playSkip();
 
-        assertEquals(0, countType(a.getHand(), CardType.Skip));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Skip));
+        assertEquals(0, countType(a.getHand(), CardType.SKIP));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.SKIP));
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, manager.getTurnsRemaining());
         assertFalse(manager.isNoped());
@@ -2300,9 +2300,9 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Skip));
-        a.addCard(new Card(CardType.Nope));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.SKIP));
+        a.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
         manager.playNope(a);
 
@@ -2343,14 +2343,14 @@ class GameManagerTest {
     void playKittyLitter_twoPlayers_discardedAndTopCardMovedToBottom() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card kittyLitter = new Card(CardType.Kitty_Litter);
+        Card kittyLitter = new Card(CardType.KITTY_LITTER);
         manager.getCurrentPlayer().addCard(kittyLitter);
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playKittyLitter();
 
         Player a = manager.getPlayers().get(0);
-        assertEquals(0, countType(a.getHand(), CardType.Kitty_Litter));
+        assertEquals(0, countType(a.getHand(), CardType.KITTY_LITTER));
         List<Card> discard = manager.getDiscardPile();
         assertSame(kittyLitter, discard.get(discard.size() - 1));
 
@@ -2367,7 +2367,7 @@ class GameManagerTest {
     void playKittyLitter_twoPlayers_turnDoesNotChange() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Kitty_Litter));
+        manager.getCurrentPlayer().addCard(new Card(CardType.KITTY_LITTER));
 
         manager.playKittyLitter();
 
@@ -2379,9 +2379,9 @@ class GameManagerTest {
     void playKittyLitter_whileUnderAttack_turnsRemainingUnchanged() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
-        manager.getCurrentPlayer().addCard(new Card(CardType.Kitty_Litter));
+        manager.getCurrentPlayer().addCard(new Card(CardType.KITTY_LITTER));
 
         manager.playKittyLitter();
 
@@ -2394,13 +2394,13 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Kitty_Litter));
-        a.addCard(new Card(CardType.Kitty_Litter));
+        a.addCard(new Card(CardType.KITTY_LITTER));
+        a.addCard(new Card(CardType.KITTY_LITTER));
 
         manager.playKittyLitter();
 
-        assertEquals(1, countType(a.getHand(), CardType.Kitty_Litter));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Kitty_Litter));
+        assertEquals(1, countType(a.getHand(), CardType.KITTY_LITTER));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.KITTY_LITTER));
     }
 
 
@@ -2409,10 +2409,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.addCard(new Card(CardType.Gamble_Cat));
-        b.addCard(new Card(CardType.Kitty_Litter));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.KITTY_LITTER));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
         final List<Card> pileBefore = manager.getDrawPile();
 
@@ -2420,7 +2420,7 @@ class GameManagerTest {
                 IllegalStateException.class,
                 manager::playKittyLitter);
         assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
-        assertEquals(1, countType(b.getHand(), CardType.Kitty_Litter));
+        assertEquals(1, countType(b.getHand(), CardType.KITTY_LITTER));
         assertEquals(pileBefore, manager.getDrawPile());
     }
 
@@ -2430,14 +2430,14 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Kitty_Litter));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.KITTY_LITTER));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playKittyLitter();
 
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Kitty_Litter));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.KITTY_LITTER));
         assertEquals(pileBefore, manager.getDrawPile());
         assertFalse(manager.isNoped());
     }
@@ -2448,9 +2448,9 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Kitty_Litter));
-        a.addCard(new Card(CardType.Nope));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.KITTY_LITTER));
+        a.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
         manager.playNope(a);
         final List<Card> pileBefore = manager.getDrawPile();
@@ -2494,14 +2494,14 @@ class GameManagerTest {
     void playBombSquadCat_twoPlayers_cardDiscardedAndChargeArmed() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Card bombSquadCat = new Card(CardType.Bomb_Squad_Cat);
+        Card bombSquadCat = new Card(CardType.BOMB_SQUAD_CAT);
         manager.getCurrentPlayer().addCard(bombSquadCat);
         final List<Card> pileBefore = manager.getDrawPile();
 
         manager.playBombSquadCat();
 
         Player a = manager.getPlayers().get(0);
-        assertEquals(0, countType(a.getHand(), CardType.Bomb_Squad_Cat));
+        assertEquals(0, countType(a.getHand(), CardType.BOMB_SQUAD_CAT));
         List<Card> discard = manager.getDiscardPile();
         assertSame(bombSquadCat, discard.get(discard.size() - 1));
         assertEquals("A", manager.getCurrentPlayer().getName());
@@ -2515,13 +2515,13 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
 
         manager.playBombSquadCat();
 
-        assertEquals(1, countType(a.getHand(), CardType.Bomb_Squad_Cat));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
+        assertEquals(1, countType(a.getHand(), CardType.BOMB_SQUAD_CAT));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.BOMB_SQUAD_CAT));
         assertTrue(manager.isBombSquadArmed());
     }
 
@@ -2530,16 +2530,16 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
                 manager::playBombSquadCat);
         assertEquals("gameManager.bombSquad.alreadyArmed", ex.getMessage());
-        assertEquals(1, countType(a.getHand(), CardType.Bomb_Squad_Cat));
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
+        assertEquals(1, countType(a.getHand(), CardType.BOMB_SQUAD_CAT));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.BOMB_SQUAD_CAT));
         assertTrue(manager.isBombSquadArmed());
     }
 
@@ -2548,17 +2548,17 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         final List<Card> discardBefore = manager.getDiscardPile();
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
                 manager::playBombSquadCat);
         assertEquals("gameManager.kittenPending", ex.getMessage());
-        assertEquals(1, countType(a.getHand(), CardType.Bomb_Squad_Cat));
-        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(1, countType(a.getHand(), CardType.BOMB_SQUAD_CAT));
+        assertEquals(1, countType(a.getHand(), CardType.EXPLODING_KITTEN));
         assertEquals(discardBefore, manager.getDiscardPile());
     }
 
@@ -2567,10 +2567,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.addCard(new Card(CardType.Gamble_Cat));
-        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
 
         IllegalStateException ex = assertThrows(
@@ -2578,7 +2578,7 @@ class GameManagerTest {
                 manager::playBombSquadCat);
         assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
         assertSame(b, manager.getCurrentPlayer());
-        assertEquals(1, countType(b.getHand(), CardType.Bomb_Squad_Cat));
+        assertEquals(1, countType(b.getHand(), CardType.BOMB_SQUAD_CAT));
     }
 
     @Test
@@ -2587,13 +2587,13 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        b.addCard(new Card(CardType.Nope));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        b.addCard(new Card(CardType.NOPE));
         manager.playNope(b);
 
         manager.playBombSquadCat();
 
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.BOMB_SQUAD_CAT));
         assertTrue(manager.isBombSquadArmed());
         assertFalse(manager.isNoped());
         assertSame(a, manager.getCurrentPlayer());
@@ -2604,10 +2604,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.removeCardOfType(CardType.DEFUSE);
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
 
         Card drawn = manager.drawCard();
@@ -2624,9 +2624,9 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         manager.drawCard();
 
@@ -2634,8 +2634,8 @@ class GameManagerTest {
 
         List<Card> pile = manager.getDrawPile();
         assertSame(kitten, pile.get(0));
-        assertEquals(1, countType(a.getHand(), CardType.Defuse));
-        assertEquals(0, countType(manager.getDiscardPile(), CardType.Defuse));
+        assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
+        assertEquals(0, countType(manager.getDiscardPile(), CardType.DEFUSE));
         assertEquals("B", manager.getCurrentPlayer().getName());
     }
 
@@ -2644,10 +2644,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.removeCardOfType(CardType.DEFUSE);
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         manager.drawCard();
 
@@ -2655,8 +2655,8 @@ class GameManagerTest {
 
         List<Card> pile = manager.getDrawPile();
         assertSame(kitten, pile.get(0));
-        assertEquals(0, countType(a.getHand(), CardType.Exploding_Kitten));
-        assertEquals(0, countType(manager.getDiscardPile(), CardType.Defuse));
+        assertEquals(0, countType(a.getHand(), CardType.EXPLODING_KITTEN));
+        assertEquals(0, countType(manager.getDiscardPile(), CardType.DEFUSE));
         assertEquals("B", manager.getCurrentPlayer().getName());
         assertEquals(1, manager.getTurnsRemaining());
     }
@@ -2666,10 +2666,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.removeCardOfType(CardType.DEFUSE);
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         manager.placeOnTopOfDrawPile(kitten);
         manager.drawCard();
 
@@ -2685,17 +2685,17 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.removeCardOfType(CardType.DEFUSE);
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();
 
         IllegalArgumentException ex = assertThrows(
                 IllegalArgumentException.class,
                 () -> manager.playDefuse(-1));
         assertEquals("gameManager.defuse.invalidIndex", ex.getMessage());
-        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(1, countType(a.getHand(), CardType.EXPLODING_KITTEN));
         assertTrue(a.isAlive());
         assertSame(a, manager.getCurrentPlayer());
     }
@@ -2705,19 +2705,19 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.removeCardOfType(CardType.DEFUSE);
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
                 manager::playBombSquadCat);
         assertEquals("gameManager.kittenPending", ex.getMessage());
-        assertEquals(1, countType(a.getHand(), CardType.Bomb_Squad_Cat));
-        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(1, countType(a.getHand(), CardType.BOMB_SQUAD_CAT));
+        assertEquals(1, countType(a.getHand(), CardType.EXPLODING_KITTEN));
     }
 
     @Test
@@ -2725,21 +2725,21 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.removeCardOfType(CardType.DEFUSE);
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();
-        a.addCard(new Card(CardType.Shuffle));
+        a.addCard(new Card(CardType.SHUFFLE));
         final List<Card> pileBefore = manager.getDrawPile();
 
         IllegalStateException ex = assertThrows(
                 IllegalStateException.class,
                 manager::playShuffle);
         assertEquals("gameManager.kittenPending", ex.getMessage());
-        assertEquals(1, countType(a.getHand(), CardType.Shuffle));
+        assertEquals(1, countType(a.getHand(), CardType.SHUFFLE));
         assertEquals(pileBefore, manager.getDrawPile());
-        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(1, countType(a.getHand(), CardType.EXPLODING_KITTEN));
     }
 
     @Test
@@ -2747,10 +2747,10 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.removeCardOfType(CardType.DEFUSE);
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         manager.drawCard();
         final List<Card> pileBefore = manager.getDrawPile();
 
@@ -2759,7 +2759,7 @@ class GameManagerTest {
                 manager::drawCard);
         assertEquals("gameManager.kittenPending", ex.getMessage());
         assertEquals(pileBefore, manager.getDrawPile());
-        assertEquals(1, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(1, countType(a.getHand(), CardType.EXPLODING_KITTEN));
     }
 
     @Test
@@ -2767,9 +2767,9 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        Card top = new Card(CardType.See_The_Future);
+        Card top = new Card(CardType.SEE_THE_FUTURE);
         manager.placeOnTopOfDrawPile(top);
 
         Card drawn = manager.drawCard();
@@ -2784,18 +2784,18 @@ class GameManagerTest {
     void drawCard_chargeDoesNotProtectNextPlayer() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
         Player b = manager.getPlayers().get(1);
-        b.removeCardOfType(CardType.Defuse);
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        b.removeCardOfType(CardType.DEFUSE);
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
 
         manager.drawCard();
 
         assertFalse(b.isAlive());
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Exploding_Kitten));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.EXPLODING_KITTEN));
         assertEquals("A", manager.getCurrentPlayer().getName());
     }
 
@@ -2804,8 +2804,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.Skip));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.SKIP));
         manager.playBombSquadCat();
 
         manager.playSkip();
@@ -2819,8 +2819,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.Attack));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.ATTACK));
         manager.playBombSquadCat();
 
         manager.playAttack();
@@ -2835,8 +2835,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.Gamble_Cat));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.GAMBLE_CAT));
         manager.playBombSquadCat();
 
         boolean turnEnded = manager.playGambleCat();
@@ -2851,8 +2851,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.Shuffle));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.SHUFFLE));
         manager.playBombSquadCat();
 
         manager.playShuffle();
@@ -2867,8 +2867,8 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.See_The_Future));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.SEE_THE_FUTURE));
         manager.playBombSquadCat();
         final List<Card> pileBefore = manager.getDrawPile();
 
@@ -2884,17 +2884,17 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.Bomb_Squad_Cat));
-        a.addCard(new Card(CardType.Skip));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.SKIP));
         manager.playBombSquadCat();
         manager.playSkip();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
         manager.drawCard();
 
         manager.playBombSquadCat();
 
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Bomb_Squad_Cat));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.BOMB_SQUAD_CAT));
         assertTrue(manager.isBombSquadArmed());
         assertSame(a, manager.getCurrentPlayer());
     }
@@ -2903,16 +2903,16 @@ class GameManagerTest {
     void playBombSquadCat_underAttack_firstKittenProtected() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
         Player b = manager.getCurrentPlayer();
-        b.removeCardOfType(CardType.Defuse);
-        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        b.removeCardOfType(CardType.DEFUSE);
+        b.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
 
         manager.drawCard();
-        assertEquals(1, countType(b.getHand(), CardType.Exploding_Kitten));
+        assertEquals(1, countType(b.getHand(), CardType.EXPLODING_KITTEN));
         assertSame(b, manager.getCurrentPlayer());
 
         manager.playDefuse(0);
@@ -2924,14 +2924,14 @@ class GameManagerTest {
     void playBombSquadCat_underAttack_onlyFirstDrawProtected() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Attack));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
         manager.playAttack();
         Player b = manager.getCurrentPlayer();
-        b.removeCardOfType(CardType.Defuse);
-        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        b.removeCardOfType(CardType.DEFUSE);
+        b.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
 
         manager.drawCard();
         assertSame(b, manager.getCurrentPlayer());
@@ -2948,13 +2948,13 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.removeCardOfType(CardType.Defuse);
-        b.addCard(new Card(CardType.Bomb_Squad_Cat));
-        b.addCard(new Card(CardType.Gamble_Cat));
+        b.removeCardOfType(CardType.DEFUSE);
+        b.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        b.addCard(new Card(CardType.GAMBLE_CAT));
         manager.playBombSquadCat();
         manager.playGambleCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.See_The_Future));
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
 
         manager.drawCard();
         manager.playDefuse(manager.getDrawPile().size());
@@ -2969,16 +2969,16 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        b.removeCardOfType(CardType.Defuse);
-        b.addCard(new Card(CardType.Gamble_Cat));
-        b.addCard(new Card(CardType.Bomb_Squad_Cat));
+        b.removeCardOfType(CardType.DEFUSE);
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playGambleCat();
 
         manager.playBombSquadCat();
-        manager.placeOnTopOfDrawPile(new Card(CardType.Exploding_Kitten));
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         Card drawn = manager.drawCard();
 
-        assertEquals(CardType.Exploding_Kitten, drawn.getTypeofCard());
+        assertEquals(CardType.EXPLODING_KITTEN, drawn.getTypeofCard());
         assertTrue(b.getHand().contains(drawn));
         assertTrue(b.isAlive());
         assertSame(b, manager.getCurrentPlayer());
@@ -2989,7 +2989,7 @@ class GameManagerTest {
     void playBombSquadCat_fourPlayers_turnDoesNotChange() {
         GameManager manager = new GameManager(alwaysLast());
         manager.startNewGame(List.of("A", "B", "C", "D"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.BOMB_SQUAD_CAT));
 
         manager.playBombSquadCat();
 
@@ -3002,7 +3002,7 @@ class GameManagerTest {
     void playBombSquadCat_newGame_chargeDoesNotCarryOver() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        manager.getCurrentPlayer().addCard(new Card(CardType.Bomb_Squad_Cat));
+        manager.getCurrentPlayer().addCard(new Card(CardType.BOMB_SQUAD_CAT));
         manager.playBombSquadCat();
 
         manager.startNewGame(List.of("A", "B"));

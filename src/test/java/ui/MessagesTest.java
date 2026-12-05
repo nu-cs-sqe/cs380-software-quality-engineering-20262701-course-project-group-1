@@ -121,7 +121,7 @@ class MessagesTest {
     void get_chineseCardArg_usesChineseCardName() {
         Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
 
-        assertEquals("抽到了：攻击", messages.get("drew", CardType.Attack));
+        assertEquals("抽到了：攻击", messages.get("drew", CardType.ATTACK));
     }
 
 
@@ -129,20 +129,20 @@ class MessagesTest {
     void get_chineseCardArgWithoutName_fallsBackToCardName() {
         Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
 
-        assertEquals("抽到了：Skip", messages.get("drew", CardType.Skip));
+        assertEquals("抽到了：SKIP", messages.get("drew", CardType.SKIP));
     }
 
     @Test
     void get_englishSpecialCatWithoutName_usesDisplayName() {
         Messages messages = new Messages("testmessages", Locale.ENGLISH);
 
-        assertEquals("Drew: Fire Cat", messages.get("drew", CardType.Special_Cat_1));
+        assertEquals("Drew: Fire Cat", messages.get("drew", CardType.SPECIAL_CAT_1));
     }
 
     @Test
     void cardName_chinese_returnsChineseName() {
         Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
 
-        assertEquals("攻击", messages.cardName(CardType.Attack));
+        assertEquals("攻击", messages.cardName(CardType.ATTACK));
     }
 }

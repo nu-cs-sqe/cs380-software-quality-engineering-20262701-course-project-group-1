@@ -20,9 +20,9 @@ public class Deck {
     public Deck() {
         this.random = new Random();
         cards = new ArrayList<>();
-        cards.add(new Card(CardType.Exploding_Kitten));
+        cards.add(new Card(CardType.EXPLODING_KITTEN));
         for (int i = 0; i < 55; i++) {
-            cards.add(new Card(CardType.Defuse));
+            cards.add(new Card(CardType.DEFUSE));
         }
     }
 
