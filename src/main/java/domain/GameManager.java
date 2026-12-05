@@ -99,8 +99,7 @@ public class GameManager {
      */
     public void playAttack() {
         if (playFromHand(CardType.ATTACK)) {
-            bombSquadArmed = false;
-            turnManager.attackNextPlayer();
+            endTurnWithoutDrawing(turnManager::attackNextPlayer);
         }
     }
 
@@ -115,9 +114,8 @@ public class GameManager {
      */
     public void playSkip() {
         if (playFromHand(CardType.SKIP)) {
-            bombSquadArmed = false;
             turnManager.cancelExtraDraw();
-            turnManager.endTurn();
+            endTurnWithoutDrawing(turnManager::endTurn);
         }
     }
 
@@ -274,8 +272,7 @@ public class GameManager {
             return false;
         }
         if (random.nextInt(GAMBLE_CHOICES) == 0) {
-            bombSquadArmed = false;
-            turnManager.endTurn();
+            endTurnWithoutDrawing(turnManager::endTurn);
             return true;
         }
         turnManager.addExtraDraw();
@@ -527,6 +524,11 @@ public class GameManager {
         List<Player> others = alivePlayers();
         others.remove(current);
         return others.get(0);
+    }
+
+    private void endTurnWithoutDrawing(Runnable passTurn) {
+        bombSquadArmed = false;
+        passTurn.run();
     }
 
     // Used in GameManagerTest to put a known card on top of the draw pile
