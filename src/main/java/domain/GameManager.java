@@ -361,9 +361,7 @@ public class GameManager {
      */
     public Player playSpecialCatSet() {
         requireStarted();
-        if (turnManager.isMidDraw()) {
-            throw new IllegalStateException(MUST_FINISH_DRAWING);
-        }
+        requireNotMidDraw();
         if (alivePlayers().size() != FINAL_TWO) {
             throw new IllegalStateException(CAT_SET_NEEDS_TWO);
         }
@@ -394,9 +392,7 @@ public class GameManager {
         if (!player.isAlive()) {
             throw new IllegalStateException(NOPE_ELIMINATED);
         }
-        if (turnManager.isMidDraw()) {
-            throw new IllegalStateException(MUST_FINISH_DRAWING);
-        }
+        requireNotMidDraw();
         if (!player.hasCard(CardType.NOPE)) {
             throw new IllegalStateException(NOT_IN_HAND);
         }
@@ -475,6 +471,12 @@ public class GameManager {
         }
     }
 
+    private void requireNotMidDraw() {
+        if (turnManager.isMidDraw()) {
+            throw new IllegalStateException(MUST_FINISH_DRAWING);
+        }
+    }
+
     private void discardCats(Player player, CardType cat, int count) {
         for (int i = 0; i < count; i++) {
             discardPile.add(player.removeCardOfType(cat));
@@ -483,9 +485,7 @@ public class GameManager {
 
     private void requireCatPlay(CardType cat, Player target, int needed, String notEnough) {
         requireStarted();
-        if (turnManager.isMidDraw()) {
-            throw new IllegalStateException(MUST_FINISH_DRAWING);
-        }
+        requireNotMidDraw();
         requireRegularCat(cat);
         requireCats(getCurrentPlayer(), cat, needed, notEnough);
         if (target == getCurrentPlayer()) {
@@ -533,9 +533,7 @@ public class GameManager {
         if (getCurrentPlayer().hasCard(CardType.EXPLODING_KITTEN)) {
             throw new IllegalStateException(KITTEN_PENDING);
         }
-        if (turnManager.isMidDraw()) {
-            throw new IllegalStateException(MUST_FINISH_DRAWING);
-        }
+        requireNotMidDraw();
         Player current = getCurrentPlayer();
         if (!current.hasCard(type)) {
             throw new IllegalStateException(NOT_IN_HAND);
