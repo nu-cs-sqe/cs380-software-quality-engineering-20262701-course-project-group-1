@@ -166,11 +166,9 @@ public class GameManager {
      *     Bomb Squad Cat card
      */
     public void playBombSquadCat() {
-        requireStarted();
         if (bombSquadArmed) {
             throw new IllegalStateException(ALREADY_ARMED);
         }
-        requireNoKittenPending();
         playFromHand(CardType.BOMB_SQUAD_CAT);
         bombSquadArmed = true;
     }
