@@ -54,22 +54,22 @@ public class GameLoop {
     }
 
     boolean startFromInput() {
-        printer.printMessage("Enter number of players (2-4):");
+        printer.printMessage("gameLoop.enterPlayerCount");
         if (!in.hasNextInt()) {
-            printer.printMessage("Invalid player count");
+            printer.printMessage("gameLoop.invalidPlayerCount");
             return false;
         }
         int count = in.nextInt();
         in.nextLine();
         if (count < MIN_PLAYERS || count > MAX_PLAYERS) {
-            printer.printMessage("Invalid player count");
+            printer.printMessage("gameLoop.invalidPlayerCount");
             return false;
         }
         List<String> names = new ArrayList<>();
         for (int i = 1; i <= count; i++) {
-            printer.printMessage("Enter name for player " + i + ":");
+            printer.printMessage("gameLoop.enterPlayerName", i);
             if (!in.hasNextLine()) {
-                printer.printMessage("Missing player name");
+                printer.printMessage("gameLoop.missingPlayerName");
                 return false;
             }
             names.add(in.nextLine());
@@ -90,12 +90,12 @@ public class GameLoop {
         printer.printTurn(
                 current, gameManager.getTurnsRemaining(), gameManager.getDrawPile().size());
         if (gameManager.isBombSquadArmed()) {
-            printer.printMessage("Bomb Squad armed for your next draw");
+            printer.printMessage("gameLoop.bombSquadArmed");
         }
         printer.printDiscardTop(gameManager.getDiscardPile());
         List<Card> hand = current.getHand();
         printer.printHand(hand);
-        printer.printMessage("Enter card index, d to draw, or q to quit:");
+        printer.printMessage("gameLoop.turnPrompt");
         if (!in.hasNextLine()) {
             return false;
         }
@@ -113,11 +113,11 @@ public class GameLoop {
         try {
             index = Integer.parseInt(line);
         } catch (NumberFormatException ex) {
-            printer.printMessage("Invalid input");
+            printer.printMessage("gameLoop.invalidInput");
             return true;
         }
         if (index < 0 || index >= hand.size()) {
-            printer.printMessage("Invalid card index");
+            printer.printMessage("gameLoop.invalidCardIndex");
             return true;
         }
         String seatName = current.getName();
@@ -142,7 +142,7 @@ public class GameLoop {
         if (current.getName().equals(previousName)) {
             return;
         }
-        printer.printMessage("Pass device to " + current.getName() + ". Press Enter:");
+        printer.printMessage("gameLoop.passDevice", current.getName());
         if (in.hasNextLine()) {
             in.nextLine();
         }
@@ -156,31 +156,31 @@ public class GameLoop {
     }
 
     private void playCats(CardType cat) {
-        printer.printMessage("Play 2 to steal a random card, or 3 to name a card:");
+        printer.printMessage("gameLoop.catCountPrompt");
         String count = nextLineOrEmpty();
         if (!count.equals("2") && !count.equals("3")) {
-            printer.printMessage("Invalid input");
+            printer.printMessage("gameLoop.invalidInput");
             return;
         }
         int needed = Integer.parseInt(count);
         if (countInHand(gameManager.getCurrentPlayer(), cat) < needed) {
-            printer.printMessage("You need " + needed + " " + cat + " cards");
+            printer.printMessage("gameLoop.catNeedMore", needed, cat);
             return;
         }
-        printer.printMessage("Steal from which player?");
+        printer.printMessage("gameLoop.stealFromWhom");
         Optional<Player> named = playerNamed(nextLineOrEmpty());
         if (named.isEmpty() || named.get() == gameManager.getCurrentPlayer()
                 || !named.get().isAlive()) {
-            printer.printMessage("Pick another living player");
+            printer.printMessage("gameLoop.pickAnotherPlayer");
             return;
         }
         Player target = named.get();
         Optional<CardType> wanted = Optional.empty();
         if (needed == 3) {
-            printer.printMessage("Which card do you want?");
+            printer.printMessage("gameLoop.whichCard");
             wanted = cardTypeNamed(nextLineOrEmpty());
             if (wanted.isEmpty()) {
-                printer.printMessage("No such card");
+                printer.printMessage("gameLoop.noSuchCard");
                 return;
             }
         }
@@ -190,11 +190,11 @@ public class GameLoop {
                 ? gameManager.playCatTriple(cat, target, wanted.get())
                 : gameManager.playCatPair(cat, target);
         if (noped) {
-            printer.printMessage(cat + " was Noped");
+            printer.printMessage("gameLoop.cardNoped", cat);
         } else if (stolen.isPresent()) {
-            printer.printMessage("Stole: " + stolen.get().getTypeofCard());
+            printer.printMessage("gameLoop.stole", stolen.get().getTypeofCard());
         } else {
-            printer.printMessage("Nothing to steal");
+            printer.printMessage("gameLoop.nothingToSteal");
         }
     }
 
@@ -214,9 +214,9 @@ public class GameLoop {
         return Optional.empty();
     }
 
-    private static Optional<CardType> cardTypeNamed(String name) {
+    private Optional<CardType> cardTypeNamed(String name) {
         for (CardType type : CardType.values()) {
-            if (type.name().equals(name)) {
+            if (type.name().equals(name) || printer.cardName(type).equals(name)) {
                 return Optional.of(type);
             }
         }
@@ -244,8 +244,7 @@ public class GameLoop {
 
     private void offerNopes() {
         while (someoneHoldsNope()) {
-            printer.printMessage(
-                    "Nope? Enter a player name to play Nope, or press Enter to skip:");
+            printer.printMessage("gameLoop.nopePrompt");
             if (!in.hasNextLine()) {
                 return;
             }
@@ -271,14 +270,14 @@ public class GameLoop {
             if (player.getName().equals(name)) {
                 try {
                     gameManager.playNope(player);
-                    printer.printMessage(name + " played Nope");
+                    printer.printMessage("gameLoop.playedNope", name);
                 } catch (IllegalStateException ex) {
                     printer.printMessage(ex.getMessage());
                 }
                 return;
             }
         }
-        printer.printMessage("No such player");
+        printer.printMessage("gameLoop.noSuchPlayer");
     }
 
     private void playHandIndex(CardType type) {
@@ -297,12 +296,12 @@ public class GameLoop {
                 case Kitty_Litter:
                     gameManager.playKittyLitter();
                     if (!noped) {
-                        printer.printMessage("Moved the top card to the bottom");
+                        printer.printMessage("gameLoop.kittyLitterMoved");
                     }
                     break;
                 case Bomb_Squad_Cat:
                     gameManager.playBombSquadCat();
-                    printer.printMessage("Bomb Squad armed for your next draw");
+                    printer.printMessage("gameLoop.bombSquadArmed");
                     break;
                 case See_The_Future:
                     List<Card> seen = gameManager.playSeeTheFuture();
@@ -321,11 +320,11 @@ public class GameLoop {
                     printer.printEliminated(gameManager.playSpecialCatSet());
                     break;
                 default:
-                    printer.printMessage("Cannot play that card now");
+                    printer.printMessage("gameLoop.cannotPlayNow");
                     break;
             }
             if (noped) {
-                printer.printMessage(type + " was Noped");
+                printer.printMessage("gameLoop.cardNoped", type);
             }
         } catch (IllegalStateException ex) {
             printer.printMessage(ex.getMessage());
@@ -335,7 +334,7 @@ public class GameLoop {
     private void drawForCurrentPlayer() {
         Player beforeDraw = gameManager.getCurrentPlayer();
         Card drawn = gameManager.drawCard();
-        printer.printMessage("Drew: " + drawn.getTypeofCard());
+        printer.printMessage("gameLoop.drew", drawn.getTypeofCard());
         if (drawn.getTypeofCard() != CardType.Exploding_Kitten) {
             return;
         }
@@ -349,8 +348,7 @@ public class GameLoop {
     private void resolveDefuse() {
         while (true) {
             int maxIndex = gameManager.getDrawPile().size();
-            printer.printMessage(
-                    "Exploding Kitten! Enter reinsert index (0=top .. " + maxIndex + "=bottom):");
+            printer.printMessage("gameLoop.reinsertPrompt", maxIndex);
             if (!in.hasNextLine()) {
                 return;
             }
@@ -359,7 +357,7 @@ public class GameLoop {
             try {
                 index = Integer.parseInt(line);
             } catch (NumberFormatException ex) {
-                printer.printMessage("Invalid input");
+                printer.printMessage("gameLoop.invalidInput");
                 continue;
             }
             try {

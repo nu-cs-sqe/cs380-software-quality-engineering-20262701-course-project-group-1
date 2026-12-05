@@ -11,6 +11,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -27,6 +28,12 @@ class TerminalPrintingTest {
 
     private String output() {
         return buffer.toString(StandardCharsets.UTF_8);
+    }
+
+    private TerminalPrinting chinesePrinter() {
+        return new TerminalPrinting(
+                new PrintStream(buffer, true, StandardCharsets.UTF_8),
+                new Messages(Locale.SIMPLIFIED_CHINESE));
     }
 
     @Test
@@ -177,5 +184,116 @@ class TerminalPrintingTest {
         printer.printHand(List.of(new Card(CardType.Special_Cat_1)));
 
         assertEquals("0: Fire Cat\n", output());
+    }
+
+    @Test
+    void constructor_withMessages_doesNotThrow() {
+        assertDoesNotThrow(() -> new TerminalPrinting(System.out, new Messages(Locale.ENGLISH)));
+    }
+
+    @Test
+    void printSetup_chinese_twoPlayers_currentA() {
+        Player a = new Player("A");
+        Player b = new Player("B");
+
+        chinesePrinter().printSetup(List.of(a, b), a);
+
+        assertEquals("A 还活着\nB 还活着\n当前回合：A\n", output());
+    }
+
+    @Test
+    void printTurn_chinese_playerA_oneTurn_fiveInPile() {
+        chinesePrinter().printTurn(new Player("A"), 1, 5);
+
+        assertEquals("回合：A\n剩余回合数：1\n牌堆剩余：5\n", output());
+    }
+
+    @Test
+    void printHand_chinese_empty() {
+        chinesePrinter().printHand(List.of());
+
+        assertEquals("两手空空，一张牌都没有\n", output());
+    }
+
+    @Test
+    void printHand_chinese_oneAttack() {
+        chinesePrinter().printHand(List.of(new Card(CardType.Attack)));
+
+        assertEquals("0：攻击\n", output());
+    }
+
+    @Test
+    void printDiscardTop_chinese_empty() {
+        chinesePrinter().printDiscardTop(List.of());
+
+        assertEquals("弃牌堆：空\n", output());
+    }
+
+    @Test
+    void printDiscardTop_chinese_attackOnTop() {
+        chinesePrinter().printDiscardTop(List.of(new Card(CardType.Attack)));
+
+        assertEquals("弃牌堆顶：攻击\n", output());
+    }
+
+    @Test
+    void printSeeTheFuture_chinese_noCards() {
+        chinesePrinter().printSeeTheFuture(List.of());
+
+        assertEquals("预见未来：\n牌堆已经空空如也\n", output());
+    }
+
+    @Test
+    void printSeeTheFuture_chinese_oneAttack() {
+        chinesePrinter().printSeeTheFuture(List.of(new Card(CardType.Attack)));
+
+        assertEquals("预见未来：\n1：攻击\n", output());
+    }
+
+    @Test
+    void printEliminated_chinese_playerA() {
+        chinesePrinter().printEliminated(new Player("A"));
+
+        assertEquals("A 被炸飞了，出局！\n", output());
+    }
+
+    @Test
+    void printWinner_chinese_playerA() {
+        chinesePrinter().printWinner(new Player("A"));
+
+        assertEquals("A 是最后的幸存者，获胜！\n", output());
+    }
+
+    @Test
+    void printGambleResult_chinese_unlucky() {
+        chinesePrinter().printGambleResult(false);
+
+        assertEquals("赌徒猫：赌输了:(要抽两张牌才能结束回合\n", output());
+    }
+
+    @Test
+    void printMessage_chinese_translatesKey() {
+        chinesePrinter().printMessage("gameManager.notStarted");
+
+        assertEquals("游戏还没有开始。\n", output());
+    }
+
+    @Test
+    void printMessage_chinese_withArg() {
+        chinesePrinter().printMessage("gameLoop.enterPlayerName", 1);
+
+        assertEquals("请输入玩家 1 的名字：\n", output());
+    }
+
+    @Test
+    void printGambleResult_chinese_lucky() {
+        chinesePrinter().printGambleResult(true);
+
+        assertEquals("赌徒猫：赌赢了^^本回合直接结束，不用抽牌\n", output());
+    }
+
+    @Test
+    void cardName_chinese_attack() {
+        assertEquals("攻击", chinesePrinter().cardName(CardType.Attack));
     }
 }

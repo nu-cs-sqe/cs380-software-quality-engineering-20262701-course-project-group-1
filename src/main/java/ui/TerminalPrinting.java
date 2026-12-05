@@ -1,9 +1,11 @@
 package ui;
 
 import domain.Card;
+import domain.CardType;
 import domain.Player;
 import java.io.PrintStream;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Terminal output for Exploding Kittens session.
@@ -11,14 +13,26 @@ import java.util.List;
 public class TerminalPrinting {
 
     private final PrintStream out;
+    private final Messages messages;
 
     /**
-     * Creates a printer that writes to the given stream.
+     * Creates a printer that shows English text.
      *
      * @param out where to print
      */
     public TerminalPrinting(PrintStream out) {
+        this(out, new Messages(Locale.ENGLISH));
+    }
+
+    /**
+     * Creates a printer that shows text in the given language.
+     *
+     * @param out where to print
+     * @param messages the text for the chosen language
+     */
+    public TerminalPrinting(PrintStream out, Messages messages) {
         this.out = out;
+        this.messages = messages;
     }
 
     /**
@@ -30,12 +44,12 @@ public class TerminalPrinting {
     public void printSetup(List<Player> players, Player currentPlayer) {
         for (Player player : players) {
             if (player.isAlive()) {
-                out.println(player.getName() + " alive");
+                out.println(messages.get("terminal.playerAlive", player.getName()));
             } else {
-                out.println(player.getName() + " eliminated");
+                out.println(messages.get("terminal.playerEliminated", player.getName()));
             }
         }
-        out.println("Current turn: " + currentPlayer.getName());
+        out.println(messages.get("terminal.currentTurn", currentPlayer.getName()));
     }
 
     /**
@@ -46,9 +60,9 @@ public class TerminalPrinting {
      * @param drawPileSize how many cards remain in the draw pile
      */
     public void printTurn(Player current, int turnsRemaining, int drawPileSize) {
-        out.println("Turn: " + current.getName());
-        out.println("Turns remaining: " + turnsRemaining);
-        out.println("Draw pile size: " + drawPileSize);
+        out.println(messages.get("terminal.turn", current.getName()));
+        out.println(messages.get("terminal.turnsRemaining", turnsRemaining));
+        out.println(messages.get("terminal.drawPileSize", drawPileSize));
     }
 
     /**
@@ -58,11 +72,11 @@ public class TerminalPrinting {
      */
     public void printHand(List<Card> hand) {
         if (hand.isEmpty()) {
-            out.println("Hand empty");
+            out.println(messages.get("terminal.handEmpty"));
             return;
         }
         for (int i = 0; i < hand.size(); i++) {
-            out.println(i + ": " + hand.get(i).getTypeofCard());
+            out.println(messages.get("terminal.handCard", i, hand.get(i).getTypeofCard()));
         }
     }
 
@@ -73,11 +87,11 @@ public class TerminalPrinting {
      */
     public void printDiscardTop(List<Card> discardPile) {
         if (discardPile.isEmpty()) {
-            out.println("Discard: empty");
+            out.println(messages.get("terminal.discardEmpty"));
             return;
         }
         Card top = discardPile.get(discardPile.size() - 1);
-        out.println("Discard top: " + top.getTypeofCard());
+        out.println(messages.get("terminal.discardTop", top.getTypeofCard()));
     }
 
     /**
@@ -86,13 +100,14 @@ public class TerminalPrinting {
      * @param topCards top of the draw pile first
      */
     public void printSeeTheFuture(List<Card> topCards) {
-        out.println("See the Future:");
+        out.println(messages.get("terminal.seeTheFuture"));
         if (topCards.isEmpty()) {
-            out.println("No cards");
+            out.println(messages.get("terminal.noCards"));
             return;
         }
         for (int i = 0; i < topCards.size(); i++) {
-            out.println((i + 1) + ": " + topCards.get(i).getTypeofCard());
+            out.println(messages.get(
+                    "terminal.futureCard", i + 1, topCards.get(i).getTypeofCard()));
         }
     }
 
@@ -102,7 +117,7 @@ public class TerminalPrinting {
      * @param player the eliminated player
      */
     public void printEliminated(Player player) {
-        out.println(player.getName() + " eliminated");
+        out.println(messages.get("terminal.playerEliminated", player.getName()));
     }
 
     /**
@@ -111,16 +126,17 @@ public class TerminalPrinting {
      * @param winner the winning player
      */
     public void printWinner(Player winner) {
-        out.println(winner.getName() + " won");
+        out.println(messages.get("terminal.winner", winner.getName()));
     }
 
     /**
-     * Prints a single message line.
+     * Prints the text for a key in the chosen language. Text that is not a key is printed as is.
      *
-     * @param message the text to print
+     * @param key the message key
+     * @param args values for the placeholders, in order
      */
-    public void printMessage(String message) {
-        out.println(message);
+    public void printMessage(String key, Object... args) {
+        out.println(messages.get(key, args));
     }
 
     /**
@@ -130,9 +146,19 @@ public class TerminalPrinting {
      */
     public void printGambleResult(boolean turnEnded) {
         if (turnEnded) {
-            out.println("Gamble Cat: lucky! Your turn ends without drawing");
+            out.println(messages.get("terminal.gambleLucky"));
         } else {
-            out.println("Gamble Cat: unlucky! Draw two cards to end your turn");
+            out.println(messages.get("terminal.gambleUnlucky"));
         }
+    }
+
+    /**
+     * Returns the name of a card in the chosen language.
+     *
+     * @param type the card type
+     * @return the card name shown to players
+     */
+    public String cardName(CardType type) {
+        return messages.cardName(type);
     }
 }

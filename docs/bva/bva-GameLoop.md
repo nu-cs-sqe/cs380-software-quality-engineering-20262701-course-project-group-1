@@ -68,3 +68,10 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC41 | 2 players, nobody holds a Nope, `"A"` plays Bomb Squad Cat by index | prints `"Bomb Squad armed for your next draw"`; `isBombSquadArmed()` is `true`; still `"A"`; no Nope prompt | yes          |
 | TC42 | 2 players, `"A"` plays Bomb Squad Cat by index, `"B"` holds a Nope | no Nope prompt; charge still arms; `"B"` still holds the Nope; still `"A"` | yes          |
 | TC43 | 2 players, `"A"` has no Defuse, plays Bomb Squad Cat by index, draws Exploding Kitten, reinserts at `0` | Kitten is the top of the draw pile; no Defuse on the discard pile; current player is `"B"`; `"A"` alive | yes          |
+| TC44 | Simplified Chinese; input `1` for player count | prints `"请输入玩家人数（2-4）："` and `"人数不对哦"`; returns `false` | yes          |
+| TC45 | Simplified Chinese; Attack on top; input `x`, then `d` | prints `"看不懂你的输入，再试一次"`, `"你抽到了：攻击"`, `"把设备交给 B"` | yes          |
+| TC46 | Simplified Chinese; `"A"` plays Kitty Litter | prints `"猫砂一铲，牌堆顶的牌被埋到了最底下"` | yes          |
+| TC47 | Simplified Chinese; `"A"` plays Bomb Squad Cat | prints `"拆弹猫已待命，下一次抽牌有保护"` | yes          |
+| TC48 | Simplified Chinese; `"A"` plays Kitty Litter, `"B"` Nopes it | prints `"有人要 Nope 吗？"`, `"B 大喊一声：Nope！"`, `"猫砂 被 Nope 了，白打！"` | yes          |
+| TC49 | Simplified Chinese; `"A"` plays 3 Tacocats, targets `"B"`, names `拆弹` | prints `"要对哪位玩家下手？"`, `"顺到了：拆弹"`; `"A"` gains a Defuse | yes          |
+| TC50 | Simplified Chinese; Exploding Kitten on top, `"A"` has a Defuse, input `d` | prints `"爆炸猫！还好你有拆弹牌，把它偷偷塞回牌堆吧..."` | yes          |

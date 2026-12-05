@@ -99,7 +99,7 @@ Top of draw pile first. Does not mutate the list.
 
 ---
 
-## Method 9: `public void printMessage(String message)`
+## Method 9: `public void printMessage(String key, Object... args)`
 
 ##### All-combination or each-choice: each-choice
 
@@ -117,3 +117,44 @@ Top of draw pile first. Does not mutate the list.
 |-------------|-------------------|-----------------|--------------|
 | TC16 | `printGambleResult(true)` | prints exactly `"Gamble Cat: lucky! Your turn ends without drawing"` | yes |
 | TC17 | `printGambleResult(false)` | prints exactly `"Gamble Cat: unlucky! Draw two cards to end your turn"` | yes |
+
+---
+
+## Method 11: `public TerminalPrinting(PrintStream out, Messages messages)`
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC18 | `new TerminalPrinting(out, new Messages(Locale.ENGLISH))` | constructs without exception | yes          |
+
+---
+
+## Simplified Chinese output (`new Messages(Locale.SIMPLIFIED_CHINESE)`)
+
+The English constructor keeps the existing output, so TC1–TC17 stay the same.
+
+| Test Case # | System under test | Expected output                   | Implemented? |
+|-------------|-------------------|-----------------------------------|--------------|
+| TC19 | `printSetup`; `"A"`, `"B"`; current `"A"` | `"A 还活着\nB 还活着\n当前回合：A\n"`        | yes          |
+| TC20 | `printTurn("A", 1, 5)` | `"回合：A"`, `"剩余回合数：1"`, `"牌堆剩余：5"` | yes          |
+| TC21 | `printHand`; empty hand | `"两手空空，一张牌都没有\n"`                 | yes          |
+| TC22 | `printHand`; one `Attack` | `"0：攻击"`                          | yes          |
+| TC23 | `printDiscardTop`; empty pile | `"弃牌堆：空"`                         | yes          |
+| TC24 | `printDiscardTop`; top is `Attack` | `"弃牌堆顶：攻击"`                       | yes          |
+| TC25 | `printSeeTheFuture`; no cards | `"预见未来：\n牌堆已经空空如也\n"`             | yes          |
+| TC26 | `printSeeTheFuture`; one `Attack` | `"预见未来："`, `"1：攻击"`               | yes          |
+| TC27 | `printEliminated("A")` | `"A 被炸飞了，出局！\n"`                  | yes          |
+| TC28 | `printWinner("A")` | `"A 是最后的幸存者，获胜！\n"`               | yes          |
+| TC29 | `printGambleResult(true)` | `"赌徒猫：赌赢了^^本回合直接结束，不用抽牌\n"`       | yes          |
+| TC30 | `printGambleResult(false)` | `"赌徒猫：赌输了:(要抽两张牌才能结束回合\n"`        | yes          |
+| TC31 | `printMessage("gameManager.notStarted")` | `"游戏还没有开始。"`                      | yes          |
+| TC32 | `printMessage("gameLoop.enterPlayerName", 1)` | `"请输入玩家 1 的名字："`                  | yes          |
+
+---
+
+## Method 12: `public String cardName(CardType type)`
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC33 | Simplified Chinese; `CardType.Attack` | `"攻击"` | yes          |

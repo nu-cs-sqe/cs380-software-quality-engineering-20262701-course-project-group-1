@@ -16,6 +16,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 import org.junit.jupiter.api.Test;
 
@@ -25,6 +26,17 @@ class GameLoopTest {
             GameManager manager, ByteArrayOutputStream out, String input) {
         TerminalPrinting printer = new TerminalPrinting(
                 new PrintStream(out, true, StandardCharsets.UTF_8));
+        Scanner scanner = new Scanner(
+                new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
+                StandardCharsets.UTF_8.name());
+        return new GameLoop(manager, printer, scanner);
+    }
+
+    private static GameLoop chineseLoopWithInput(
+            GameManager manager, ByteArrayOutputStream out, String input) {
+        TerminalPrinting printer = new TerminalPrinting(
+                new PrintStream(out, true, StandardCharsets.UTF_8),
+                new Messages(Locale.SIMPLIFIED_CHINESE));
         Scanner scanner = new Scanner(
                 new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
                 StandardCharsets.UTF_8.name());
@@ -257,7 +269,7 @@ class GameLoopTest {
 
     @Test
     void main_startsWithoutThrowing_whenQuitImmediately() {
-        String input = "2\nA\nB\nq\n";
+        String input = "1\n2\nA\nB\nq\n";
         ByteArrayInputStream in = new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;
@@ -520,7 +532,7 @@ class GameLoopTest {
 
         runTurnsWithInput(manager, out, index + "\nA\n\n\nq\n");
 
-        assertTrue(outputOf(out).contains("gameManager.play.notInHand"));
+        assertTrue(outputOf(out).contains("You don't have that card."));
         assertSame(b, manager.getCurrentPlayer());
     }
 
@@ -883,5 +895,116 @@ class GameLoopTest {
             }
         }
         return count;
+    }
+
+    @Test
+    void startFromInput_chinese_invalidCount_printsChinese() {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        GameLoop loop = chineseLoopWithInput(new GameManager(), out, "1\n");
+
+        assertFalse(loop.startFromInput());
+        String printed = outputOf(out);
+        assertTrue(printed.contains("请输入玩家人数（2-4）："));
+        assertTrue(printed.contains("人数不对哦"));
+    }
+
+    @Test
+    void runTurns_chinese_invalidInputThenDraw_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.Attack));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, "x\nd\n\nq\n").runTurns();
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("看不懂你的输入，再试一次"));
+        assertTrue(printed.contains("你抽到了：攻击"));
+        assertTrue(printed.contains("把设备交给 B"));
+    }
+
+    @Test
+    void runTurns_chinese_playKittyLitter_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(manager.getPlayers().get(1), CardType.Nope);
+        ensureInHand(a, CardType.Kitty_Litter);
+        int index = indexOfType(a, CardType.Kitty_Litter);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\nq\n").runTurns();
+
+        assertTrue(outputOf(out).contains("猫砂一铲，牌堆顶的牌被埋到了最底下"));
+    }
+
+
+    @Test
+    void runTurns_chinese_playBombSquadCat_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(manager.getPlayers().get(1), CardType.Nope);
+        ensureInHand(a, CardType.Bomb_Squad_Cat);
+        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\nq\n").runTurns();
+
+        assertTrue(outputOf(out).contains("拆弹猫已待命，下一次抽牌有保护"));
+    }
+
+    @Test
+    void runTurns_chinese_otherPlayerNopes_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.Nope);
+        removeAllOfType(b, CardType.Nope);
+        b.addCard(new Card(CardType.Nope));
+        ensureInHand(a, CardType.Kitty_Litter);
+        int index = indexOfType(a, CardType.Kitty_Litter);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\nB\nq\n").runTurns();
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("有人要 Nope 吗？"));
+        assertTrue(printed.contains("B 大喊一声：Nope！"));
+        assertTrue(printed.contains("猫砂 被 Nope 了，白打！"));
+    }
+
+    @Test
+    void runTurns_chinese_catTripleNamedInChinese_stealsCard() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        setUpCats(manager, 3);
+        Player a = manager.getCurrentPlayer();
+        int index = indexOfType(a, CardType.Tacocat);
+        final int defusesBefore = countType(a.getHand(), CardType.Defuse);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\n3\nB\n拆弹\nq\n").runTurns();
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("输入 2：随机顺走一张牌；输入 3：指定一张牌："));
+        assertTrue(printed.contains("要对哪位玩家下手？"));
+        assertTrue(printed.contains("顺到了：拆弹"));
+        assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));
+    }
+
+    @Test
+    void runTurns_chinese_drawKittenWithDefuse_printsChineseReinsertPrompt() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.Exploding_Kitten));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, "d\n0\n\nq\n").runTurns();
+
+        assertTrue(outputOf(out).contains("爆炸猫！还好你有拆弹牌，把它偷偷塞回牌堆吧"));
     }
 }

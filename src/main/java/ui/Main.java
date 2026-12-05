@@ -15,9 +15,10 @@ public class Main {
      * @param args unused
      */
     public static void main(String[] args) {
-        GameManager gameManager = new GameManager();
-        TerminalPrinting printer = new TerminalPrinting(System.out);
         Scanner in = new Scanner(System.in, StandardCharsets.UTF_8.name());
+        Messages messages = new LanguageMenu(System.out, in).choose();
+        GameManager gameManager = new GameManager();
+        TerminalPrinting printer = new TerminalPrinting(System.out, messages);
         new GameLoop(gameManager, printer, in).run();
     }
 }
