@@ -129,4 +129,13 @@ class CatComboTest {
         assertDoesNotThrow(() -> new CatCombo(new Random())
                 .requirePlayable(a, CardType.TACOCAT, CatCombo.Size.PAIR, b));
     }
+
+    @Test
+    void requirePlayable_tripleOfRegularCats_doesNotThrow() {
+        Player a = playerWith("A", CardType.BEARD_CAT, CardType.BEARD_CAT, CardType.BEARD_CAT);
+        Player b = playerWith("B");
+
+        assertDoesNotThrow(() -> new CatCombo(new Random())
+                .requirePlayable(a, CardType.BEARD_CAT, CatCombo.Size.TRIPLE, b));
+    }
 }
