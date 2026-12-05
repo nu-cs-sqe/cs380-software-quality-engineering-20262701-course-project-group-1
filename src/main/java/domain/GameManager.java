@@ -13,26 +13,27 @@ public class GameManager {
     private static final String PLAYER_COUNT_OUT_OF_RANGE = "gameManager.playerCount.outOfRange";
     private static final String PLAYER_NAME_BLANK = "gameManager.playerName.blank";
     private static final String NOT_STARTED = "gameManager.notStarted";
-    private static final String NOT_IN_HAND = "gameManager.play.notInHand";
-    private static final String NO_KITTEN = "gameManager.defuse.noKitten";
     private static final String NOT_OVER = "gameManager.notOver";
+    private static final String NOT_IN_HAND = "gameManager.play.notInHand";
     private static final String MUST_FINISH_DRAWING = "gameManager.play.mustFinishDrawing";
-    private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
     private static final String KITTEN_PENDING = "gameManager.kittenPending";
+    private static final String NO_KITTEN = "gameManager.defuse.noKitten";
     private static final String INVALID_REINSERT_INDEX = "gameManager.defuse.invalidIndex";
-    private static final String CAT_SET_NEEDS_TWO = "gameManager.catSet.needTwoPlayers";
-    private static final int FINAL_TWO = 2;
-    private static final int SEE_THE_FUTURE_COUNT = 3;
-    private static final int GAMBLE_CHOICES = 2;
-    private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
+    private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
     private static final String NOPE_ELIMINATED = "gameManager.nope.eliminated";
     private static final String NOT_A_CAT = "gameManager.cat.notACat";
     private static final String NEED_TWO_CATS = "gameManager.catPair.needTwo";
-    private static final int PAIR = 2;
     private static final String NEED_THREE_CATS = "gameManager.catTriple.needThree";
-    private static final int TRIPLE = 3;
     private static final String TARGET_SELF = "gameManager.cat.targetSelf";
     private static final String TARGET_ELIMINATED = "gameManager.cat.targetEliminated";
+    private static final String CAT_SET_NEEDS_TWO = "gameManager.catSet.needTwoPlayers";
+    private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
+
+    private static final int SEE_THE_FUTURE_COUNT = 3;
+    private static final int GAMBLE_CHOICES = 2;
+    private static final int PAIR = 2;
+    private static final int TRIPLE = 3;
+    private static final int FINAL_TWO = 2;
 
     private final List<Player> players = new ArrayList<>();
     private final List<Card> discardPile = new ArrayList<>();
