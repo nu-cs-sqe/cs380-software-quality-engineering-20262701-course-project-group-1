@@ -122,4 +122,13 @@ class StartingDeckTest {
         assertEquals(6, countType(all, CardType.DEFUSE));
         assertEquals(2, countType(all, CardType.EXPLODING_KITTEN));
     }
+
+    @Test
+    void deal_randomFirst_shufflesBeforeDealing() {
+        List<Player> players = players(2);
+
+        new StartingDeck(alwaysFirst()).deal(players);
+
+        assertEquals(1, countType(players.get(1).getHand(), CardType.ATTACK));
+    }
 }
