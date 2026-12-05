@@ -84,4 +84,16 @@ class CatComboTest {
                 () -> combo.requirePlayable(a, CardType.TACOCAT, CatCombo.Size.PAIR, b));
         assertEquals("gameManager.catPair.needTwo", ex.getMessage());
     }
+
+    @Test
+    void requirePlayable_tripleWithTwoCats_throwsNeedThree() {
+        Player a = playerWith("A", CardType.TACOCAT, CardType.TACOCAT);
+        Player b = playerWith("B");
+        CatCombo combo = new CatCombo(new Random());
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                () -> combo.requirePlayable(a, CardType.TACOCAT, CatCombo.Size.TRIPLE, b));
+        assertEquals("gameManager.catTriple.needThree", ex.getMessage());
+    }
 }

@@ -13,7 +13,8 @@ final class CatCombo {
 
     /** How many matching cats a combo uses, and the message when a player has too few. */
     enum Size {
-        PAIR(2, "gameManager.catPair.needTwo");
+        PAIR(2, "gameManager.catPair.needTwo"),
+        TRIPLE(3, "gameManager.catTriple.needThree");
 
         private final int cards;
         private final String notEnoughKey;
