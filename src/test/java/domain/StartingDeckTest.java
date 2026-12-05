@@ -100,4 +100,26 @@ class StartingDeckTest {
             }
         }
     }
+
+    @Test
+    void deal_threePlayers_handsAndPileHoldTheFullSupply() {
+        List<Player> players = players(3);
+
+        Deck pile = new StartingDeck(new Random()).deal(players);
+
+        List<Card> all = handsAndPile(players, pile);
+        assertEquals(10, countType(all, CardType.SEE_THE_FUTURE));
+        assertEquals(5, countType(all, CardType.ATTACK));
+        assertEquals(4, countType(all, CardType.SKIP));
+        assertEquals(5, countType(all, CardType.SHUFFLE));
+        assertEquals(4, countType(all, CardType.GAMBLE_CAT));
+        assertEquals(4, countType(all, CardType.NOPE));
+        assertEquals(4, countType(all, CardType.KITTY_LITTER));
+        assertEquals(2, countType(all, CardType.BOMB_SQUAD_CAT));
+        for (CardType cat : GameRules.REGULAR_CATS) {
+            assertEquals(4, countType(all, cat));
+        }
+        assertEquals(6, countType(all, CardType.DEFUSE));
+        assertEquals(2, countType(all, CardType.EXPLODING_KITTEN));
+    }
 }
