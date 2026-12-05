@@ -329,9 +329,7 @@ public class GameManager {
      *     player does not hold all four special cats
      */
     public Player playSpecialCatSet() {
-        requireStarted();
-        requireNoKittenPending();
-        requireNotMidDraw();
+        requireCanPlay();
         if (alivePlayers().size() != FINAL_TWO) {
             throw new IllegalStateException(CAT_SET_NEEDS_TWO);
         }
@@ -409,9 +407,7 @@ public class GameManager {
     }
 
     private Player startCatPlay(CardType cat, CatCombo.Size size, Player target) {
-        requireStarted();
-        requireNoKittenPending();
-        requireNotMidDraw();
+        requireCanPlay();
         Player current = getCurrentPlayer();
         catCombo.requirePlayable(current, cat, size, target);
         discardPile.addAll(catCombo.removeCats(current, cat, size));
@@ -506,15 +502,19 @@ public class GameManager {
     }
 
     private boolean playFromHand(CardType type) {
-        requireStarted();
-        requireNoKittenPending();
-        requireNotMidDraw();
+        requireCanPlay();
         Player current = getCurrentPlayer();
         if (!current.hasCard(type)) {
             throw new IllegalStateException(NOT_IN_HAND);
         }
         discardPile.add(current.removeCardOfType(type));
         return consumeNope();
+    }
+
+    private void requireCanPlay() {
+        requireStarted();
+        requireNoKittenPending();
+        requireNotMidDraw();
     }
 
     private boolean consumeNope() {
