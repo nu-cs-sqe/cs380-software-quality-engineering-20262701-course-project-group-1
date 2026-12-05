@@ -33,11 +33,6 @@ public class GameManager {
     private static final int CAT_SUPPLY = 4;
     private static final int SEE_THE_FUTURE_COUNT = 3;
     private static final int GAMBLE_CHOICES = 2;
-    private static final List<CardType> SPECIAL_CATS = List.of(
-            CardType.SPECIAL_CAT_1,
-            CardType.SPECIAL_CAT_2,
-            CardType.SPECIAL_CAT_3,
-            CardType.SPECIAL_CAT_4);
     private static final String CAT_SET_NEEDS_TWO = "gameManager.catSet.needTwoPlayers";
     private static final int FINAL_TWO = 2;
     private static final String CAT_SET_INCOMPLETE = "gameManager.catSet.incomplete";
@@ -49,11 +44,6 @@ public class GameManager {
     private static final int TRIPLE = 3;
     private static final String TARGET_SELF = "gameManager.cat.targetSelf";
     private static final String TARGET_ELIMINATED = "gameManager.cat.targetEliminated";
-    private static final List<CardType> REGULAR_CATS = List.of(
-            CardType.TACOCAT,
-            CardType.CATTERMELON,
-            CardType.BEARD_CAT,
-            CardType.HAIRY_POTATO_CAT);
 
     private final List<Player> players = new ArrayList<>();
     private final List<Card> discardPile = new ArrayList<>();
@@ -388,12 +378,12 @@ public class GameManager {
             throw new IllegalStateException(CAT_SET_NEEDS_TWO);
         }
         Player current = getCurrentPlayer();
-        for (CardType cat : SPECIAL_CATS) {
+        for (CardType cat : GameRules.SPECIAL_CATS) {
             if (!current.hasCard(cat)) {
                 throw new IllegalStateException(CAT_SET_INCOMPLETE);
             }
         }
-        for (CardType cat : SPECIAL_CATS) {
+        for (CardType cat : GameRules.SPECIAL_CATS) {
             discardPile.add(current.removeCardOfType(cat));
         }
         Player opponent = opponentOf(current);
@@ -522,7 +512,7 @@ public class GameManager {
     }
 
     private void addSpecialCats() {
-        for (CardType cat : SPECIAL_CATS) {
+        for (CardType cat : GameRules.SPECIAL_CATS) {
             deck.addCard(new Card(cat));
         }
     }
@@ -537,7 +527,7 @@ public class GameManager {
         addCopies(cards, CardType.NOPE, NOPE_SUPPLY);
         addCopies(cards, CardType.KITTY_LITTER, KITTY_LITTER_SUPPLY);
         addCopies(cards, CardType.BOMB_SQUAD_CAT, BOMB_SQUAD_CAT_SUPPLY);
-        for (CardType cat : REGULAR_CATS) {
+        for (CardType cat : GameRules.REGULAR_CATS) {
             addCopies(cards, cat, CAT_SUPPLY);
         }
         addCopies(cards, CardType.DEFUSE, TOTAL_DEFUSES);
@@ -573,7 +563,7 @@ public class GameManager {
     }
 
     private static void requireRegularCat(CardType cat) {
-        if (!REGULAR_CATS.contains(cat)) {
+        if (!GameRules.REGULAR_CATS.contains(cat)) {
             throw new IllegalArgumentException(NOT_A_CAT);
         }
     }
