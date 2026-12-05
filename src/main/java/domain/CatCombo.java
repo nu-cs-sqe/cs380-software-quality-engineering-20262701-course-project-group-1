@@ -91,7 +91,14 @@ final class CatCombo {
      * @return the stolen card, or empty if the target's hand is empty
      */
     Optional<Card> stealRandom(Player current, Player target) {
-        return Optional.empty();
+        List<Card> targetHand = target.getHand();
+        if (targetHand.isEmpty()) {
+            return Optional.empty();
+        }
+        Card picked = targetHand.get(0);
+        Card stolen = target.removeCardOfType(picked.getTypeofCard());
+        current.addCard(stolen);
+        return Optional.of(stolen);
     }
 
     private static int countOf(Player player, CardType type) {

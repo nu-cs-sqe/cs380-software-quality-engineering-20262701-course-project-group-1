@@ -175,4 +175,17 @@ class CatComboTest {
         assertFalse(stolen.isPresent());
         assertEquals(1, a.getHand().size());
     }
+
+    @Test
+    void stealRandom_randomFirst_takesTargetsFirstCard() {
+        Player a = playerWith("A");
+        Player b = playerWith("B", CardType.DEFUSE, CardType.ATTACK);
+
+        Optional<Card> stolen = new CatCombo(alwaysFirst()).stealRandom(a, b);
+
+        assertEquals(CardType.DEFUSE, stolen.orElseThrow().getTypeofCard());
+        assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
+        assertEquals(CardType.ATTACK, b.getHand().get(0).getTypeofCard());
+        assertEquals(1, b.getHand().size());
+    }
 }
