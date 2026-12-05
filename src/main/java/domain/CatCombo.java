@@ -13,7 +13,15 @@ final class CatCombo {
 
     /** How many matching cats a combo uses, and the message when a player has too few. */
     enum Size {
-        PAIR
+        PAIR(2, "gameManager.catPair.needTwo");
+
+        private final int cards;
+        private final String notEnoughKey;
+
+        Size(int cards, String notEnoughKey) {
+            this.cards = cards;
+            this.notEnoughKey = notEnoughKey;
+        }
     }
 
     private static final String NOT_A_CAT = "gameManager.cat.notACat";
@@ -42,5 +50,18 @@ final class CatCombo {
         if (!GameRules.REGULAR_CATS.contains(cat)) {
             throw new IllegalArgumentException(NOT_A_CAT);
         }
+        if (countOf(current, cat) < size.cards) {
+            throw new IllegalStateException(size.notEnoughKey);
+        }
+    }
+
+    private static int countOf(Player player, CardType type) {
+        int count = 0;
+        for (Card card : player.getHand()) {
+            if (card.getTypeofCard() == type) {
+                count++;
+            }
+        }
+        return count;
     }
 }
