@@ -1583,7 +1583,6 @@ class GameManagerTest {
     void playNope_kittenPending_throwsAndNopeKept() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
-        Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
         b.addCard(new Card(CardType.NOPE));
         manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
