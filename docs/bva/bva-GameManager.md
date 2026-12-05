@@ -318,6 +318,7 @@ Returns whether the action about to happen has been stopped by a Nope.
 ## Method 20: `public Optional<Card> playCatPair(CardType cat, Player target)`
 
 The current player plays two matching regular cat cards (`Tacocat`, `Cattermelon`, `Beard_Cat` or `Hairy_Potato_Cat`) to steal a random card from another living player. Both cats go to the discard pile. The stolen card is picked with `random.nextInt(target hand size)` and moves into the current player's hand. Returns the stolen card, or empty if the target has no cards or the pair was Noped. The special cats are only for the alternate win and cannot be played as a pair.
+The cat rules themselves (which cards count, how many are needed, the target checks, the steal) live in CatCombo (see bva-CatCombo.md). These rows stay because they check the whole play through GameManager, including the turn checks, the discard pile and Nope.
 
 ##### All-combination or each-choice: each-choice
 
