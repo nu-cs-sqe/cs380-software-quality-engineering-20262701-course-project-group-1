@@ -1907,7 +1907,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         a.addCard(new Card(CardType.TACOCAT));
         a.addCard(new Card(CardType.TACOCAT));
         manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
@@ -2050,7 +2050,7 @@ class GameManagerTest {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        Player b = manager.getPlayers().get(1);
+        final Player b = manager.getPlayers().get(1);
         a.addCard(new Card(CardType.TACOCAT));
         a.addCard(new Card(CardType.TACOCAT));
         a.addCard(new Card(CardType.TACOCAT));
