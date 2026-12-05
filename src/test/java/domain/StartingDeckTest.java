@@ -131,4 +131,14 @@ class StartingDeckTest {
 
         assertEquals(1, countType(players.get(1).getHand(), CardType.ATTACK));
     }
+
+    @Test
+    void deal_randomFirst_shufflesAfterAddingKittensAndSpecialCats() {
+        List<Player> players = players(2);
+
+        Deck pile = new StartingDeck(alwaysFirst()).deal(players);
+
+        List<Card> cards = pile.getCards();
+        assertEquals(CardType.ATTACK, cards.get(cards.size() - 1).getTypeofCard());
+    }
 }
