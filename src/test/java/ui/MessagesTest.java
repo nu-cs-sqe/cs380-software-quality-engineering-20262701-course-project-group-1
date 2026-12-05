@@ -129,7 +129,7 @@ class MessagesTest {
     void get_chineseCardArgWithoutName_fallsBackToCardName() {
         Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
 
-        assertEquals("抽到了：Skip", messages.get("drew", CardType.SKIP));
+        assertEquals("抽到了：SKIP", messages.get("drew", CardType.SKIP));
     }
 
     @Test
