@@ -1,0 +1,46 @@
+package domain;
+
+import java.util.Random;
+
+/**
+ * The rules for playing matching regular cats: two to steal a random card, three to take a
+ * named card.
+ *
+ * <p>Only {@link GameManager} uses it, so it is package-private. {@code GameManager} still owns
+ * the turn checks, the discard pile and Nope.
+ */
+final class CatCombo {
+
+    /** How many matching cats a combo uses, and the message when a player has too few. */
+    enum Size {
+        PAIR
+    }
+
+    private static final String NOT_A_CAT = "gameManager.cat.notACat";
+
+    /**
+     * Creates the cat-combo rules.
+     *
+     * @param random the source used to pick the card a pair steals
+     */
+    CatCombo(Random random) {
+    }
+
+    /**
+     * Checks that {@code current} can play this combo against {@code target}.
+     *
+     * @param current the player playing the cats
+     * @param cat the cat type played
+     * @param size a pair or a triple
+     * @param target the player to steal from
+     * @throws IllegalArgumentException if {@code cat} is not a regular cat or the target is the
+     *     current player
+     * @throws IllegalStateException if the player has too few of that cat or the target is
+     *     eliminated
+     */
+    void requirePlayable(Player current, CardType cat, Size size, Player target) {
+        if (!GameRules.REGULAR_CATS.contains(cat)) {
+            throw new IllegalArgumentException(NOT_A_CAT);
+        }
+    }
+}

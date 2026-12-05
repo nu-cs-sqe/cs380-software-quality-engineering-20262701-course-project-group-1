@@ -1,0 +1,63 @@
+package domain;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Random;
+import org.junit.jupiter.api.Test;
+
+class CatComboTest {
+
+    private static Random alwaysFirst() {
+        return new Random() {
+            @Override
+            public int nextInt(int bound) {
+                return 0;
+            }
+        };
+    }
+
+    private static Random alwaysLast() {
+        return new Random() {
+            @Override
+            public int nextInt(int bound) {
+                return bound - 1;
+            }
+        };
+    }
+
+    private static Player playerWith(String name, CardType... cards) {
+        Player player = new Player(name);
+        for (CardType type : cards) {
+            player.addCard(new Card(type));
+        }
+        return player;
+    }
+
+    private static int countType(List<Card> cards, CardType type) {
+        int count = 0;
+        for (Card card : cards) {
+            if (card.getTypeofCard() == type) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    @Test
+    void requirePlayable_nonCatCard_throwsIllegalArgumentException() {
+        Player a = playerWith("A", CardType.ATTACK, CardType.ATTACK);
+        Player b = playerWith("B");
+        CatCombo combo = new CatCombo(new Random());
+
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class,
+                () -> combo.requirePlayable(a, CardType.ATTACK, CatCombo.Size.PAIR, b));
+        assertEquals("gameManager.cat.notACat", ex.getMessage());
+    }
+}
