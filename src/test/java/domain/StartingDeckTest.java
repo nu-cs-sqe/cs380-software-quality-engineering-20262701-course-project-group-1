@@ -72,4 +72,16 @@ class StartingDeckTest {
         }
         assertEquals(53, cards.size());
     }
+
+    @Test
+    void deal_fourPlayers_pileHasThreeKittensAndTwoDefuses() {
+        List<Player> players = players(4);
+
+        Deck pile = new StartingDeck(new Random()).deal(players);
+
+        List<Card> cards = pile.getCards();
+        assertEquals(3, countType(cards, CardType.EXPLODING_KITTEN));
+        assertEquals(2, countType(cards, CardType.DEFUSE));
+        assertEquals(43, cards.size());
+    }
 }
