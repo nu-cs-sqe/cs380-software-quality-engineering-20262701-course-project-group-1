@@ -112,6 +112,9 @@ final class CatCombo {
      * @return the card taken, or empty if the target has none
      */
     Optional<Card> takeNamed(Player current, Player target, CardType wanted) {
+        if (!target.hasCard(wanted)) {
+            return Optional.empty();
+        }
         Card taken = target.removeCardOfType(wanted);
         current.addCard(taken);
         return Optional.of(taken);

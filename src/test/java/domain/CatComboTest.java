@@ -213,4 +213,16 @@ class CatComboTest {
         assertEquals(1, countType(b.getHand(), CardType.DEFUSE));
         assertEquals(1, countType(b.getHand(), CardType.NOPE));
     }
+
+    @Test
+    void takeNamed_targetLacksCard_returnsEmptyAndNothingMoves() {
+        Player a = playerWith("A");
+        Player b = playerWith("B", CardType.NOPE);
+
+        Optional<Card> taken = new CatCombo(new Random()).takeNamed(a, b, CardType.DEFUSE);
+
+        assertFalse(taken.isPresent());
+        assertTrue(a.getHand().isEmpty());
+        assertEquals(1, b.getHand().size());
+    }
 }
