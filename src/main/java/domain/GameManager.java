@@ -170,9 +170,7 @@ public class GameManager {
         if (bombSquadArmed) {
             throw new IllegalStateException(ALREADY_ARMED);
         }
-        if (getCurrentPlayer().hasCard(CardType.EXPLODING_KITTEN)) {
-            throw new IllegalStateException(KITTEN_PENDING);
-        }
+        requireNoKittenPending();
         playFromHand(CardType.BOMB_SQUAD_CAT);
         bombSquadArmed = true;
     }
@@ -217,9 +215,7 @@ public class GameManager {
      */
     public Card drawCard() {
         requireStarted();
-        if (getCurrentPlayer().hasCard(CardType.EXPLODING_KITTEN)) {
-            throw new IllegalStateException(KITTEN_PENDING);
-        }
+        requireNoKittenPending();
         Card card = deck.drawCard();
         Player current = getCurrentPlayer();
         if (card.getTypeofCard() != CardType.EXPLODING_KITTEN) {
@@ -471,6 +467,12 @@ public class GameManager {
         }
     }
 
+    private void requireNoKittenPending() {
+        if (getCurrentPlayer().hasCard(CardType.EXPLODING_KITTEN)) {
+            throw new IllegalStateException(KITTEN_PENDING);
+        }
+    }
+
     private void requireNotMidDraw() {
         if (turnManager.isMidDraw()) {
             throw new IllegalStateException(MUST_FINISH_DRAWING);
@@ -530,9 +532,7 @@ public class GameManager {
 
     private boolean playFromHand(CardType type) {
         requireStarted();
-        if (getCurrentPlayer().hasCard(CardType.EXPLODING_KITTEN)) {
-            throw new IllegalStateException(KITTEN_PENDING);
-        }
+        requireNoKittenPending();
         requireNotMidDraw();
         Player current = getCurrentPlayer();
         if (!current.hasCard(type)) {
