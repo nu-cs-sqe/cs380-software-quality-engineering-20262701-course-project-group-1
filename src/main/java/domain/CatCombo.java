@@ -1,5 +1,7 @@
 package domain;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -62,6 +64,22 @@ final class CatCombo {
         if (!target.isAlive()) {
             throw new IllegalStateException(TARGET_ELIMINATED);
         }
+    }
+
+    /**
+     * Removes the combo's cats from the player's hand.
+     *
+     * @param current the player playing the cats
+     * @param cat the cat type played
+     * @param size a pair or a triple
+     * @return the removed cats, for the discard pile
+     */
+    List<Card> removeCats(Player current, CardType cat, Size size) {
+        List<Card> removed = new ArrayList<>();
+        for (int i = 0; i < size.cards; i++) {
+            removed.add(current.removeCardOfType(cat));
+        }
+        return removed;
     }
 
     private static int countOf(Player player, CardType type) {

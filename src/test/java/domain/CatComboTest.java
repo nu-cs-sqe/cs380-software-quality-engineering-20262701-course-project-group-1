@@ -138,4 +138,18 @@ class CatComboTest {
         assertDoesNotThrow(() -> new CatCombo(new Random())
                 .requirePlayable(a, CardType.BEARD_CAT, CatCombo.Size.TRIPLE, b));
     }
+
+    @Test
+    void removeCats_pairFromThree_removesTwoAndKeepsTheRest() {
+        Player a = playerWith(
+                "A", CardType.TACOCAT, CardType.DEFUSE, CardType.TACOCAT, CardType.TACOCAT);
+
+        List<Card> removed = new CatCombo(new Random())
+                .removeCats(a, CardType.TACOCAT, CatCombo.Size.PAIR);
+
+        assertEquals(2, countType(removed, CardType.TACOCAT));
+        assertEquals(2, removed.size());
+        assertEquals(1, countType(a.getHand(), CardType.TACOCAT));
+        assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
+    }
 }
