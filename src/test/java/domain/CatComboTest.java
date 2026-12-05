@@ -164,4 +164,15 @@ class CatComboTest {
         assertEquals(3, removed.size());
         assertTrue(a.getHand().isEmpty());
     }
+
+    @Test
+    void stealRandom_targetHandEmpty_returnsEmptyAndNothingMoves() {
+        Player a = playerWith("A", CardType.DEFUSE);
+        Player b = playerWith("B");
+
+        Optional<Card> stolen = new CatCombo(new Random()).stealRandom(a, b);
+
+        assertFalse(stolen.isPresent());
+        assertEquals(1, a.getHand().size());
+    }
 }

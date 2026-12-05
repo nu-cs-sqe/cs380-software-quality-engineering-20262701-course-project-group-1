@@ -2,6 +2,7 @@ package domain;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 
 /**
@@ -80,6 +81,17 @@ final class CatCombo {
             removed.add(current.removeCardOfType(cat));
         }
         return removed;
+    }
+
+    /**
+     * Moves a random card from the target's hand to the current player's hand (a pair).
+     *
+     * @param current the player who steals
+     * @param target the player stolen from
+     * @return the stolen card, or empty if the target's hand is empty
+     */
+    Optional<Card> stealRandom(Player current, Player target) {
+        return Optional.empty();
     }
 
     private static int countOf(Player player, CardType type) {

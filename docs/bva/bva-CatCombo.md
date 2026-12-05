@@ -7,14 +7,14 @@ player has enough of it, the target is another player, the target is still alive
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC1 | `ATTACK`, `PAIR`, player holds 2 Attack | `IllegalArgumentException` "gameManager.cat.notACat" | no |
-| TC2 | `SPECIAL_CAT_1` (an elemental cat), `PAIR`, player holds 2 | `IllegalArgumentException` "gameManager.cat.notACat" | no |
-| TC3 | `TACOCAT`, `PAIR`, player holds 1 (one below the boundary) | `IllegalStateException` "gameManager.catPair.needTwo" | no |
-| TC4 | `TACOCAT`, `TRIPLE`, player holds 2 (one below the boundary) | `IllegalStateException` "gameManager.catTriple.needThree" | no |
-| TC5 | `TACOCAT`, `PAIR`, player holds 2, target is the player | `IllegalArgumentException` "gameManager.cat.targetSelf" | no |
-| TC6 | `TACOCAT`, `PAIR`, player holds 2, target is eliminated | `IllegalStateException` "gameManager.cat.targetEliminated" | no |
-| TC7 | `TACOCAT`, `PAIR`, player holds exactly 2, live target | no exception | no |
-| TC8 | `BEARD_CAT`, `TRIPLE`, player holds exactly 3, live target | no exception | no |
+| TC1 | `ATTACK`, `PAIR`, player holds 2 Attack | `IllegalArgumentException` "gameManager.cat.notACat" | yes |
+| TC2 | `SPECIAL_CAT_1` (an elemental cat), `PAIR`, player holds 2 | `IllegalArgumentException` "gameManager.cat.notACat" | yes |
+| TC3 | `TACOCAT`, `PAIR`, player holds 1 (one below the boundary) | `IllegalStateException` "gameManager.catPair.needTwo" | yes |
+| TC4 | `TACOCAT`, `TRIPLE`, player holds 2 (one below the boundary) | `IllegalStateException` "gameManager.catTriple.needThree" | yes |
+| TC5 | `TACOCAT`, `PAIR`, player holds 2, target is the player | `IllegalArgumentException` "gameManager.cat.targetSelf" | yes |
+| TC6 | `TACOCAT`, `PAIR`, player holds 2, target is eliminated | `IllegalStateException` "gameManager.cat.targetEliminated" | yes |
+| TC7 | `TACOCAT`, `PAIR`, player holds exactly 2, live target | no exception | yes |
+| TC8 | `BEARD_CAT`, `TRIPLE`, player holds exactly 3, live target | no exception | yes |
 
 ## Method 2: `List<Card> removeCats(Player current, CardType cat, Size size)`
 
