@@ -10,6 +10,7 @@ import java.util.Random;
  * the turn checks, the discard pile and Nope.
  */
 final class CatCombo {
+    private static final String TARGET_SELF = "gameManager.cat.targetSelf";
 
     /** How many matching cats a combo uses, and the message when a player has too few. */
     enum Size {
@@ -53,6 +54,9 @@ final class CatCombo {
         }
         if (countOf(current, cat) < size.cards) {
             throw new IllegalStateException(size.notEnoughKey);
+        }
+        if (target == current) {
+            throw new IllegalArgumentException(TARGET_SELF);
         }
     }
 
