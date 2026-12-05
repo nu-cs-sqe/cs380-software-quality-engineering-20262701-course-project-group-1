@@ -84,4 +84,20 @@ class StartingDeckTest {
         assertEquals(2, countType(cards, CardType.DEFUSE));
         assertEquals(43, cards.size());
     }
+
+    @Test
+    void deal_fourPlayers_noHandHasSpecialCatOrKitten() {
+        List<Player> players = players(4);
+
+        new StartingDeck(new Random()).deal(players);
+
+        for (Player player : players) {
+            List<Card> hand = player.getHand();
+            assertEquals(6, hand.size());
+            assertEquals(0, countType(hand, CardType.EXPLODING_KITTEN));
+            for (CardType cat : GameRules.SPECIAL_CATS) {
+                assertEquals(0, countType(hand, cat));
+            }
+        }
+    }
 }
