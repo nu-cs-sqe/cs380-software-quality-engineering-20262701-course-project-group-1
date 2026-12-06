@@ -8,6 +8,7 @@ import domain.Player;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Scanner;
 
 /**
@@ -57,34 +58,50 @@ public class GameLoop {
     }
 
     boolean startFromInput() {
+        OptionalInt count = readPlayerCount();
+        if (count.isEmpty()) {
+            return false;
+        }
+        Optional<List<String>> names = readPlayerNames(count.getAsInt());
+        return names.isPresent() && startGame(names.get());
+    }
+
+    private OptionalInt readPlayerCount() {
         printer.printMessage("gameLoop.enterPlayerCount");
         if (!in.hasNextInt()) {
             printer.printMessage("gameLoop.invalidPlayerCount");
-            return false;
+            return OptionalInt.empty();
         }
         int count = in.nextInt();
         in.nextLine();
         if (count < GameRules.MIN_PLAYERS || count > GameRules.MAX_PLAYERS) {
             printer.printMessage("gameLoop.invalidPlayerCount");
-            return false;
+            return OptionalInt.empty();
         }
+        return OptionalInt.of(count);
+    }
+
+    private Optional<List<String>> readPlayerNames(int count) {
         List<String> names = new ArrayList<>();
         for (int i = 1; i <= count; i++) {
             printer.printMessage("gameLoop.enterPlayerName", i);
             if (!in.hasNextLine()) {
                 printer.printMessage("gameLoop.missingPlayerName");
-                return false;
+                return Optional.empty();
             }
             names.add(in.nextLine());
         }
+        return Optional.of(names);
+    }
+
+    private boolean startGame(List<String> names) {
         try {
             gameManager.startNewGame(names);
         } catch (IllegalArgumentException ex) {
             printer.printMessage(ex.getMessage());
             return false;
         }
-        Player current = gameManager.getCurrentPlayer();
-        printer.printSetup(gameManager.getPlayers(), current);
+        printer.printSetup(gameManager.getPlayers(), gameManager.getCurrentPlayer());
         return true;
     }
 
