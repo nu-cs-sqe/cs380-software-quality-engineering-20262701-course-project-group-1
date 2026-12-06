@@ -312,6 +312,8 @@ Returns whether the action about to happen has been stopped by a Nope.
 | TC124 | 2 players, `"B"` plays a Nope, then `startNewGame` again | `false` (a new game clears the flag) | yes          |
 | — | after one Nope / after a Nope on a Nope | see TC118 / TC120 | —            |
 
+The Nope state itself lives in `NopeState` (see bva-NopeState.md). These rows stay because they check it through `GameManager`.
+
 
 ---
 

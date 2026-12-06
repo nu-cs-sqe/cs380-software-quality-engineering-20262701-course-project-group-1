@@ -33,7 +33,7 @@ public class GameManager {
     private final Random random;
     private final CatCombo catCombo;
     private Deck deck;
-    private boolean noped;
+    private NopeState nope = new NopeState();
     private BombSquadCharge bombSquad = new BombSquadCharge();
 
     /**
@@ -59,7 +59,7 @@ public class GameManager {
         validatePlayerNames(playerNames);
         players.clear();
         discardPile.clear();
-        noped = false;
+        nope = new NopeState();
         bombSquad = new BombSquadCharge();
         for (String name : playerNames) {
             players.add(new Player(name));
@@ -358,11 +358,16 @@ public class GameManager {
             throw new IllegalStateException(NOT_IN_HAND);
         }
         discardPile.add(player.removeCardOfType(CardType.NOPE));
-        noped = !noped;
+        nope.toggle();
     }
 
+    /**
+     * Returns whether the next play will be cancelled by the Nopes played so far.
+     *
+     * @return true if an odd number of Nopes is waiting
+     */
     public boolean isNoped() {
-        return noped;
+        return nope.isActive();
     }
 
     /**
@@ -375,7 +380,7 @@ public class GameManager {
      */
     public Optional<Card> playCatPair(CardType cat, Player target) {
         Player current = startCatPlay(cat, CatCombo.Size.PAIR, target);
-        if (!consumeNope()) {
+        if (!playTakesEffect()) {
             return Optional.empty();
         }
         return catCombo.stealRandom(current, target);
@@ -392,7 +397,7 @@ public class GameManager {
      */
     public Optional<Card> playCatTriple(CardType cat, Player target, CardType wanted) {
         Player current = startCatPlay(cat, CatCombo.Size.TRIPLE, target);
-        if (!consumeNope()) {
+        if (!playTakesEffect()) {
             return Optional.empty();
         }
         return catCombo.takeNamed(current, target, wanted);
@@ -497,7 +502,7 @@ public class GameManager {
             throw new IllegalStateException(NOT_IN_HAND);
         }
         discardPile.add(current.removeCardOfType(type));
-        return consumeNope();
+        return playTakesEffect();
     }
 
     private void requireCanPlay() {
@@ -506,10 +511,9 @@ public class GameManager {
         requireNotMidDraw();
     }
 
-    private boolean consumeNope() {
-        boolean takesEffect = !noped;
-        noped = false;
-        return takesEffect;
+    private boolean playTakesEffect() {
+        nope.resolvePlay();
+        return !nope.wasLastPlayNoped();
     }
 
     private Player opponentOf(Player current) {
