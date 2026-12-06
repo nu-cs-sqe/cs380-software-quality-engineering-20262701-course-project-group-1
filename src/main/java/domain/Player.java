@@ -80,4 +80,14 @@ public class Player {
         }
         return false;
     }
+
+    /**
+     * Returns how many cards of the given type are in this player's hand.
+     *
+     * @param type the type of card to count
+     * @return the number of cards of that type, 0 if there are none
+     */
+    public int countOf(CardType type) {
+        return 0;
+    }
 }

@@ -143,4 +143,11 @@ class PlayerTest {
 
         assertFalse(player.hasCard(CardType.DEFUSE));
     }
+
+    @Test
+    void countOf_emptyHand_returnsZero() {
+        Player player = new Player("A");
+
+        assertEquals(0, player.countOf(CardType.TACOCAT));
+    }
 }
