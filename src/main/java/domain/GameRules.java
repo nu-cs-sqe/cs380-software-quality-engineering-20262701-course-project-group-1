@@ -31,7 +31,11 @@ public final class GameRules {
             CardType.SHUFFLE,
             CardType.SEE_THE_FUTURE,
             CardType.GAMBLE_CAT,
-            CardType.KITTY_LITTER);
+            CardType.KITTY_LITTER,
+            CardType.TACOCAT,
+            CardType.CATTERMELON,
+            CardType.BEARD_CAT,
+            CardType.HAIRY_POTATO_CAT);
 
     private GameRules() {
     }

@@ -56,4 +56,10 @@ class CardTypeTest {
     void isNopeable_cardThatCannotBeNoped_returnsFalse(CardType type) {
         assertFalse(type.isNopeable());
     }
+
+    @ParameterizedTest
+    @EnumSource(names = {"TACOCAT", "CATTERMELON", "BEARD_CAT", "HAIRY_POTATO_CAT"})
+    void isNopeable_regularCat_returnsTrue(CardType type) {
+        assertTrue(type.isNopeable());
+    }
 }
