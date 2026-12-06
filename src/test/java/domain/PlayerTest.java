@@ -150,4 +150,14 @@ class PlayerTest {
 
         assertEquals(0, player.countOf(CardType.TACOCAT));
     }
+
+    @Test
+    void countOf_twoMatchesAmongOthers_returnsTwo() {
+        Player player = new Player("A");
+        player.addCard(new Card(CardType.TACOCAT));
+        player.addCard(new Card(CardType.DEFUSE));
+        player.addCard(new Card(CardType.TACOCAT));
+
+        assertEquals(2, player.countOf(CardType.TACOCAT));
+    }
 }

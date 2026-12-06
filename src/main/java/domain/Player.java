@@ -88,6 +88,12 @@ public class Player {
      * @return the number of cards of that type, 0 if there are none
      */
     public int countOf(CardType type) {
-        return 0;
+        int count = 0;
+        for (Card card : hand) {
+            if (card.getTypeofCard() == type) {
+                count++;
+            }
+        }
+        return count;
     }
 }
