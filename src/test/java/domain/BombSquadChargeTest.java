@@ -23,4 +23,11 @@ class BombSquadChargeTest {
 
         assertTrue(charge.isArmed());
     }
+
+    @Test
+    void requireNotArmed_newCharge_doesNotThrow() {
+        BombSquadCharge charge = new BombSquadCharge();
+
+        assertDoesNotThrow(charge::requireNotArmed);
+    }
 }

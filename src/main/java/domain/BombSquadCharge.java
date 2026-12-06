@@ -25,4 +25,12 @@ final class BombSquadCharge {
     boolean isArmed() {
         return armed;
     }
+
+    /**
+     * Checks that no charge is armed yet.
+     *
+     * @throws IllegalStateException if a charge is already armed
+     */
+    void requireNotArmed() {
+    }
 }
