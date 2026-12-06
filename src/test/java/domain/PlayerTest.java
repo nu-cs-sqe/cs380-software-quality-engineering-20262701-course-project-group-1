@@ -160,4 +160,13 @@ class PlayerTest {
 
         assertEquals(2, player.countOf(CardType.TACOCAT));
     }
+
+    @Test
+    void countOf_noMatchingType_returnsZero() {
+        Player player = new Player("A");
+        player.addCard(new Card(CardType.DEFUSE));
+        player.addCard(new Card(CardType.ATTACK));
+
+        assertEquals(0, player.countOf(CardType.TACOCAT));
+    }
 }
