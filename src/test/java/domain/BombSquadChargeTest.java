@@ -101,4 +101,13 @@ class BombSquadChargeTest {
 
         assertFalse(charge.isDefusePending());
     }
+
+    @Test
+    void expire_defusePending_keepsDefusePending() {
+        BombSquadCharge charge = pendingCharge();
+
+        charge.expire();
+
+        assertTrue(charge.isDefusePending());
+    }
 }
