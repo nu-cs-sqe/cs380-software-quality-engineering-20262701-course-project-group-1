@@ -9,7 +9,7 @@ package domain;
  * package-private.
  */
 final class BombSquadCharge {
-
+    private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
     private boolean armed;
 
     /** Arms the charge for the current player's next draw. */
@@ -32,5 +32,8 @@ final class BombSquadCharge {
      * @throws IllegalStateException if a charge is already armed
      */
     void requireNotArmed() {
+        if (armed) {
+            throw new IllegalStateException(ALREADY_ARMED);
+        }
     }
 }

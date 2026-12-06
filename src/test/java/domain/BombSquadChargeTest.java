@@ -10,6 +10,12 @@ import org.junit.jupiter.api.Test;
 
 class BombSquadChargeTest {
 
+    private static BombSquadCharge armedCharge() {
+        BombSquadCharge charge = new BombSquadCharge();
+        charge.arm();
+        return charge;
+    }
+
     @Test
     void isArmed_newCharge_returnsFalse() {
         assertFalse(new BombSquadCharge().isArmed());
@@ -29,5 +35,14 @@ class BombSquadChargeTest {
         BombSquadCharge charge = new BombSquadCharge();
 
         assertDoesNotThrow(charge::requireNotArmed);
+    }
+
+    @Test
+    void requireNotArmed_armed_throwsAlreadyArmed() {
+        BombSquadCharge charge = armedCharge();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class, charge::requireNotArmed);
+        assertEquals("gameManager.bombSquad.alreadyArmed", ex.getMessage());
     }
 }
