@@ -20,4 +20,14 @@ class NopeStateTest {
 
         assertTrue(nope.isActive());
     }
+
+    @Test
+    void toggle_twice_isNotActive() {
+        NopeState nope = new NopeState();
+
+        nope.toggle();
+        nope.toggle();
+
+        assertFalse(nope.isActive());
+    }
 }

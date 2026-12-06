@@ -12,7 +12,7 @@ final class NopeState {
 
     /** Records one Nope being played. */
     void toggle() {
-        active = true;
+        active = !active;
     }
 
     /**
