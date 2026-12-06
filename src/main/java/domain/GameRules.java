@@ -24,6 +24,15 @@ public final class GameRules {
             CardType.BEARD_CAT,
             CardType.HAIRY_POTATO_CAT);
 
+    /** The cards that other players get a chance to Nope when they are played. */
+    static final List<CardType> NOPEABLE = List.of(
+            CardType.ATTACK,
+            CardType.SKIP,
+            CardType.SHUFFLE,
+            CardType.SEE_THE_FUTURE,
+            CardType.GAMBLE_CAT,
+            CardType.KITTY_LITTER);
+
     private GameRules() {
     }
 }

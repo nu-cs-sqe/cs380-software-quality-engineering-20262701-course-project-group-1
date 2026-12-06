@@ -57,6 +57,6 @@ public enum CardType {
      * @return true for the action cards that can be cancelled and for the regular cats
      */
     public boolean isNopeable() {
-        return true;
+        return GameRules.NOPEABLE.contains(this);
     }
 }

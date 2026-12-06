@@ -49,4 +49,11 @@ class CardTypeTest {
     void isNopeable_cancellableActionCard_returnsTrue(CardType type) {
         assertTrue(type.isNopeable());
     }
+
+    @ParameterizedTest
+    @EnumSource(names = {"DEFUSE", "EXPLODING_KITTEN", "NOPE", "BOMB_SQUAD_CAT",
+            "SPECIAL_CAT_1", "SPECIAL_CAT_2", "SPECIAL_CAT_3", "SPECIAL_CAT_4"})
+    void isNopeable_cardThatCannotBeNoped_returnsFalse(CardType type) {
+        assertFalse(type.isNopeable());
+    }
 }
