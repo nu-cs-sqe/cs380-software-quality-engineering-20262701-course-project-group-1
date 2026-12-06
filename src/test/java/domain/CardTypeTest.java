@@ -37,4 +37,9 @@ class CardTypeTest {
     void isRegularCat_actionCard_returnsFalse() {
         assertFalse(CardType.ATTACK.isRegularCat());
     }
+
+    @Test
+    void isRegularCat_elementalCat_returnsFalse() {
+        assertFalse(CardType.SPECIAL_CAT_1.isRegularCat());
+    }
 }
