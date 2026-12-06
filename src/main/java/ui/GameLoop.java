@@ -107,15 +107,8 @@ public class GameLoop {
 
     private boolean playTurn() {
         Player current = gameManager.getCurrentPlayer();
-        printer.printTurn(
-                current, gameManager.getTurnsRemaining(), gameManager.getDrawPileSize());
-        if (gameManager.isBombSquadArmed()) {
-            printer.printMessage("gameLoop.bombSquadArmed");
-        }
-        printer.printDiscardTop(gameManager.getDiscardPile());
         List<Card> hand = current.getHand();
-        printer.printHand(hand);
-        printer.printMessage("gameLoop.turnPrompt");
+        showTurn(current, hand);
         if (!in.hasNextLine()) {
             return false;
         }
@@ -123,35 +116,54 @@ public class GameLoop {
         if (line.equalsIgnoreCase(QUIT)) {
             return false;
         }
-        if (line.equalsIgnoreCase(DRAW)) {
-            String seatName = current.getName();
-            drawForCurrentPlayer();
-            pauseForHotseat(seatName);
-            return true;
-        }
-        int index;
-        try {
-            index = Integer.parseInt(line);
-        } catch (NumberFormatException ex) {
-            printer.printMessage("gameLoop.invalidInput");
-            return true;
-        }
-        if (index < 0 || index >= hand.size()) {
-            printer.printMessage("gameLoop.invalidCardIndex");
-            return true;
-        }
         String seatName = current.getName();
-        CardType type = hand.get(index).getTypeofCard();
-        if (type.isRegularCat()) {
-            playCats(type);
+        if (line.equalsIgnoreCase(DRAW)) {
+            drawForCurrentPlayer();
         } else {
-            if (type.isNopeable()) {
-                offerNopes();
-            }
-            playHandIndex(type);
+            playCardAt(line, hand);
         }
         pauseForHotseat(seatName);
         return true;
+    }
+
+    private void showTurn(Player current, List<Card> hand) {
+        printer.printTurn(
+                current, gameManager.getTurnsRemaining(), gameManager.getDrawPileSize());
+        if (gameManager.isBombSquadArmed()) {
+            printer.printMessage("gameLoop.bombSquadArmed");
+        }
+        printer.printDiscardTop(gameManager.getDiscardPile());
+        printer.printHand(hand);
+        printer.printMessage("gameLoop.turnPrompt");
+    }
+
+    private void playCardAt(String line, List<Card> hand) {
+        OptionalInt index = parseNumber(line);
+        if (index.isEmpty()) {
+            printer.printMessage("gameLoop.invalidInput");
+            return;
+        }
+        if (index.getAsInt() < 0 || index.getAsInt() >= hand.size()) {
+            printer.printMessage("gameLoop.invalidCardIndex");
+            return;
+        }
+        CardType type = hand.get(index.getAsInt()).getTypeofCard();
+        if (type.isRegularCat()) {
+            playCats(type);
+            return;
+        }
+        if (type.isNopeable()) {
+            offerNopes();
+        }
+        playHandIndex(type);
+    }
+
+    private static OptionalInt parseNumber(String line) {
+        try {
+            return OptionalInt.of(Integer.parseInt(line));
+        } catch (NumberFormatException ex) {
+            return OptionalInt.empty();
+        }
     }
 
     private void pauseForHotseat(String previousName) {
