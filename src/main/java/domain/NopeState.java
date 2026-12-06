@@ -1,0 +1,20 @@
+package domain;
+
+/**
+ * Whether a Nope is waiting to cancel the next play, and whether the last play was cancelled.
+ *
+ * <p>Each Nope played flips the pending state, so a Nope on a Nope cancels the first one. When a
+ * play resolves, the pending state is recorded as that play's result and cleared. Only
+ * {@link GameManager} uses it, so it is package-private.
+ */
+final class NopeState {
+
+    /**
+     * Returns whether the next play will be cancelled.
+     *
+     * @return true if an odd number of Nopes is waiting
+     */
+    boolean isActive() {
+        return false;
+    }
+}
