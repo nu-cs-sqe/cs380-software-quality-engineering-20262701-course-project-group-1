@@ -1,12 +1,11 @@
 package domain;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class CardTypeTest {
 
@@ -32,5 +31,10 @@ class CardTypeTest {
     @EnumSource(names = {"TACOCAT", "CATTERMELON", "BEARD_CAT", "HAIRY_POTATO_CAT"})
     void isRegularCat_regularCat_returnsTrue(CardType type) {
         assertTrue(type.isRegularCat());
+    }
+
+    @Test
+    void isRegularCat_actionCard_returnsFalse() {
+        assertFalse(CardType.ATTACK.isRegularCat());
     }
 }

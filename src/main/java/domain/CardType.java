@@ -48,6 +48,6 @@ public enum CardType {
      * @return true for Tacocat, Cattermelon, Beard Cat and Hairy Potato Cat
      */
     public boolean isRegularCat() {
-        return true;
+        return GameRules.REGULAR_CATS.contains(this);
     }
 }
