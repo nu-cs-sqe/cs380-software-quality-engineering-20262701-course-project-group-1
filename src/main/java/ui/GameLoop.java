@@ -15,6 +15,11 @@ import java.util.Scanner;
  */
 public class GameLoop {
 
+    private static final String QUIT = "q";
+    private static final String DRAW = "d";
+    private static final int PAIR = 2;
+    private static final int TRIPLE = 3;
+
     private final GameManager gameManager;
     private final TerminalPrinting printer;
     private final Scanner in;
@@ -98,10 +103,10 @@ public class GameLoop {
             return false;
         }
         String line = in.nextLine().trim();
-        if (line.equalsIgnoreCase("q")) {
+        if (line.equalsIgnoreCase(QUIT)) {
             return false;
         }
-        if (line.equalsIgnoreCase("d")) {
+        if (line.equalsIgnoreCase(DRAW)) {
             String seatName = current.getName();
             drawForCurrentPlayer();
             pauseForHotseat(seatName);
@@ -149,7 +154,7 @@ public class GameLoop {
     private void playCats(CardType cat) {
         printer.printMessage("gameLoop.catCountPrompt");
         String count = nextLineOrEmpty();
-        if (!count.equals("2") && !count.equals("3")) {
+        if (!count.equals(String.valueOf(PAIR)) && !count.equals(String.valueOf(TRIPLE))) {
             printer.printMessage("gameLoop.invalidInput");
             return;
         }
@@ -167,7 +172,7 @@ public class GameLoop {
         }
         Player target = named.get();
         Optional<CardType> wanted = Optional.empty();
-        if (needed == 3) {
+        if (needed == TRIPLE) {
             printer.printMessage("gameLoop.whichCard");
             wanted = cardTypeNamed(nextLineOrEmpty());
             if (wanted.isEmpty()) {
@@ -178,7 +183,7 @@ public class GameLoop {
         offerNopes();
         boolean noped = gameManager.isNoped();
         try {
-            Optional<Card> stolen = needed == 3
+            Optional<Card> stolen = needed == TRIPLE
                     ? gameManager.playCatTriple(cat, target, wanted.get())
                     : gameManager.playCatPair(cat, target);
             if (noped) {
