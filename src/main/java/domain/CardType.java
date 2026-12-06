@@ -50,4 +50,13 @@ public enum CardType {
     public boolean isRegularCat() {
         return GameRules.REGULAR_CATS.contains(this);
     }
+
+    /**
+     * Returns whether other players get a chance to Nope this card when it is played.
+     *
+     * @return true for the action cards that can be cancelled and for the regular cats
+     */
+    public boolean isNopeable() {
+        return true;
+    }
 }

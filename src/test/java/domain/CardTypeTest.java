@@ -42,4 +42,11 @@ class CardTypeTest {
     void isRegularCat_elementalCat_returnsFalse() {
         assertFalse(CardType.SPECIAL_CAT_1.isRegularCat());
     }
+
+    @ParameterizedTest
+    @EnumSource(names = {"ATTACK", "SKIP", "SHUFFLE", "SEE_THE_FUTURE", "GAMBLE_CAT",
+            "KITTY_LITTER"})
+    void isNopeable_cancellableActionCard_returnsTrue(CardType type) {
+        assertTrue(type.isNopeable());
+    }
 }
