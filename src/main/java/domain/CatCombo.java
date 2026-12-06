@@ -119,14 +119,4 @@ final class CatCombo {
         current.addCard(taken);
         return Optional.of(taken);
     }
-
-    private static int countOf(Player player, CardType type) {
-        int count = 0;
-        for (Card card : player.getHand()) {
-            if (card.getTypeofCard() == type) {
-                count++;
-            }
-        }
-        return count;
-    }
 }

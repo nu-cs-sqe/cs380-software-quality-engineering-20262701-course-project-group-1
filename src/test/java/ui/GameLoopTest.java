@@ -28,7 +28,7 @@ class GameLoopTest {
                 new PrintStream(out, true, StandardCharsets.UTF_8));
         Scanner scanner = new Scanner(
                 new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
-                StandardCharsets.UTF_8.name());
+                StandardCharsets.UTF_8);
         return new GameLoop(manager, printer, scanner);
     }
 
@@ -39,7 +39,7 @@ class GameLoopTest {
                 new Messages(Locale.SIMPLIFIED_CHINESE));
         Scanner scanner = new Scanner(
                 new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
-                StandardCharsets.UTF_8.name());
+                StandardCharsets.UTF_8);
         return new GameLoop(manager, printer, scanner);
     }
 
@@ -101,7 +101,7 @@ class GameLoopTest {
         loop.run();
 
         assertTrue(manager.getPlayers().isEmpty());
-        assertTrue(outputOf(out).length() > 0);
+        assertFalse(outputOf(out).isEmpty());
     }
 
     @Test
@@ -132,7 +132,7 @@ class GameLoopTest {
         loop.run();
 
         assertTrue(manager.getPlayers().isEmpty());
-        assertTrue(outputOf(out).length() > 0);
+        assertFalse(outputOf(out).isEmpty());
     }
 
     @Test
