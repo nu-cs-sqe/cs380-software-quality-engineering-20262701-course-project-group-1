@@ -4,6 +4,7 @@ import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import java.util.Scanner;
 
@@ -56,17 +57,25 @@ public class LanguageMenu {
         for (int i = 0; i < languages.size(); i++) {
             out.println((i + 1) + " = " + languages.get(i).get("language.name"));
         }
-        while (true) {
+        Optional<Messages> chosen = Optional.empty();
+        while (chosen.isEmpty()) {
             out.println(inAllLanguages("language.prompt") + ":");
             if (!in.hasNextLine()) {
                 return languages.get(0);
             }
-            int choice = toChoice(in.nextLine().trim());
-            if (choice >= 1 && choice <= languages.size()) {
-                return languages.get(choice - 1);
+            chosen = languageAt(toChoice(in.nextLine().trim()));
+            if (chosen.isEmpty()) {
+                out.println(inAllLanguages("language.invalid"));
             }
-            out.println(inAllLanguages("language.invalid"));
         }
+        return chosen.get();
+    }
+
+    private Optional<Messages> languageAt(int choice) {
+        if (choice < 1 || choice > languages.size()) {
+            return Optional.empty();
+        }
+        return Optional.of(languages.get(choice - 1));
     }
 
     private String inAllLanguages(String key) {

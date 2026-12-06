@@ -398,26 +398,28 @@ public class GameLoop {
     }
 
     private void resolveDefuse() {
-        while (true) {
-            int maxIndex = gameManager.getDrawPileSize();
-            printer.printMessage("gameLoop.reinsertPrompt", maxIndex);
+        boolean defused = false;
+        while (!defused) {
+            printer.printMessage("gameLoop.reinsertPrompt", gameManager.getDrawPileSize());
             if (!in.hasNextLine()) {
                 return;
             }
-            String line = in.nextLine().trim();
-            int index;
-            try {
-                index = Integer.parseInt(line);
-            } catch (NumberFormatException ex) {
-                printer.printMessage("gameLoop.invalidInput");
-                continue;
-            }
-            try {
-                gameManager.playDefuse(index);
-                return;
-            } catch (IllegalArgumentException | IllegalStateException ex) {
-                printer.printMessage(ex.getMessage());
-            }
+            defused = tryDefuseAt(in.nextLine().trim());
+        }
+    }
+
+    private boolean tryDefuseAt(String line) {
+        OptionalInt index = parseNumber(line);
+        if (index.isEmpty()) {
+            printer.printMessage("gameLoop.invalidInput");
+            return false;
+        }
+        try {
+            gameManager.playDefuse(index.getAsInt());
+            return true;
+        } catch (IllegalArgumentException | IllegalStateException ex) {
+            printer.printMessage(ex.getMessage());
+            return false;
         }
     }
 
