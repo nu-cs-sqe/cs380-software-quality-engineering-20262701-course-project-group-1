@@ -1,0 +1,21 @@
+package domain;
+
+/**
+ * The charge a Bomb Squad Cat arms. It protects the current player's next draw only.
+ *
+ * <p>An armed charge expires if the turn ends without that draw, or if the draw is not an
+ * Exploding Kitten. If it is one, the charge absorbs the Kitten and waits as a pending defuse
+ * until the player puts the Kitten back. Only {@link GameManager} uses it, so it is
+ * package-private.
+ */
+final class BombSquadCharge {
+
+    /**
+     * Returns whether a charge is armed.
+     *
+     * @return true if the next draw is protected
+     */
+    boolean isArmed() {
+        return false;
+    }
+}
