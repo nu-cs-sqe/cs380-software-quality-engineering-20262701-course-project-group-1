@@ -318,6 +318,36 @@ class GameLoopTest {
     }
 
     @Test
+    void run_indexEqualToHandSize_printsErrorAndTurnUnchanged() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        List<Card> handBefore = a.getHand();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, handBefore.size() + "\nq\n");
+
+        assertEquals(handBefore, a.getHand());
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertTrue(outputOf(out).contains("Invalid card index"));
+    }
+
+    @Test
+    void run_negativeIndex_printsErrorAndTurnUnchanged() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        List<Card> handBefore = a.getHand();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, "-1\nq\n");
+
+        assertEquals(handBefore, a.getHand());
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertTrue(outputOf(out).contains("Invalid card index"));
+    }
+
+    @Test
     void run_nonIntegerInput_printsErrorAndTurnUnchanged() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));

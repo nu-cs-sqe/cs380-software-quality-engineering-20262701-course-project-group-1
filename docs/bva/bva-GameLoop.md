@@ -75,4 +75,6 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC48 | Simplified Chinese; `"A"` plays Kitty Litter, `"B"` Nopes it | prints `"有人要 Nope 吗？"`, `"B 大喊一声：Nope！"`, `"猫砂 被 Nope 了，白打！"` | yes          |
 | TC49 | Simplified Chinese; `"A"` plays 3 Tacocats, targets `"B"`, names `拆弹` | prints `"要对哪位玩家下手？"`, `"顺到了：拆弹"`; `"A"` gains a Defuse | yes          |
 | TC50 | Simplified Chinese; Exploding Kitten on top, `"A"` has a Defuse, input `d` | prints `"爆炸猫！还好你有拆弹牌，把它偷偷塞回牌堆吧..."` | yes          |
-| TC51 | 2 players, "B" plays Gamble Cat (unlucky) and draws once, then plays a Tacocat pair at "A" before the second draw | prints "You must finish drawing first."; the game does not crash; both Tacocats stay in "B"'s hand; still "B"| no |
+| TC51 | 2 players, "B" plays Gamble Cat (unlucky) and draws once, then plays a Tacocat pair at "A" before the second draw | prints "You must finish drawing first."; the game does not crash; both Tacocats stay in "B"'s hand; still "B" | yes |
+| TC52 | 2 players, `"A"` enters a hand index equal to their hand size (one past the last card) | prints `"Invalid card index"`; hand unchanged; still `"A"`; no crash | yes |
+| TC53 | 2 players, `"A"` enters hand index `-1` (one below the first card) | prints `"Invalid card index"`; hand unchanged; still `"A"`; no crash | yes |
