@@ -156,7 +156,7 @@ public class GameLoop {
         if (type.isNopeable()) {
             offerNopes();
         }
-        playHandIndex(type);
+        playAction(type);
     }
 
     private static OptionalInt parseNumber(String line) {
@@ -317,54 +317,69 @@ public class GameLoop {
         printer.printMessage("gameLoop.noSuchPlayer");
     }
 
-    private void playHandIndex(CardType type) {
+    private void playAction(CardType type) {
         boolean noped = gameManager.isNoped();
         try {
-            switch (type) {
-                case ATTACK:
-                    gameManager.playAttack();
-                    break;
-                case SKIP:
-                    gameManager.playSkip();
-                    break;
-                case SHUFFLE:
-                    gameManager.playShuffle();
-                    break;
-                case KITTY_LITTER:
-                    gameManager.playKittyLitter();
-                    if (!noped) {
-                        printer.printMessage("gameLoop.kittyLitterMoved");
-                    }
-                    break;
-                case BOMB_SQUAD_CAT:
-                    gameManager.playBombSquadCat();
-                    printer.printMessage("gameLoop.bombSquadArmed");
-                    break;
-                case SEE_THE_FUTURE:
-                    List<Card> seen = gameManager.playSeeTheFuture();
-                    printer.printSeeTheFuture(seen);
-                    break;
-                case GAMBLE_CAT:
-                    boolean turnEnded = gameManager.playGambleCat();
-                    if (!noped) {
-                        printer.printGambleResult(turnEnded);
-                    }
-                    break;
-                case SPECIAL_CAT_1:
-                case SPECIAL_CAT_2:
-                case SPECIAL_CAT_3:
-                case SPECIAL_CAT_4:
-                    printer.printEliminated(gameManager.playSpecialCatSet());
-                    break;
-                default:
-                    printer.printMessage("gameLoop.cannotPlayNow");
-                    break;
-            }
+            playActionCard(type, noped);
             if (noped) {
                 printer.printMessage("gameLoop.cardNoped", type);
             }
         } catch (IllegalStateException ex) {
             printer.printMessage(ex.getMessage());
+        }
+    }
+
+    private void playActionCard(CardType type, boolean noped) {
+        switch (type) {
+            case ATTACK:
+                gameManager.playAttack();
+                break;
+            case SKIP:
+                gameManager.playSkip();
+                break;
+            case SHUFFLE:
+                gameManager.playShuffle();
+                break;
+            case KITTY_LITTER:
+                playKittyLitter(noped);
+                break;
+            case BOMB_SQUAD_CAT:
+                playBombSquadCat();
+                break;
+            case SEE_THE_FUTURE:
+                printer.printSeeTheFuture(gameManager.playSeeTheFuture());
+                break;
+            case GAMBLE_CAT:
+                playGambleCat(noped);
+                break;
+            case SPECIAL_CAT_1:
+            case SPECIAL_CAT_2:
+            case SPECIAL_CAT_3:
+            case SPECIAL_CAT_4:
+                printer.printEliminated(gameManager.playSpecialCatSet());
+                break;
+            default:
+                printer.printMessage("gameLoop.cannotPlayNow");
+                break;
+        }
+    }
+
+    private void playKittyLitter(boolean noped) {
+        gameManager.playKittyLitter();
+        if (!noped) {
+            printer.printMessage("gameLoop.kittyLitterMoved");
+        }
+    }
+
+    private void playBombSquadCat() {
+        gameManager.playBombSquadCat();
+        printer.printMessage("gameLoop.bombSquadArmed");
+    }
+
+    private void playGambleCat(boolean noped) {
+        boolean turnEnded = gameManager.playGambleCat();
+        if (!noped) {
+            printer.printGambleResult(turnEnded);
         }
     }
 
