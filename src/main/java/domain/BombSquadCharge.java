@@ -59,4 +59,9 @@ final class BombSquadCharge {
             defusePending = true;
         }
     }
+
+    /** Uses up the pending defuse once the Exploding Kitten is back in the draw pile. */
+    void usePendingDefuse() {
+        defusePending = false;
+    }
 }

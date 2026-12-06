@@ -16,6 +16,12 @@ class BombSquadChargeTest {
         return charge;
     }
 
+    private static BombSquadCharge pendingCharge() {
+        BombSquadCharge charge = armedCharge();
+        charge.absorbKitten();
+        return charge;
+    }
+
     @Test
     void isArmed_newCharge_returnsFalse() {
         assertFalse(new BombSquadCharge().isArmed());
@@ -83,6 +89,15 @@ class BombSquadChargeTest {
         BombSquadCharge charge = new BombSquadCharge();
 
         charge.absorbKitten();
+
+        assertFalse(charge.isDefusePending());
+    }
+
+    @Test
+    void usePendingDefuse_pending_noDefusePending() {
+        BombSquadCharge charge = pendingCharge();
+
+        charge.usePendingDefuse();
 
         assertFalse(charge.isDefusePending());
     }
