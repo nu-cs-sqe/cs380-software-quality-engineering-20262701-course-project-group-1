@@ -3153,4 +3153,22 @@ class GameManagerTest {
 
         assertTrue(manager.wasLastPlayNoped());
     }
+
+    @Test
+    void wasLastPlayNoped_nopeOnNope_isFalse() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.ATTACK));
+        a.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
+        manager.playNope(b);
+        manager.playNope(a);
+
+        manager.playAttack();
+
+        assertFalse(manager.wasLastPlayNoped());
+    }
+
 }
