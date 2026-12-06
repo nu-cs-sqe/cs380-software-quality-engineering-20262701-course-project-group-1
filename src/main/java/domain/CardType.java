@@ -7,6 +7,7 @@ package domain;
  * names here, so renaming one only means changing its string.
  */
 public enum CardType {
+
     DEFUSE,
     EXPLODING_KITTEN,
     SEE_THE_FUTURE,
@@ -39,5 +40,14 @@ public enum CardType {
     @Override
     public String toString() {
         return displayName;
+    }
+
+    /**
+     * Returns whether this is a regular cat, played as a pair or a triple.
+     *
+     * @return true for Tacocat, Cattermelon, Beard Cat and Hairy Potato Cat
+     */
+    public boolean isRegularCat() {
+        return true;
     }
 }
