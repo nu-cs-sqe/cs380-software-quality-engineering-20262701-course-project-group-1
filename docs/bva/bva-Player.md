@@ -83,6 +83,8 @@ Made with assistance from GenAI.
 
 ## Method 8: `public boolean hasCard(CardType type)`
 
+hasCard now returns countOf(type) > 0
+
 ##### All-combination or each-choice: each-choice
 
 | Test Case # | System under test | Expected output | Implemented? |
