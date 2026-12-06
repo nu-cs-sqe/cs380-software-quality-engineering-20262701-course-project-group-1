@@ -3,6 +3,7 @@ package ui;
 import domain.Card;
 import domain.CardType;
 import domain.GameManager;
+import domain.GameRules;
 import domain.Player;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,9 +14,6 @@ import java.util.Scanner;
  * Drives a hotseat terminal game using {@link GameManager} and {@link TerminalPrinting}.
  */
 public class GameLoop {
-
-    private static final int MIN_PLAYERS = 2;
-    private static final int MAX_PLAYERS = 4;
 
     private final GameManager gameManager;
     private final TerminalPrinting printer;
@@ -61,7 +59,7 @@ public class GameLoop {
         }
         int count = in.nextInt();
         in.nextLine();
-        if (count < MIN_PLAYERS || count > MAX_PLAYERS) {
+        if (count < GameRules.MIN_PLAYERS || count > GameRules.MAX_PLAYERS) {
             printer.printMessage("gameLoop.invalidPlayerCount");
             return false;
         }
@@ -88,7 +86,7 @@ public class GameLoop {
     private boolean playTurn() {
         Player current = gameManager.getCurrentPlayer();
         printer.printTurn(
-                current, gameManager.getTurnsRemaining(), gameManager.getDrawPile().size());
+                current, gameManager.getTurnsRemaining(), gameManager.getDrawPileSize());
         if (gameManager.isBombSquadArmed()) {
             printer.printMessage("gameLoop.bombSquadArmed");
         }
@@ -122,10 +120,10 @@ public class GameLoop {
         }
         String seatName = current.getName();
         CardType type = hand.get(index).getTypeofCard();
-        if (isRegularCat(type)) {
+        if (type.isRegularCat()) {
             playCats(type);
         } else {
-            if (isNopeable(type)) {
+            if (type.isNopeable()) {
                 offerNopes();
             }
             playHandIndex(type);
@@ -148,13 +146,6 @@ public class GameLoop {
         }
     }
 
-    private static boolean isRegularCat(CardType type) {
-        return type == CardType.TACOCAT
-                || type == CardType.CATTERMELON
-                || type == CardType.BEARD_CAT
-                || type == CardType.HAIRY_POTATO_CAT;
-    }
-
     private void playCats(CardType cat) {
         printer.printMessage("gameLoop.catCountPrompt");
         String count = nextLineOrEmpty();
@@ -163,7 +154,7 @@ public class GameLoop {
             return;
         }
         int needed = Integer.parseInt(count);
-        if (countInHand(gameManager.getCurrentPlayer(), cat) < needed) {
+        if (gameManager.getCurrentPlayer().countOf(cat) < needed) {
             printer.printMessage("gameLoop.catNeedMore", needed, cat);
             return;
         }
@@ -225,25 +216,6 @@ public class GameLoop {
             }
         }
         return Optional.empty();
-    }
-
-    private static int countInHand(Player player, CardType type) {
-        int count = 0;
-        for (Card card : player.getHand()) {
-            if (card.getTypeofCard() == type) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    private static boolean isNopeable(CardType type) {
-        return type == CardType.ATTACK
-                || type == CardType.SKIP
-                || type == CardType.SHUFFLE
-                || type == CardType.SEE_THE_FUTURE
-                || type == CardType.GAMBLE_CAT
-                || type == CardType.KITTY_LITTER;
     }
 
     private void offerNopes() {
@@ -351,7 +323,7 @@ public class GameLoop {
 
     private void resolveDefuse() {
         while (true) {
-            int maxIndex = gameManager.getDrawPile().size();
+            int maxIndex = gameManager.getDrawPileSize();
             printer.printMessage("gameLoop.reinsertPrompt", maxIndex);
             if (!in.hasNextLine()) {
                 return;
