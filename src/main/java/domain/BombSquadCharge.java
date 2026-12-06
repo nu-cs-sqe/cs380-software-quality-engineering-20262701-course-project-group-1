@@ -10,12 +10,19 @@ package domain;
  */
 final class BombSquadCharge {
 
+    private boolean armed;
+
+    /** Arms the charge for the current player's next draw. */
+    void arm() {
+        armed = true;
+    }
+
     /**
      * Returns whether a charge is armed.
      *
      * @return true if the next draw is protected
      */
     boolean isArmed() {
-        return false;
+        return armed;
     }
 }

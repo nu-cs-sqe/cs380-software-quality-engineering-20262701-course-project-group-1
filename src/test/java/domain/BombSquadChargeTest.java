@@ -14,4 +14,13 @@ class BombSquadChargeTest {
     void isArmed_newCharge_returnsFalse() {
         assertFalse(new BombSquadCharge().isArmed());
     }
+
+    @Test
+    void arm_newCharge_isArmed() {
+        BombSquadCharge charge = new BombSquadCharge();
+
+        charge.arm();
+
+        assertTrue(charge.isArmed());
+    }
 }
