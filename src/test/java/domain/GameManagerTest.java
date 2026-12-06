@@ -3171,4 +3171,20 @@ class GameManagerTest {
         assertFalse(manager.wasLastPlayNoped());
     }
 
+    @Test
+    void wasLastPlayNoped_nopedPlayThenCleanPlay_isFalse() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.SHUFFLE));
+        a.addCard(new Card(CardType.SHUFFLE));
+        b.addCard(new Card(CardType.NOPE));
+        manager.playNope(b);
+        manager.playShuffle();
+
+        manager.playShuffle();
+
+        assertFalse(manager.wasLastPlayNoped());
+    }
 }
