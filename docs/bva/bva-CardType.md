@@ -17,3 +17,23 @@
 | TC5 | `CardType.SEE_THE_FUTURE.toString()` (a card with no display name) | `"SEE_THE_FUTURE"` (the constant name, unchanged) | yes |
 | TC6 | `CardType.SKIP.toString()` | `"SKIP"` (the constant name) | yes |
 | TC7 | `CardType.BOMB_SQUAD_CAT.toString()` | `"BOMB_SQUAD_CAT"` (the constant name) | yes |
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC8 | `isRegularCat()` on each of `TACOCAT`, `CATTERMELON`, `BEARD_CAT`, `HAIRY_POTATO_CAT` | `true` | no |
+| TC9 | `CardType.ATTACK.isRegularCat()` (an action card) | `false` | no |
+| TC10 | `CardType.SPECIAL_CAT_1.isRegularCat()` (an Elemental cat: a cat, but not a regular one) | `false` | no |
+
+---
+
+## Method 3: `public boolean isNopeable()`
+
+Whether other players get a chance to Nope the card when it is played.
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC11 | `isNopeable()` on each of `ATTACK`, `SKIP`, `SHUFFLE`, `SEE_THE_FUTURE`, `GAMBLE_CAT`, `KITTY_LITTER` | `true` | no |
+| TC12 | `isNopeable()` on each of `DEFUSE`, `EXPLODING_KITTEN`, `NOPE`, `BOMB_SQUAD_CAT` and the four Elemental cats | `false` (Defuse and Exploding Kitten are never "played" this way; Nope answers a play; Bomb Squad Cat and the Elemental set cannot be Noped) | no |
+| TC13 | `isNopeable()` on each of the four regular cats | `true` (a pair or triple can be Noped) | no |
