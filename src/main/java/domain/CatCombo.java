@@ -55,10 +55,10 @@ final class CatCombo {
      *     eliminated
      */
     void requirePlayable(Player current, CardType cat, Size size, Player target) {
-        if (!GameRules.REGULAR_CATS.contains(cat)) {
+        if (!cat.isRegularCat()) {
             throw new IllegalArgumentException(NOT_A_CAT);
         }
-        if (countOf(current, cat) < size.cards) {
+        if (current.countOf(cat) < size.cards) {
             throw new IllegalStateException(size.notEnoughKey);
         }
         if (target == current) {
