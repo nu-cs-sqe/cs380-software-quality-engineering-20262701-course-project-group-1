@@ -9,13 +9,30 @@ package domain;
  * package-private.
  */
 final class BombSquadCharge {
+    private enum State {
+        NONE,
+        ARMED,
+        DEFUSE_PENDING
+    }
+
     private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
-    private boolean armed;
-    private boolean defusePending;
+
+    private State state = State.NONE;
+
+    /**
+     * Checks that no charge is armed yet.
+     *
+     * @throws IllegalStateException if a charge is already armed
+     */
+    void requireNotArmed() {
+        if (state == State.ARMED) {
+            throw new IllegalStateException(ALREADY_ARMED);
+        }
+    }
 
     /** Arms the charge for the current player's next draw. */
     void arm() {
-        armed = true;
+        state = State.ARMED;
     }
 
     /**
@@ -24,23 +41,21 @@ final class BombSquadCharge {
      * @return true if the next draw is protected
      */
     boolean isArmed() {
-        return armed;
-    }
-
-    /**
-     * Checks that no charge is armed yet.
-     *
-     * @throws IllegalStateException if a charge is already armed
-     */
-    void requireNotArmed() {
-        if (armed) {
-            throw new IllegalStateException(ALREADY_ARMED);
-        }
+        return state == State.ARMED;
     }
 
     /** Drops an armed charge that was not needed. A pending defuse is kept. */
     void expire() {
-        armed = false;
+        if (state == State.ARMED) {
+            state = State.NONE;
+        }
+    }
+
+    /** Turns an armed charge into a pending defuse when an Exploding Kitten is drawn. */
+    void absorbKitten() {
+        if (state == State.ARMED) {
+            state = State.DEFUSE_PENDING;
+        }
     }
 
     /**
@@ -49,19 +64,11 @@ final class BombSquadCharge {
      * @return true if a drawn Exploding Kitten can be put back without a Defuse card
      */
     boolean isDefusePending() {
-        return defusePending;
-    }
-
-    /** Turns an armed charge into a pending defuse when an Exploding Kitten is drawn. */
-    void absorbKitten() {
-        if (armed) {
-            armed = false;
-            defusePending = true;
-        }
+        return state == State.DEFUSE_PENDING;
     }
 
     /** Uses up the pending defuse once the Exploding Kitten is back in the draw pile. */
     void usePendingDefuse() {
-        defusePending = false;
+        state = State.NONE;
     }
 }

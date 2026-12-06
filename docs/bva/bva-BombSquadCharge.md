@@ -14,8 +14,8 @@ Made with assistance from GenAI.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC1 | new charge, `isArmed()` | `false` | no |
-| TC2 | new charge, `arm()`, then `isArmed()` | `true` | no |
+| TC1 | new charge, `isArmed()` | `false` | yes |
+| TC2 | new charge, `arm()`, then `isArmed()` | `true` | yes |
 
 ## Method 2: `void requireNotArmed()`
 
@@ -23,8 +23,8 @@ Made with assistance from GenAI.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC3 | new charge, `requireNotArmed()` | no exception | no |
-| TC4 | armed charge, `requireNotArmed()` | `IllegalStateException` "gameManager.bombSquad.alreadyArmed" | no |
+| TC3 | new charge, `requireNotArmed()` | no exception | yes |
+| TC4 | armed charge, `requireNotArmed()` | `IllegalStateException` "gameManager.bombSquad.alreadyArmed" | yes |
 
 ## Method 3: `void expire()`
 
@@ -32,8 +32,8 @@ Made with assistance from GenAI.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC5 | armed charge, `expire()` | `isArmed()` is `false` | no |
-| TC11 | defuse pending, `expire()` | `isDefusePending()` is still `true` (expiring only drops an armed charge) | no |
+| TC5 | armed charge, `expire()` | `isArmed()` is `false` | yes |
+| TC11 | defuse pending, `expire()` | `isDefusePending()` is still `true` (expiring only drops an armed charge) | yes |
 
 ## Method 4: `boolean isDefusePending()` and `void absorbKitten()`
 
@@ -41,10 +41,10 @@ Made with assistance from GenAI.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC6 | new charge, `isDefusePending()` | `false` | no |
-| TC7 | armed charge, `absorbKitten()` | `isDefusePending()` is `true` | no |
-| TC8 | armed charge, `absorbKitten()` | `isArmed()` is `false` (the charge is no longer waiting for a draw) | no |
-| TC9 | new charge (not armed), `absorbKitten()` | `isDefusePending()` is `false` (a player with a real Defuse drew the Kitten) | no |
+| TC6 | new charge, `isDefusePending()` | `false` | yes |
+| TC7 | armed charge, `absorbKitten()` | `isDefusePending()` is `true` | yes |
+| TC8 | armed charge, `absorbKitten()` | `isArmed()` is `false` (the charge is no longer waiting for a draw) | yes |
+| TC9 | new charge (not armed), `absorbKitten()` | `isDefusePending()` is `false` (a player with a real Defuse drew the Kitten) | yes |
 
 ## Method 5: `void usePendingDefuse()`
 
@@ -52,6 +52,6 @@ Made with assistance from GenAI.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC10 | defuse pending, `usePendingDefuse()` | `isDefusePending()` is `false` | no |
+| TC10 | defuse pending, `usePendingDefuse()` | `isDefusePending()` is `false` | yes |
 
 The boundaries are the three states and the moves between them: none → armed (`arm`), armed → none (`expire`), armed → defuse pending (`absorbKitten`), defuse pending → none (`usePendingDefuse`), plus the two calls that must not move the state (`absorbKitten` when not armed, `expire` when defuse pending).
