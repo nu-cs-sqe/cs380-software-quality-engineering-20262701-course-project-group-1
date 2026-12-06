@@ -20,9 +20,9 @@
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC8 | `isRegularCat()` on each of `TACOCAT`, `CATTERMELON`, `BEARD_CAT`, `HAIRY_POTATO_CAT` | `true` | no |
-| TC9 | `CardType.ATTACK.isRegularCat()` (an action card) | `false` | no |
-| TC10 | `CardType.SPECIAL_CAT_1.isRegularCat()` (an Elemental cat: a cat, but not a regular one) | `false` | no |
+| TC8 | `isRegularCat()` on each of `TACOCAT`, `CATTERMELON`, `BEARD_CAT`, `HAIRY_POTATO_CAT` | `true` | yes |
+| TC9 | `CardType.ATTACK.isRegularCat()` (an action card) | `false` | yes |
+| TC10 | `CardType.SPECIAL_CAT_1.isRegularCat()` (an Elemental cat: a cat, but not a regular one) | `false` | yes |
 
 ---
 
@@ -34,6 +34,6 @@ Whether other players get a chance to Nope the card when it is played.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC11 | `isNopeable()` on each of `ATTACK`, `SKIP`, `SHUFFLE`, `SEE_THE_FUTURE`, `GAMBLE_CAT`, `KITTY_LITTER` | `true` | no |
-| TC12 | `isNopeable()` on each of `DEFUSE`, `EXPLODING_KITTEN`, `NOPE`, `BOMB_SQUAD_CAT` and the four Elemental cats | `false` (Defuse and Exploding Kitten are never "played" this way; Nope answers a play; Bomb Squad Cat and the Elemental set cannot be Noped) | no |
-| TC13 | `isNopeable()` on each of the four regular cats | `true` (a pair or triple can be Noped) | no |
+| TC11 | `isNopeable()` on each of `ATTACK`, `SKIP`, `SHUFFLE`, `SEE_THE_FUTURE`, `GAMBLE_CAT`, `KITTY_LITTER` | `true` | yes |
+| TC12 | `isNopeable()` on each of `DEFUSE`, `EXPLODING_KITTEN`, `NOPE`, `BOMB_SQUAD_CAT` and the four Elemental cats | `false` (Defuse and Exploding Kitten are never "played" this way; Nope answers a play; Bomb Squad Cat and the Elemental set cannot be Noped) | yes |
+| TC13 | `isNopeable()` on each of the four regular cats | `true` (a pair or triple can be Noped) | yes |
