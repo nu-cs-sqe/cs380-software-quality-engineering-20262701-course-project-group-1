@@ -36,4 +36,9 @@ final class BombSquadCharge {
             throw new IllegalStateException(ALREADY_ARMED);
         }
     }
+
+    /** Drops an armed charge that was not needed. A pending defuse is kept. */
+    void expire() {
+        armed = false;
+    }
 }

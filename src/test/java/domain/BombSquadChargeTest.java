@@ -45,4 +45,13 @@ class BombSquadChargeTest {
                 IllegalStateException.class, charge::requireNotArmed);
         assertEquals("gameManager.bombSquad.alreadyArmed", ex.getMessage());
     }
+
+    @Test
+    void expire_armed_isNotArmed() {
+        BombSquadCharge charge = armedCharge();
+
+        charge.expire();
+
+        assertFalse(charge.isArmed());
+    }
 }
