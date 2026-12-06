@@ -473,7 +473,7 @@ Deck supply: **2 Bomb_Squad_Cat** cards in `startingCards()`, dealt like the oth
 | TC205 | 2 players, `"B"` plays Gamble Cat (unlucky), then arms Bomb Squad Cat before drawing, top card is Exploding Kitten, `drawCard()` | Exploding Kitten is in `"B"`'s hand; `"B"` is alive; current player is still `"B"`; `isBombSquadArmed()` is `false` | yes |
 | TC206 | 4 players, `Random` always `bound - 1` (`"D"` starts), `"D"` holds Bomb Squad Cat, `playBombSquadCat()` | current player is still `"D"`; turns remaining is `1`; `isBombSquadArmed()` is `true` | yes |
 | TC207 | 2 players, `"A"` arms Bomb Squad Cat, then `startNewGame(List.of("A", "B"))` again | `isBombSquadArmed()` is `false`; `getDiscardPile()` is empty (a charge does not carry into a new game) | yes |
-| TC215 | 2 players, `"A"` arms Bomb Squad Cat, draws an Exploding Kitten and `playDefuse(0)`; then `"B"` (holding the Defuse dealt to them) draws that Exploding Kitten and `playDefuse(0)` | `"B"` has no Defuse left and one Defuse is on the discard pile (the charge was used up by `"A"`'s defuse and does not stand in for `"B"`'s) | no |
+| TC215 | 2 players, `"A"` arms Bomb Squad Cat, draws an Exploding Kitten and `playDefuse(0)`; then `"B"` (holding the Defuse dealt to them) draws that Exploding Kitten and `playDefuse(0)` | `"B"` has no Defuse left and one Defuse is on the discard pile (the charge was used up by `"A"`'s defuse and does not stand in for `"B"`'s) | yes |
 
 ---
 
