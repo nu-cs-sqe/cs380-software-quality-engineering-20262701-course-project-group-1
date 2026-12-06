@@ -33,7 +33,7 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 | TC10 | English; text contains `''` (escaped apostrophe) | single `'` in output | yes          |
 | TC12 | Simplified Chinese; arg is `CardType.ATTACK`; `card.Attack` exists | card name replaced with the Chinese name | yes          |
 | TC13 | Simplified Chinese; arg is a `CardType` with no `card.` key | falls back to the card's `toString()` | yes          |
-| TC14 | English; arg is `CardType.SPECIAL_CAT_1`; no `card.` key | uses the display name `"Fire Cat"` | yes          |
+| TC14 | English; arg is `CardType.SPECIAL_CAT_1`; no `card.` key | uses the constant name `"SPECIAL_CAT_1"` (display names now live only in `messages.properties`) | yes          |
 
 ---
 

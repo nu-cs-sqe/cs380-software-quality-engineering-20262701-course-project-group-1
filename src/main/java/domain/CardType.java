@@ -3,8 +3,8 @@ package domain;
 /**
  * The kinds of cards that can appear in the game.
  *
- * <p>{@link #toString()} is the name shown to players. The four special cats have their display
- * names here, so renaming one only means changing its string.
+ * <p>The names shown to players live in {@code messages.properties} (and its translations)
+ * under {@code card.<CONSTANT_NAME>}, so renaming a card only means changing that file.
  */
 public enum CardType {
 
@@ -22,25 +22,10 @@ public enum CardType {
     CATTERMELON,
     BEARD_CAT,
     HAIRY_POTATO_CAT,
-    SPECIAL_CAT_1("Fire Cat"),
-    SPECIAL_CAT_2("Water Cat"),
-    SPECIAL_CAT_3("Earth Cat"),
-    SPECIAL_CAT_4("Air Cat");
-
-    private final String displayName;
-
-    CardType() {
-        this.displayName = name();
-    }
-
-    CardType(String displayName) {
-        this.displayName = displayName;
-    }
-
-    @Override
-    public String toString() {
-        return displayName;
-    }
+    SPECIAL_CAT_1,
+    SPECIAL_CAT_2,
+    SPECIAL_CAT_3,
+    SPECIAL_CAT_4;
 
     /**
      * Returns whether this is a regular cat, played as a pair or a triple.

@@ -133,10 +133,10 @@ class MessagesTest {
     }
 
     @Test
-    void get_englishSpecialCatWithoutName_usesDisplayName() {
+    void get_englishSpecialCatWithoutName_usesConstantName() {
         Messages messages = new Messages("testmessages", Locale.ENGLISH);
 
-        assertEquals("Drew: Fire Cat", messages.get("drew", CardType.SPECIAL_CAT_1));
+        assertEquals("Drew: SPECIAL_CAT_1", messages.get("drew", CardType.SPECIAL_CAT_1));
     }
 
     @Test
