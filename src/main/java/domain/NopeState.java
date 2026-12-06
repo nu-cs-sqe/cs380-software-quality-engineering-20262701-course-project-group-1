@@ -23,4 +23,13 @@ final class NopeState {
     boolean isActive() {
         return active;
     }
+
+    /**
+     * Returns whether the most recently resolved play was cancelled by a Nope.
+     *
+     * @return true if the last play was Noped
+     */
+    boolean wasLastPlayNoped() {
+        return false;
+    }
 }

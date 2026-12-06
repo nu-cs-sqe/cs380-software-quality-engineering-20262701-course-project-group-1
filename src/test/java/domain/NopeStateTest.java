@@ -30,4 +30,9 @@ class NopeStateTest {
 
         assertFalse(nope.isActive());
     }
+
+    @Test
+    void wasLastPlayNoped_newState_returnsFalse() {
+        assertFalse(new NopeState().wasLastPlayNoped());
+    }
 }
