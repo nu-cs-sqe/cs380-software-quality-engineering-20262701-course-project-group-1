@@ -54,4 +54,9 @@ class BombSquadChargeTest {
 
         assertFalse(charge.isArmed());
     }
+
+    @Test
+    void isDefusePending_newCharge_returnsFalse() {
+        assertFalse(new BombSquadCharge().isDefusePending());
+    }
 }

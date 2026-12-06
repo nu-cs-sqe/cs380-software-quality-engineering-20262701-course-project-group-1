@@ -41,4 +41,13 @@ final class BombSquadCharge {
     void expire() {
         armed = false;
     }
+
+    /**
+     * Returns whether the charge is standing in for a Defuse card.
+     *
+     * @return true if a drawn Exploding Kitten can be put back without a Defuse card
+     */
+    boolean isDefusePending() {
+        return false;
+    }
 }
