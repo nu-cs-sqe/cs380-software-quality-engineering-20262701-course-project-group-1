@@ -3112,4 +3112,22 @@ class GameManagerTest {
 
         assertFalse(manager.isBombSquadArmed());
     }
+
+    @Test
+    void playDefuse_afterBombSquadDefuse_nextDefuseUsesCard() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        manager.playBombSquadCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
+        manager.drawCard();
+        manager.playDefuse(0);
+        Player b = manager.getCurrentPlayer();
+        manager.drawCard();
+
+        manager.playDefuse(0);
+
+        assertEquals(0, countType(b.getHand(), CardType.DEFUSE));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.DEFUSE));
+    }
 }
