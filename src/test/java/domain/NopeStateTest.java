@@ -54,4 +54,14 @@ class NopeStateTest {
 
         assertFalse(nope.wasLastPlayNoped());
     }
+
+    @Test
+    void resolvePlay_afterOneNope_clearsPendingNope() {
+        NopeState nope = new NopeState();
+        nope.toggle();
+
+        nope.resolvePlay();
+
+        assertFalse(nope.isActive());
+    }
 }
