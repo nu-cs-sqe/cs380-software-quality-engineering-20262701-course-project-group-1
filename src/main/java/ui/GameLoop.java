@@ -236,16 +236,15 @@ public class GameLoop {
 
     private void resolveCatPlay(CardType cat, Supplier<Optional<Card>> play) {
         offerNopes();
-        boolean noped = gameManager.isNoped();
         try {
-            reportSteal(cat, noped, play.get());
+            reportSteal(cat, play.get());
         } catch (IllegalStateException ex) {
             printer.printMessage(ex.getMessage());
         }
     }
 
-    private void reportSteal(CardType cat, boolean noped, Optional<Card> stolen) {
-        if (noped) {
+    private void reportSteal(CardType cat, Optional<Card> stolen) {
+        if (gameManager.wasLastPlayNoped()) {
             printer.printMessage("gameLoop.cardNoped", cat);
         } else if (stolen.isPresent()) {
             printer.printMessage("gameLoop.stole", stolen.get().getTypeofCard());
@@ -318,10 +317,9 @@ public class GameLoop {
     }
 
     private void playAction(CardType type) {
-        boolean noped = gameManager.isNoped();
         try {
-            playActionCard(type, noped);
-            if (noped) {
+            playActionCard(type);
+            if (type.isNopeable() && gameManager.wasLastPlayNoped()) {
                 printer.printMessage("gameLoop.cardNoped", type);
             }
         } catch (IllegalStateException ex) {
@@ -329,7 +327,7 @@ public class GameLoop {
         }
     }
 
-    private void playActionCard(CardType type, boolean noped) {
+    private void playActionCard(CardType type) {
         switch (type) {
             case ATTACK:
                 gameManager.playAttack();
@@ -341,7 +339,7 @@ public class GameLoop {
                 gameManager.playShuffle();
                 break;
             case KITTY_LITTER:
-                playKittyLitter(noped);
+                playKittyLitter();
                 break;
             case BOMB_SQUAD_CAT:
                 playBombSquadCat();
@@ -350,7 +348,7 @@ public class GameLoop {
                 printer.printSeeTheFuture(gameManager.playSeeTheFuture());
                 break;
             case GAMBLE_CAT:
-                playGambleCat(noped);
+                playGambleCat();
                 break;
             case SPECIAL_CAT_1:
             case SPECIAL_CAT_2:
@@ -364,9 +362,9 @@ public class GameLoop {
         }
     }
 
-    private void playKittyLitter(boolean noped) {
+    private void playKittyLitter() {
         gameManager.playKittyLitter();
-        if (!noped) {
+        if (!gameManager.wasLastPlayNoped()) {
             printer.printMessage("gameLoop.kittyLitterMoved");
         }
     }
@@ -376,9 +374,9 @@ public class GameLoop {
         printer.printMessage("gameLoop.bombSquadArmed");
     }
 
-    private void playGambleCat(boolean noped) {
+    private void playGambleCat() {
         boolean turnEnded = gameManager.playGambleCat();
-        if (!noped) {
+        if (!gameManager.wasLastPlayNoped()) {
             printer.printGambleResult(turnEnded);
         }
     }
