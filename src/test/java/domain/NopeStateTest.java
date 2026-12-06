@@ -11,4 +11,13 @@ class NopeStateTest {
     void isActive_newState_returnsFalse() {
         assertFalse(new NopeState().isActive());
     }
+
+    @Test
+    void toggle_once_isActive() {
+        NopeState nope = new NopeState();
+
+        nope.toggle();
+
+        assertTrue(nope.isActive());
+    }
 }

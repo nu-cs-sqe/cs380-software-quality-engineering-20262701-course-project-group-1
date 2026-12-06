@@ -8,6 +8,12 @@ package domain;
  * {@link GameManager} uses it, so it is package-private.
  */
 final class NopeState {
+    private boolean active;
+
+    /** Records one Nope being played. */
+    void toggle() {
+        active = true;
+    }
 
     /**
      * Returns whether the next play will be cancelled.
@@ -15,6 +21,6 @@ final class NopeState {
      * @return true if an odd number of Nopes is waiting
      */
     boolean isActive() {
-        return false;
+        return active;
     }
 }
