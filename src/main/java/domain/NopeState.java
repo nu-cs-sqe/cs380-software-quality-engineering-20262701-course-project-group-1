@@ -36,6 +36,6 @@ final class NopeState {
 
     /** Resolves a play: records whether it was cancelled, and clears the pending Nopes. */
     void resolvePlay() {
-        lastPlayNoped = true;
+        lastPlayNoped = active;
     }
 }
