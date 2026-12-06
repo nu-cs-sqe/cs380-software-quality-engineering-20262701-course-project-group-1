@@ -36,6 +36,8 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC9 | current player chooses Draw                                                                                             | `drawCard`; if non-EK, turn ends per domain rules | yes          |
 | TC10 | draw Exploding Kitten with Defuse in hand, then valid reinsert index `0`                                                | `playDefuse(0)`; kitten on top of draw pile | yes          |
 | TC11 | draw Exploding Kitten with Defuse, reinsert at bottom (index = draw pile size)                                          | kitten at bottom; turn ends per domain | yes          |
+| TC54 | draw Exploding Kitten with Defuse, input `x` (not a number), then `0` | prints `"Invalid input"`; asks for the position again; Kitten on top; turn passes to `"B"` | yes |
+| TC55 | draw Exploding Kitten with Defuse, input one past the bottom (draw pile size after the draw + 1), then `0` | prints `"That position is not in the draw pile."`; asks again; Kitten on top; turn passes to `"B"` | yes |
 | TC12 | draw Exploding Kitten with no Defuse                                                                                    | player eliminated printed; turn advances to next living; if one left, winner printed | yes          |
 | TC13 | play Defuse from hand menu while no kitten pending                                                                      | illegal; error message printed; hand unchanged | yes          |
 | TC14 | play index out of range / non-integer                                                                                   | error message; hand and turn unchanged | yes          |

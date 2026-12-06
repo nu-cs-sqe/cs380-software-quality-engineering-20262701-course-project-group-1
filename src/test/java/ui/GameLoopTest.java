@@ -232,6 +232,41 @@ class GameLoopTest {
     }
 
     @Test
+    void run_drawExplodingKitten_nonNumberThenTop_asksAgainAndReinserts() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
+        GameManagerFixtures.putOnTop(manager, kitten);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, "d\nx\n0\n\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Invalid input"));
+        assertEquals(2, occurrences(printed, "Enter reinsert index"));
+        assertSame(kitten, manager.getDrawPile().get(0));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+    }
+
+    @Test
+    void run_drawExplodingKitten_positionPastBottomThenTop_asksAgainAndReinserts() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
+        GameManagerFixtures.putOnTop(manager, kitten);
+        int pastBottom = manager.getDrawPile().size();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, "d\n" + pastBottom + "\n0\n\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("That position is not in the draw pile."));
+        assertEquals(2, occurrences(printed, "Enter reinsert index"));
+        assertSame(kitten, manager.getDrawPile().get(0));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+    }
+
+    @Test
     void run_drawExplodingKitten_withoutDefuse_eliminatesAndEndsGame() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
