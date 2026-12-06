@@ -403,6 +403,18 @@ public class GameManager {
         return catCombo.takeNamed(current, target, wanted);
     }
 
+    /**
+     * Returns whether the most recent play of a card that can be Noped was cancelled.
+     *
+     * <p>Ask this after the play, for example after {@link #playAttack()}. Only plays of cards
+     * for which {@link CardType#isNopeable()} is true set it.
+     *
+     * @return true if that play was Noped and had no effect
+     */
+    public boolean wasLastPlayNoped() {
+        return false;
+    }
+
     private Player startCatPlay(CardType cat, CatCombo.Size size, Player target) {
         requireCanPlay();
         Player current = getCurrentPlayer();

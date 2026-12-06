@@ -3130,4 +3130,12 @@ class GameManagerTest {
         assertEquals(0, countType(b.getHand(), CardType.DEFUSE));
         assertEquals(1, countType(manager.getDiscardPile(), CardType.DEFUSE));
     }
+
+    @Test
+    void wasLastPlayNoped_afterStartNewGame_isFalse() {
+        GameManager manager = new GameManager();
+        manager.startNewGame(List.of("A", "B"));
+
+        assertFalse(manager.wasLastPlayNoped());
+    }
 }

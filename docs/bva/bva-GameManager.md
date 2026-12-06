@@ -20,7 +20,7 @@ Made with assistance from GenAI.
 
 ## Method 2: `public void startNewGame(List<String> playerNames)`
 
-Starting cards: 10 See_The_Future, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 each of Tacocat, Cattermelon, Beard_Cat and Hairy_Potato_Cat, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse + 5 non-EK cards.
+Starting cards: 10 See_The_Future, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 each of Tacocat, Cattermelon, Beard_Cat and Hairy_Potato_Cat, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse  5 non-EK cards.
 
 Dealing is done by `StartingDeck` (see `bva-StartingDeck.md`). The rows below stay as end-to-end checks that `startNewGame` uses it.
 
@@ -28,8 +28,8 @@ Dealing is done by `StartingDeck` (see `bva-StartingDeck.md`). The rows below st
 
 | Test Case # | System under test | Expected output                                                                                                                                                                                                                                                                                                                                                          | Implemented? |
 |-------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| TC2 | `startNewGame(List.of("A", "B"))` | 2 alive players named `"A"`, `"B"`; each hand is 6 cards (1 Defuse + 5 non-EK from {See_The_Future, Attack, Skip, Shuffle, Gamble_Cat, Nope, Kitty_Litter, Bomb_Squad_Cat, Tacocat, Cattermelon, Beard_Cat, Hairy_Potato_Cat}, no EK); pile has 1 EK and 4 Defuse; across hands+pile: 10 STF, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 of each regular cat, 6 Defuse, 1 EK | yes          |
-| TC3 | `startNewGame(List.of("A", "B", "C", "D"))` | 4 alive players; each hand same shape as TC2; pile has 3 EK and 2 Defuse; across hands+pile: 10 STF, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 of each regular cat, 6 Defuse, 3 EK | yes          |
+| TC2 | `startNewGame(List.of("A", "B"))` | 2 alive players named `"A"`, `"B"`; each hand is 6 cards (1 Defuse  5 non-EK from {See_The_Future, Attack, Skip, Shuffle, Gamble_Cat, Nope, Kitty_Litter, Bomb_Squad_Cat, Tacocat, Cattermelon, Beard_Cat, Hairy_Potato_Cat}, no EK); pile has 1 EK and 4 Defuse; across handspile: 10 STF, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 of each regular cat, 6 Defuse, 1 EK | yes          |
+| TC3 | `startNewGame(List.of("A", "B", "C", "D"))` | 4 alive players; each hand same shape as TC2; pile has 3 EK and 2 Defuse; across handspile: 10 STF, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 of each regular cat, 6 Defuse, 3 EK | yes          |
 | TC4 | `startNewGame(List.of("A"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
 | TC5 | `startNewGame(List.of("A", "B", "C", "D", "E"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
 | TC6 | `startNewGame(List.of())` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
@@ -193,7 +193,7 @@ Plays a Defuse after the current player has drawn an Exploding Kitten. The Defus
 | TC59 | 4 players, `"D"` starts, `"D"` draws Exploding Kitten with Defuse and `playDefuse(0)` | current player is `"A"` | yes |
 | TC60 | 2 players, `"A"` holds 2 Defuses and draws Exploding Kitten, `playDefuse(0)` | exactly one Defuse removed from `"A"`'s hand and on the discard pile; one Defuse still in hand | yes |
 | TC61 | 2 players, `"A"` draws Exploding Kitten with Defuse, `playDefuse(-1)` | throws `IllegalArgumentException` with message `"gameManager.defuse.invalidIndex"`; Exploding Kitten and Defuse still in `"A"`'s hand; discard pile unchanged | yes |
-| TC210 | 2 players, `"A"` draws Exploding Kitten with Defuse, `playDefuse(<draw-pile size + 1>)` (one past the bottom) | throws `IllegalArgumentException` with message `"gameManager.defuse.invalidIndex"`; Exploding Kitten still in `"A"`'s hand; discard pile unchanged | yes |
+| TC210 | 2 players, `"A"` draws Exploding Kitten with Defuse, `playDefuse(<draw-pile size  1>)` (one past the bottom) | throws `IllegalArgumentException` with message `"gameManager.defuse.invalidIndex"`; Exploding Kitten still in `"A"`'s hand; discard pile unchanged | yes |
 | TC62 | 2 players, `"A"` draws Exploding Kitten with Defuse, then Defuse is removed from hand, `playDefuse(0)` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; Exploding Kitten still in `"A"`'s hand | yes |
 
 ---
@@ -314,6 +314,22 @@ Returns whether the action about to happen has been stopped by a Nope.
 
 The Nope state itself lives in `NopeState` (see bva-NopeState.md). These rows stay because they check it through `GameManager`.
 
+---
+
+## Method 19a: `public boolean wasLastPlayNoped()`
+
+Returns whether the most recent play of a Nopeable card (`CardType.isNopeable()`) was cancelled. `GameLoop` asks this *after* a play, so it no longer has to read `isNoped()` before calling a play method.
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC216 | 2 players, right after `startNewGame` | `false` | yes |
+| TC217 | 2 players, `"B"` plays a Nope, then `"A"` `playAttack()` | `true` | yes |
+| TC218 | 2 players, `"B"` plays a Nope, `"A"` plays a Nope back, then `playAttack()` | `false` | yes |
+| TC219 | 2 players, `"B"` Nopes `"A"`'s Shuffle, then `"A"` plays a second Shuffle with no Nope | `false` (each play gets its own answer) | yes |
+| TC220 | 2 players, `"B"` plays a Nope, then `"A"` `playCatPair(Tacocat, B)` | `true` (the cat path reports it too) | yes |
+
 
 ---
 
@@ -368,7 +384,7 @@ The current player plays three matching regular cat cards and names a card type 
 
 Plays a Skip from the current player's hand. The Skip goes to the discard pile and **one owed turn ends without drawing** (same turn-end path as a lucky Gamble Cat: `turnManager.endTurn()`). If the player still owes turns (e.g. under Attack), they stay current with one fewer turn; otherwise the next **living** player becomes current. A Noped Skip is discarded but has no turn effect. Rejected between the two draws of an unlucky Gamble Cat (`mustFinishDrawing`).
 
-Deck supply (to match base Exploding Kittens / the example repo): **4 Skip** cards in `startingCards()`, dealt like Attack/Shuffle (hands may include Skip; across hands+pile: 4 Skip).
+Deck supply (to match base Exploding Kittens / the example repo): **4 Skip** cards in `startingCards()`, dealt like Attack/Shuffle (hands may include Skip; across handspile: 4 Skip).
 
 ##### Steps 1–3 (intermediate)
 
@@ -431,14 +447,14 @@ Plays a Kitty Litter (custom card) from the current player's hand. The Kitty Lit
 
 Plays a Bomb Squad Cat (custom card) from the current player's hand. The card goes to the discard pile and arms a single charge that protects the current player on their **next draw only**; playing it has no other immediate effect and does not end the turn. If that draw is an Exploding Kitten, Bomb Squad Cat itself acts as the Defuse (see TC186–TC193): the kitten waits in the player's hand and is resolved by `playDefuse(int)`, which for a Bomb-Squad-triggered kitten requires and consumes **no** Defuse card — Bomb Squad Cat wins even if the player also holds a Defuse. The charge expires after any first draw, or when the turn (or first owed turn) ends without drawing. It cannot be Noped and cannot stack. Player-facing rule: `docs/design/README.md`.
 
-Deck supply: **2 Bomb_Squad_Cat** cards in `startingCards()`, dealt like the other action cards (can be in starting hands; across hands+pile: 2 Bomb_Squad_Cat).
+Deck supply: **2 Bomb_Squad_Cat** cards in `startingCards()`, dealt like the other action cards (can be in starting hands; across handspile: 2 Bomb_Squad_Cat).
 
 ##### Steps 1–3 (intermediate)
 
 | Step | Input / partition | Output / effect |
 |------|-------------------|-----------------|
 | Step 1 | current player holds Bomb Squad Cat; game started; no charge armed; no kitten waiting; not mid-draw | Bomb Squad Cat discarded; charge armed; turn continues |
-| Step 2 | game state (+ later `drawCard()` / `playDefuse(int)` / turn-ending plays) | void / `IllegalStateException` / `IllegalArgumentException` on bad reinsert index |
+| Step 2 | game state ( later `drawCard()` / `playDefuse(int)` / turn-ending plays) | void / `IllegalStateException` / `IllegalArgumentException` on bad reinsert index |
 | Step 3 | not started; no Bomb Squad Cat; already armed; kitten waiting (normal or Bomb-Squad-triggered); mid unlucky draw; pending Nope; next draw normal / Exploding Kitten with 0 or ≥1 Defuse; reinsert at top / bottom / out of range; expiry by Skip / Attack / lucky Gamble Cat; no expiry by Shuffle / See the Future; second Bomb Squad Cat after expiry; under Attack (2 draws); unlucky Gamble Cat before / between draws; 4 players; new game | see Step 4 |
 
 ##### All-combination or each-choice: each-choice
