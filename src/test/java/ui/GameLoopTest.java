@@ -1007,4 +1007,28 @@ class GameLoopTest {
 
         assertTrue(outputOf(out).contains("爆炸猫！还好你有拆弹牌，把它偷偷塞回牌堆吧"));
     }
+
+    @Test
+    void run_playCatPairBetweenUnluckyDraws_rejectedAndCatsKept() {
+        GameManager manager = GameManagerFixtures.alwaysLastPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        setUpCats(manager, 0);
+        ensureInHand(b, CardType.GAMBLE_CAT);
+        int gambleIndex = indexOfType(b, CardType.GAMBLE_CAT);
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.SEE_THE_FUTURE));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        runTurnsWithInput(manager, out, gambleIndex + "\nd\n");
+        b.addCard(new Card(CardType.TACOCAT));
+        b.addCard(new Card(CardType.TACOCAT));
+        int catIndex = indexOfType(b, CardType.TACOCAT);
+
+        runTurnsWithInput(manager, out, catIndex + "\n2\nA\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Steal from which player?"));
+        assertTrue(printed.contains("You must finish drawing first."));
+        assertEquals(2, b.countOf(CardType.TACOCAT));
+        assertSame(b, manager.getCurrentPlayer());
+    }
 }

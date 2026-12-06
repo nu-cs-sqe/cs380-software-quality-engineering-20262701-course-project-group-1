@@ -186,15 +186,19 @@ public class GameLoop {
         }
         offerNopes();
         boolean noped = gameManager.isNoped();
-        Optional<Card> stolen = needed == 3
-                ? gameManager.playCatTriple(cat, target, wanted.get())
-                : gameManager.playCatPair(cat, target);
-        if (noped) {
-            printer.printMessage("gameLoop.cardNoped", cat);
-        } else if (stolen.isPresent()) {
-            printer.printMessage("gameLoop.stole", stolen.get().getTypeofCard());
-        } else {
-            printer.printMessage("gameLoop.nothingToSteal");
+        try {
+            Optional<Card> stolen = needed == 3
+                    ? gameManager.playCatTriple(cat, target, wanted.get())
+                    : gameManager.playCatPair(cat, target);
+            if (noped) {
+                printer.printMessage("gameLoop.cardNoped", cat);
+            } else if (stolen.isPresent()) {
+                printer.printMessage("gameLoop.stole", stolen.get().getTypeofCard());
+            } else {
+                printer.printMessage("gameLoop.nothingToSteal");
+            }
+        } catch (IllegalStateException ex) {
+            printer.printMessage(ex.getMessage());
         }
     }
 
