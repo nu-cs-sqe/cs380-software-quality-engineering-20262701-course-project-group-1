@@ -412,7 +412,7 @@ public class GameManager {
      * @return true if that play was Noped and had no effect
      */
     public boolean wasLastPlayNoped() {
-        return false;
+        return nope.wasLastPlayNoped();
     }
 
     private Player startCatPlay(CardType cat, CatCombo.Size size, Player target) {
