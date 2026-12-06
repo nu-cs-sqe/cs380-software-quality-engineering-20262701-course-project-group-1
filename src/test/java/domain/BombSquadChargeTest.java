@@ -59,4 +59,13 @@ class BombSquadChargeTest {
     void isDefusePending_newCharge_returnsFalse() {
         assertFalse(new BombSquadCharge().isDefusePending());
     }
+
+    @Test
+    void absorbKitten_armed_defuseIsPending() {
+        BombSquadCharge charge = armedCharge();
+
+        charge.absorbKitten();
+
+        assertTrue(charge.isDefusePending());
+    }
 }

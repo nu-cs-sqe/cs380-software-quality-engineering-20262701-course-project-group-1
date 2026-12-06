@@ -11,6 +11,7 @@ package domain;
 final class BombSquadCharge {
     private static final String ALREADY_ARMED = "gameManager.bombSquad.alreadyArmed";
     private boolean armed;
+    private boolean defusePending;
 
     /** Arms the charge for the current player's next draw. */
     void arm() {
@@ -48,6 +49,11 @@ final class BombSquadCharge {
      * @return true if a drawn Exploding Kitten can be put back without a Defuse card
      */
     boolean isDefusePending() {
-        return false;
+        return defusePending;
+    }
+
+    /** Turns an armed charge into a pending defuse when an Exploding Kitten is drawn. */
+    void absorbKitten() {
+        defusePending = true;
     }
 }
