@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Scanner;
+import java.util.function.Supplier;
 
 /**
  * Drives a hotseat terminal game using {@link GameManager} and {@link TerminalPrinting}.
@@ -181,49 +182,75 @@ public class GameLoop {
     }
 
     private void playCats(CardType cat) {
+        OptionalInt count = readCatCount(cat);
+        if (count.isEmpty()) {
+            return;
+        }
+        Optional<Player> target = readTarget();
+        if (target.isEmpty()) {
+            return;
+        }
+        if (count.getAsInt() == PAIR) {
+            resolveCatPlay(cat, () -> gameManager.playCatPair(cat, target.get()));
+            return;
+        }
+        Optional<CardType> wanted = readWantedCard();
+        wanted.ifPresent(card -> resolveCatPlay(
+                cat, () -> gameManager.playCatTriple(cat, target.get(), card)));
+    }
+
+    private OptionalInt readCatCount(CardType cat) {
         printer.printMessage("gameLoop.catCountPrompt");
         String count = nextLineOrEmpty();
         if (!count.equals(String.valueOf(PAIR)) && !count.equals(String.valueOf(TRIPLE))) {
             printer.printMessage("gameLoop.invalidInput");
-            return;
+            return OptionalInt.empty();
         }
         int needed = Integer.parseInt(count);
         if (gameManager.getCurrentPlayer().countOf(cat) < needed) {
             printer.printMessage("gameLoop.catNeedMore", needed, cat);
-            return;
+            return OptionalInt.empty();
         }
+        return OptionalInt.of(needed);
+    }
+
+    private Optional<Player> readTarget() {
         printer.printMessage("gameLoop.stealFromWhom");
         Optional<Player> named = playerNamed(nextLineOrEmpty());
         if (named.isEmpty() || named.get() == gameManager.getCurrentPlayer()
                 || !named.get().isAlive()) {
             printer.printMessage("gameLoop.pickAnotherPlayer");
-            return;
+            return Optional.empty();
         }
-        Player target = named.get();
-        Optional<CardType> wanted = Optional.empty();
-        if (needed == TRIPLE) {
-            printer.printMessage("gameLoop.whichCard");
-            wanted = cardTypeNamed(nextLineOrEmpty());
-            if (wanted.isEmpty()) {
-                printer.printMessage("gameLoop.noSuchCard");
-                return;
-            }
+        return named;
+    }
+
+    private Optional<CardType> readWantedCard() {
+        printer.printMessage("gameLoop.whichCard");
+        Optional<CardType> wanted = cardTypeNamed(nextLineOrEmpty());
+        if (wanted.isEmpty()) {
+            printer.printMessage("gameLoop.noSuchCard");
         }
+        return wanted;
+    }
+
+    private void resolveCatPlay(CardType cat, Supplier<Optional<Card>> play) {
         offerNopes();
         boolean noped = gameManager.isNoped();
         try {
-            Optional<Card> stolen = needed == TRIPLE
-                    ? gameManager.playCatTriple(cat, target, wanted.get())
-                    : gameManager.playCatPair(cat, target);
-            if (noped) {
-                printer.printMessage("gameLoop.cardNoped", cat);
-            } else if (stolen.isPresent()) {
-                printer.printMessage("gameLoop.stole", stolen.get().getTypeofCard());
-            } else {
-                printer.printMessage("gameLoop.nothingToSteal");
-            }
+            reportSteal(cat, noped, play.get());
         } catch (IllegalStateException ex) {
             printer.printMessage(ex.getMessage());
+        }
+    }
+
+    private void reportSteal(CardType cat, boolean noped, Optional<Card> stolen) {
+        if (noped) {
+            printer.printMessage("gameLoop.cardNoped", cat);
+        } else if (stolen.isPresent()) {
+            printer.printMessage("gameLoop.stole", stolen.get().getTypeofCard());
+        } else {
+            printer.printMessage("gameLoop.nothingToSteal");
         }
     }
 
