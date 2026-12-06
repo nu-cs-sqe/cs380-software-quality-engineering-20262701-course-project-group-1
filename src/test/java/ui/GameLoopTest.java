@@ -1101,4 +1101,28 @@ class GameLoopTest {
         assertEquals(2, b.countOf(CardType.TACOCAT));
         assertSame(b, manager.getCurrentPlayer());
     }
+
+    @Test
+    void run_nopedAttackThenUnplayableCard_onlyAttackReportedNoped() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.ATTACK);
+        int attackIndex = indexOfType(a, CardType.ATTACK);
+        int defuseIndex = indexOfType(a, CardType.DEFUSE);
+        if (defuseIndex > attackIndex) {
+            defuseIndex--;
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, attackIndex + "\nB\n" + defuseIndex + "\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Cannot play that card now"));
+        assertEquals(1, occurrences(printed, "was Noped"));
+    }
 }

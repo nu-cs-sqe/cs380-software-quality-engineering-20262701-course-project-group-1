@@ -80,3 +80,4 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC51 | 2 players, "B" plays Gamble Cat (unlucky) and draws once, then plays a Tacocat pair at "A" before the second draw | prints "You must finish drawing first."; the game does not crash; both Tacocats stay in "B"'s hand; still "B" | yes |
 | TC52 | 2 players, `"A"` enters a hand index equal to their hand size (one past the last card) | prints `"Invalid card index"`; hand unchanged; still `"A"`; no crash | yes |
 | TC53 | 2 players, `"A"` enters hand index `-1` (one below the first card) | prints `"Invalid card index"`; hand unchanged; still `"A"`; no crash | yes |
+| TC56 | 2 players, `"A"` plays Attack, `"B"` Nopes it, then `"A"` chooses their Defuse (a card that cannot be played) | prints `"Cannot play that card now"`; `"was Noped"` printed only once (for the Attack, not again for the Defuse) | yes |
