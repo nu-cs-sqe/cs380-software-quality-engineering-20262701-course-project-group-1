@@ -3187,4 +3187,20 @@ class GameManagerTest {
 
         assertFalse(manager.wasLastPlayNoped());
     }
+
+    @Test
+    void wasLastPlayNoped_catPairNoped_isTrue() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        b.addCard(new Card(CardType.NOPE));
+        manager.playNope(b);
+
+        manager.playCatPair(CardType.TACOCAT, b);
+
+        assertTrue(manager.wasLastPlayNoped());
+    }
 }
