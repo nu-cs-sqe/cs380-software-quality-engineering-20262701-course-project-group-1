@@ -61,7 +61,7 @@ public class Messages {
      * Returns the name of a card in this language.
      *
      * @param type the card type
-     * @return the translated card name, or the card's {@code toString()} if it has no translation
+     * @return the translated card name, or the card's constant name if it has no translation
      */
     public String cardName(CardType type) {
         return localize(type).toString();

@@ -59,7 +59,7 @@ public class Player {
      */
     public Card removeCardOfType(CardType type) {
         for (int i = 0; i < hand.size(); i++) {
-            if (hand.get(i).getTypeofCard() == type) {
+            if (hand.get(i).getType() == type) {
                 return hand.remove(i);
             }
         }
@@ -73,11 +73,22 @@ public class Player {
      * @return true if the hand contains a card of that type
      */
     public boolean hasCard(CardType type) {
+        return countOf(type) > 0;
+    }
+
+    /**
+     * Returns how many cards of the given type are in this player's hand.
+     *
+     * @param type the type of card to count
+     * @return the number of cards of that type, 0 if there are none
+     */
+    public int countOf(CardType type) {
+        int count = 0;
         for (Card card : hand) {
-            if (card.getTypeofCard() == type) {
-                return true;
+            if (card.getType() == type) {
+                count++;
             }
         }
-        return false;
+        return count;
     }
 }

@@ -31,9 +31,9 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 | TC8 | English requested while JVM default locale is `zh_CN` | English text (does not fall back to the default locale) | yes          |
 | TC9 | Simplified Chinese; key only exists in the English file | English text | yes          |
 | TC10 | English; text contains `''` (escaped apostrophe) | single `'` in output | yes          |
-| TC12 | Simplified Chinese; arg is `CardType.Attack`; `card.Attack` exists | card name replaced with the Chinese name | yes          |
+| TC12 | Simplified Chinese; arg is `CardType.ATTACK`; `card.Attack` exists | card name replaced with the Chinese name | yes          |
 | TC13 | Simplified Chinese; arg is a `CardType` with no `card.` key | falls back to the card's `toString()` | yes          |
-| TC14 | English; arg is `CardType.Special_Cat_1`; no `card.` key | uses the display name `"Fire Cat"` | yes          |
+| TC14 | English; arg is `CardType.SPECIAL_CAT_1`; no `card.` key | uses the constant name `"SPECIAL_CAT_1"` (display names now live only in `messages.properties`) | yes          |
 
 ---
 
@@ -41,7 +41,7 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC15 | Simplified Chinese; `CardType.Attack` | `"攻击"` | yes          |
+| TC15 | Simplified Chinese; `CardType.ATTACK` | `"攻击"` | yes          |
 
 ---
 

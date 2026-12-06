@@ -83,6 +83,8 @@ Made with assistance from GenAI.
 
 ## Method 8: `public boolean hasCard(CardType type)`
 
+hasCard now returns countOf(type) > 0
+
 ##### All-combination or each-choice: each-choice
 
 | Test Case # | System under test | Expected output | Implemented? |
@@ -91,3 +93,15 @@ Made with assistance from GenAI.
 | TC15 | hand `[Defuse]`, `hasCard(Defuse)` | `true` | yes |
 | TC16 | hand `[STF, Attack, Defuse]`, `hasCard(Defuse)` (match is last) | `true` | yes |
 | TC17 | hand `[STF, Attack]`, `hasCard(Defuse)` | `false` | yes |
+
+## Method 9: `public int countOf(CardType type)`
+
+Counts the cards of one type in the hand. It replaces the private copies that `CatCombo` and `GameLoop` each had (Clean Code Ch. 3 DRY).
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC18 | empty hand, `countOf(Tacocat)` | `0` | yes |
+| TC19 | hand `[Tacocat, Defuse, Tacocat]`, `countOf(Tacocat)` | `2` (only matching cards count) | yes |
+| TC20 | hand `[Defuse, Attack]`, `countOf(Tacocat)` | `0` | yes |

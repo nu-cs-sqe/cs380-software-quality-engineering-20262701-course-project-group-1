@@ -8,7 +8,6 @@ import java.util.Random;
 public class TurnManager {
 
     private static final String PLAYER_COUNT_OUT_OF_RANGE = "turnManager.playerCount.outOfRange";
-    private static final String RANDOM_NULL = "turnManager.random.null";
     private static final String NOT_STARTED = "turnManager.notStarted";
     private static final int NOT_STARTED_INDEX = -1;
     private static final int TURNS_FROM_ATTACK = 2;
@@ -26,15 +25,11 @@ public class TurnManager {
      *
      * @param playerCount the number of players, from 2 to 4
      * @param random the source used to pick the first player
-     * @throws IllegalArgumentException if {@code playerCount} is out of range or
-     *     {@code random} is null
+     * @throws IllegalArgumentException if {@code playerCount} is out of range
      */
     public void pickStart(int playerCount, Random random) {
         if (playerCount < GameRules.MIN_PLAYERS || playerCount > GameRules.MAX_PLAYERS) {
             throw new IllegalArgumentException(PLAYER_COUNT_OUT_OF_RANGE);
-        }
-        if (random == null) {
-            throw new IllegalArgumentException(RANDOM_NULL);
         }
         this.playerCount = playerCount;
         eliminated = new boolean[playerCount];

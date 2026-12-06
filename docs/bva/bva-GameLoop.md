@@ -36,6 +36,8 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC9 | current player chooses Draw                                                                                             | `drawCard`; if non-EK, turn ends per domain rules | yes          |
 | TC10 | draw Exploding Kitten with Defuse in hand, then valid reinsert index `0`                                                | `playDefuse(0)`; kitten on top of draw pile | yes          |
 | TC11 | draw Exploding Kitten with Defuse, reinsert at bottom (index = draw pile size)                                          | kitten at bottom; turn ends per domain | yes          |
+| TC54 | draw Exploding Kitten with Defuse, input `x` (not a number), then `0` | prints `"Invalid input"`; asks for the position again; Kitten on top; turn passes to `"B"` | yes |
+| TC55 | draw Exploding Kitten with Defuse, input one past the bottom (draw pile size after the draw + 1), then `0` | prints `"That position is not in the draw pile."`; asks again; Kitten on top; turn passes to `"B"` | yes |
 | TC12 | draw Exploding Kitten with no Defuse                                                                                    | player eliminated printed; turn advances to next living; if one left, winner printed | yes          |
 | TC13 | play Defuse from hand menu while no kitten pending                                                                      | illegal; error message printed; hand unchanged | yes          |
 | TC14 | play index out of range / non-integer                                                                                   | error message; hand and turn unchanged | yes          |
@@ -55,7 +57,7 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC28 | 2 players, `"A"` holds 2 Tacocat and chooses one, input `2`, then `"B"`                                                 | prints `"Stole: "` and the card; `"B"` has one fewer card; both Tacocats on the discard pile; still `"A"` | yes          |
 | TC29 | 2 players, `"A"` holds 3 Tacocat and chooses one, input `3`, then `"B"`, then `Defuse`                                  | prints `"Stole: Defuse"`; `"A"` holds one more Defuse | yes          |
 | TC30 | 2 players, `"A"` holds 3 Tacocat, `"B"` has no Attack, input `3`, `"B"`, `Attack`                                       | prints `"Nothing to steal"`; all three Tacocats on the discard pile | yes          |
-| TC31 | 2 players, `"A"` holds 1 Tacocat and chooses it, input `2``                                                             | prints `"You need 2 Tacocat cards"`; hand unchanged | yes          |
+| TC31 | 2 players, `"A"` holds 1 Tacocat and chooses it, input `2`                                                              | prints `"You need 2 Tacocat cards"`; hand unchanged | yes          |
 | TC32 | 2 players, `"A"` holds 2 Tacocat, input `2`, then `"Z"` (no such player)                                                | prints `"Pick another living player"`; hand unchanged | yes          |
 | TC33 | 2 players, `"A"` holds 2 Tacocat, input `2`, then `"A"` (self)                                                          | prints `"Pick another living player"`; hand unchanged | yes          |
 | TC34 | 2 players, `"A"` holds 3 Tacocat, input `3`, `"B"`, then `Banana`                                                       | prints `"No such card"`; hand unchanged | yes          |
@@ -65,7 +67,7 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC38 | 2 players, `"A"` plays Kitty Litter by index, `"B"` holds a Nope, input `"B"` | prints `"Kitty_Litter was Noped"` and not `"Moved the top card to the bottom"`; draw pile order unchanged; still `"A"` | yes          |
 | TC39 | 2 players, nobody holds a Nope, `"A"` plays Skip by index | current player is `"B"`; turns remaining `1`; draw pile unchanged; Skip on the discard pile | yes          |
 | TC40 | 2 players, `"A"` plays Skip by index, `"B"` holds a Nope, input `"B"` | prints `"Skip was Noped"`; still `"A"`; turns remaining `1` | yes          |
-| TC41 | 2 players, nobody holds a Nope, `"A"` plays Bomb Squad Cat by index | prints `"Bomb Squad armed for your next draw"`; `isBombSquadArmed()` is `true`; still `"A"`; no Nope prompt | yes          |
+| TC41 | 2 players, nobody holds a Nope, `"A"` plays Bomb Squad Cat by index | prints `"Bomb Squad armed for your next draw"` twice (once after the play, once in the next turn header); `isBombSquadArmed()` is `true`; still `"A"`; no Nope prompt | yes          |
 | TC42 | 2 players, `"A"` plays Bomb Squad Cat by index, `"B"` holds a Nope | no Nope prompt; charge still arms; `"B"` still holds the Nope; still `"A"` | yes          |
 | TC43 | 2 players, `"A"` has no Defuse, plays Bomb Squad Cat by index, draws Exploding Kitten, reinserts at `0` | Kitten is the top of the draw pile; no Defuse on the discard pile; current player is `"B"`; `"A"` alive | yes          |
 | TC44 | Simplified Chinese; input `1` for player count | prints `"请输入玩家人数（2-4）："` and `"人数不对哦"`; returns `false` | yes          |
@@ -75,3 +77,7 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC48 | Simplified Chinese; `"A"` plays Kitty Litter, `"B"` Nopes it | prints `"有人要 Nope 吗？"`, `"B 大喊一声：Nope！"`, `"猫砂 被 Nope 了，白打！"` | yes          |
 | TC49 | Simplified Chinese; `"A"` plays 3 Tacocats, targets `"B"`, names `拆弹` | prints `"要对哪位玩家下手？"`, `"顺到了：拆弹"`; `"A"` gains a Defuse | yes          |
 | TC50 | Simplified Chinese; Exploding Kitten on top, `"A"` has a Defuse, input `d` | prints `"爆炸猫！还好你有拆弹牌，把它偷偷塞回牌堆吧..."` | yes          |
+| TC51 | 2 players, "B" plays Gamble Cat (unlucky) and draws once, then plays a Tacocat pair at "A" before the second draw | prints "You must finish drawing first."; the game does not crash; both Tacocats stay in "B"'s hand; still "B" | yes |
+| TC52 | 2 players, `"A"` enters a hand index equal to their hand size (one past the last card) | prints `"Invalid card index"`; hand unchanged; still `"A"`; no crash | yes |
+| TC53 | 2 players, `"A"` enters hand index `-1` (one below the first card) | prints `"Invalid card index"`; hand unchanged; still `"A"`; no crash | yes |
+| TC56 | 2 players, `"A"` plays Attack, `"B"` Nopes it, then `"A"` chooses their Defuse (a card that cannot be played) | prints `"Cannot play that card now"`; `"was Noped"` printed only once (for the Attack, not again for the Defuse) | yes |

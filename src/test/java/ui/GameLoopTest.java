@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 class GameLoopTest {
@@ -28,7 +29,7 @@ class GameLoopTest {
                 new PrintStream(out, true, StandardCharsets.UTF_8));
         Scanner scanner = new Scanner(
                 new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
-                StandardCharsets.UTF_8.name());
+                StandardCharsets.UTF_8);
         return new GameLoop(manager, printer, scanner);
     }
 
@@ -39,7 +40,7 @@ class GameLoopTest {
                 new Messages(Locale.SIMPLIFIED_CHINESE));
         Scanner scanner = new Scanner(
                 new ByteArrayInputStream(input.getBytes(StandardCharsets.UTF_8)),
-                StandardCharsets.UTF_8.name());
+                StandardCharsets.UTF_8);
         return new GameLoop(manager, printer, scanner);
     }
 
@@ -47,10 +48,14 @@ class GameLoopTest {
         return out.toString(StandardCharsets.UTF_8);
     }
 
+    private static int occurrences(String text, String part) {
+        return text.split(Pattern.quote(part), -1).length - 1;
+    }
+
     private static int indexOfType(Player player, CardType type) {
         List<Card> hand = player.getHand();
         for (int i = 0; i < hand.size(); i++) {
-            if (hand.get(i).getTypeofCard() == type) {
+            if (hand.get(i).getType() == type) {
                 return i;
             }
         }
@@ -71,11 +76,11 @@ class GameLoopTest {
 
     private static void setUpCats(GameManager manager, int tacocats) {
         for (Player player : manager.getPlayers()) {
-            removeAllOfType(player, CardType.Nope);
-            removeAllOfType(player, CardType.Tacocat);
+            removeAllOfType(player, CardType.NOPE);
+            removeAllOfType(player, CardType.TACOCAT);
         }
         for (int i = 0; i < tacocats; i++) {
-            manager.getCurrentPlayer().addCard(new Card(CardType.Tacocat));
+            manager.getCurrentPlayer().addCard(new Card(CardType.TACOCAT));
         }
     }
 
@@ -101,7 +106,7 @@ class GameLoopTest {
         loop.run();
 
         assertTrue(manager.getPlayers().isEmpty());
-        assertTrue(outputOf(out).length() > 0);
+        assertFalse(outputOf(out).isEmpty());
     }
 
     @Test
@@ -132,7 +137,7 @@ class GameLoopTest {
         loop.run();
 
         assertTrue(manager.getPlayers().isEmpty());
-        assertTrue(outputOf(out).length() > 0);
+        assertFalse(outputOf(out).isEmpty());
     }
 
     @Test
@@ -140,8 +145,8 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        ensureInHand(a, CardType.Attack);
-        int attackIndex = indexOfType(a, CardType.Attack);
+        ensureInHand(a, CardType.ATTACK);
+        int attackIndex = indexOfType(a, CardType.ATTACK);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, attackIndex + "\n\nq\n");
@@ -156,8 +161,8 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        ensureInHand(a, CardType.Shuffle);
-        int shuffleIndex = indexOfType(a, CardType.Shuffle);
+        ensureInHand(a, CardType.SHUFFLE);
+        int shuffleIndex = indexOfType(a, CardType.SHUFFLE);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, shuffleIndex + "\nq\n");
@@ -171,8 +176,8 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        ensureInHand(a, CardType.See_The_Future);
-        int index = indexOfType(a, CardType.See_The_Future);
+        ensureInHand(a, CardType.SEE_THE_FUTURE);
+        int index = indexOfType(a, CardType.SEE_THE_FUTURE);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nq\n");
@@ -185,7 +190,7 @@ class GameLoopTest {
     void run_draw_nonExploding_endsTurn() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.See_The_Future));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.SEE_THE_FUTURE));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, "d\n\nq\n");
@@ -198,7 +203,7 @@ class GameLoopTest {
     void run_drawExplodingKitten_withDefuse_reinsertsAtTop() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         GameManagerFixtures.putOnTop(manager, kitten);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -207,14 +212,14 @@ class GameLoopTest {
         assertSame(kitten, manager.getDrawPile().get(0));
         assertEquals("B", manager.getCurrentPlayer().getName());
         Player a = manager.getPlayers().get(0);
-        assertEquals(0, countType(a.getHand(), CardType.Exploding_Kitten));
+        assertEquals(0, countType(a.getHand(), CardType.EXPLODING_KITTEN));
     }
 
     @Test
     void run_drawExplodingKitten_withDefuse_reinsertsAtBottom() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         GameManagerFixtures.putOnTop(manager, kitten);
         int bottomAfterDraw = manager.getDrawPile().size() - 1;
         ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -227,12 +232,47 @@ class GameLoopTest {
     }
 
     @Test
+    void run_drawExplodingKitten_nonNumberThenTop_asksAgainAndReinserts() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
+        GameManagerFixtures.putOnTop(manager, kitten);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, "d\nx\n0\n\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Invalid input"));
+        assertEquals(2, occurrences(printed, "Enter reinsert index"));
+        assertSame(kitten, manager.getDrawPile().get(0));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+    }
+
+    @Test
+    void run_drawExplodingKitten_positionPastBottomThenTop_asksAgainAndReinserts() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
+        GameManagerFixtures.putOnTop(manager, kitten);
+        int pastBottom = manager.getDrawPile().size();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, "d\n" + pastBottom + "\n0\n\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("That position is not in the draw pile."));
+        assertEquals(2, occurrences(printed, "Enter reinsert index"));
+        assertSame(kitten, manager.getDrawPile().get(0));
+        assertEquals("B", manager.getCurrentPlayer().getName());
+    }
+
+    @Test
     void run_drawExplodingKitten_withoutDefuse_eliminatesAndEndsGame() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.Exploding_Kitten));
+        a.removeCardOfType(CardType.DEFUSE);
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.EXPLODING_KITTEN));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, "d\n");
@@ -255,8 +295,8 @@ class GameLoopTest {
 
         assertTrue(loop.startFromInput());
         Player a = manager.getCurrentPlayer();
-        a.removeCardOfType(CardType.Defuse);
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.Exploding_Kitten));
+        a.removeCardOfType(CardType.DEFUSE);
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.EXPLODING_KITTEN));
         loop.runTurns();
 
         assertTrue(manager.isGameOver());
@@ -290,8 +330,8 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        ensureInHand(a, CardType.Defuse);
-        int defuseIndex = indexOfType(a, CardType.Defuse);
+        ensureInHand(a, CardType.DEFUSE);
+        int defuseIndex = indexOfType(a, CardType.DEFUSE);
         List<Card> handBefore = a.getHand();
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -318,6 +358,36 @@ class GameLoopTest {
     }
 
     @Test
+    void run_indexEqualToHandSize_printsErrorAndTurnUnchanged() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        List<Card> handBefore = a.getHand();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, handBefore.size() + "\nq\n");
+
+        assertEquals(handBefore, a.getHand());
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertTrue(outputOf(out).contains("Invalid card index"));
+    }
+
+    @Test
+    void run_negativeIndex_printsErrorAndTurnUnchanged() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        List<Card> handBefore = a.getHand();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, "-1\nq\n");
+
+        assertEquals(handBefore, a.getHand());
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertTrue(outputOf(out).contains("Invalid card index"));
+    }
+
+    @Test
     void run_nonIntegerInput_printsErrorAndTurnUnchanged() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
@@ -334,7 +404,7 @@ class GameLoopTest {
     void run_afterTurnEnds_promptsHotseatPass() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.See_The_Future));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.SEE_THE_FUTURE));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, "d\n\nq\n");
@@ -349,8 +419,8 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        ensureInHand(a, CardType.Gamble_Cat);
-        int index = indexOfType(a, CardType.Gamble_Cat);
+        ensureInHand(a, CardType.GAMBLE_CAT);
+        int index = indexOfType(a, CardType.GAMBLE_CAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n\nq\n");
@@ -366,10 +436,10 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysLastPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        ensureInHand(b, CardType.Gamble_Cat);
-        int index = indexOfType(b, CardType.Gamble_Cat);
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.See_The_Future));
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.See_The_Future));
+        ensureInHand(b, CardType.GAMBLE_CAT);
+        int index = indexOfType(b, CardType.GAMBLE_CAT);
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.SEE_THE_FUTURE));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.SEE_THE_FUTURE));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nd\nd\n\nq\n");
@@ -385,20 +455,20 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysLastPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player b = manager.getCurrentPlayer();
-        ensureInHand(b, CardType.Gamble_Cat);
-        b.addCard(new Card(CardType.Attack));
-        int gambleIndex = indexOfType(b, CardType.Gamble_Cat);
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.See_The_Future));
+        ensureInHand(b, CardType.GAMBLE_CAT);
+        b.addCard(new Card(CardType.ATTACK));
+        int gambleIndex = indexOfType(b, CardType.GAMBLE_CAT);
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.SEE_THE_FUTURE));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         GameLoop loop = loopWithInput(manager, out, gambleIndex + "\nd\n");
         loop.runTurns();
-        int attackIndex = indexOfType(b, CardType.Attack);
-        int attacksBefore = countType(b.getHand(), CardType.Attack);
+        int attackIndex = indexOfType(b, CardType.ATTACK);
+        int attacksBefore = countType(b.getHand(), CardType.ATTACK);
 
         runTurnsWithInput(manager, out, attackIndex + "\nq\n");
 
         assertEquals("B", manager.getCurrentPlayer().getName());
-        assertEquals(attacksBefore, countType(b.getHand(), CardType.Attack));
+        assertEquals(attacksBefore, countType(b.getHand(), CardType.ATTACK));
     }
 
     @Test
@@ -407,7 +477,7 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         giveAllSpecialCats(a);
-        int index = indexOfType(a, CardType.Special_Cat_2);
+        int index = indexOfType(a, CardType.SPECIAL_CAT_2);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n");
@@ -425,15 +495,15 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B", "C"));
         Player a = manager.getCurrentPlayer();
         giveAllSpecialCats(a);
-        int index = indexOfType(a, CardType.Special_Cat_1);
+        int index = indexOfType(a, CardType.SPECIAL_CAT_1);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nq\n");
 
         assertFalse(manager.isGameOver());
         assertSame(a, manager.getCurrentPlayer());
-        assertEquals(1, countType(a.getHand(), CardType.Special_Cat_1));
-        assertEquals(1, countType(a.getHand(), CardType.Special_Cat_4));
+        assertEquals(1, countType(a.getHand(), CardType.SPECIAL_CAT_1));
+        assertEquals(1, countType(a.getHand(), CardType.SPECIAL_CAT_4));
     }
 
     @Test
@@ -442,10 +512,10 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        ensureInHand(a, CardType.Shuffle);
-        int index = indexOfType(a, CardType.Shuffle);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        ensureInHand(a, CardType.SHUFFLE);
+        int index = indexOfType(a, CardType.SHUFFLE);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nq\n");
@@ -460,11 +530,11 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Attack);
-        int index = indexOfType(a, CardType.Attack);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.ATTACK);
+        int index = indexOfType(a, CardType.ATTACK);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nB\nq\n");
@@ -483,12 +553,12 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        a.addCard(new Card(CardType.Nope));
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Attack);
-        int index = indexOfType(a, CardType.Attack);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        a.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.ATTACK);
+        int index = indexOfType(a, CardType.ATTACK);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nB\nA\n\nq\n");
@@ -503,11 +573,11 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Attack);
-        int index = indexOfType(a, CardType.Attack);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.ATTACK);
+        int index = indexOfType(a, CardType.ATTACK);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nZ\n\n\nq\n");
@@ -523,11 +593,11 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Attack);
-        int index = indexOfType(a, CardType.Attack);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.ATTACK);
+        int index = indexOfType(a, CardType.ATTACK);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nA\n\n\nq\n");
@@ -542,11 +612,11 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Gamble_Cat);
-        int index = indexOfType(a, CardType.Gamble_Cat);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.GAMBLE_CAT);
+        int index = indexOfType(a, CardType.GAMBLE_CAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nB\nq\n");
@@ -562,16 +632,16 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        removeAllOfType(a, CardType.Nope);
-        a.addCard(new Card(CardType.Nope));
-        int index = indexOfType(a, CardType.Nope);
+        removeAllOfType(a, CardType.NOPE);
+        a.addCard(new Card(CardType.NOPE));
+        int index = indexOfType(a, CardType.NOPE);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nq\n");
 
         assertTrue(outputOf(out).contains("Cannot play that card now"));
         assertSame(a, manager.getCurrentPlayer());
-        assertEquals(1, countType(a.getHand(), CardType.Nope));
+        assertEquals(1, countType(a.getHand(), CardType.NOPE));
     }
 
     @Test
@@ -580,12 +650,12 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        removeAllOfType(a, CardType.Tacocat);
-        a.addCard(new Card(CardType.Tacocat));
-        a.addCard(new Card(CardType.Tacocat));
-        int index = indexOfType(a, CardType.Tacocat);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        removeAllOfType(a, CardType.TACOCAT);
+        a.addCard(new Card(CardType.TACOCAT));
+        a.addCard(new Card(CardType.TACOCAT));
+        int index = indexOfType(a, CardType.TACOCAT);
         final int bSizeBefore = b.getHand().size();
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -593,7 +663,7 @@ class GameLoopTest {
 
         assertTrue(outputOf(out).contains("Stole: "));
         assertEquals(bSizeBefore - 1, b.getHand().size());
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.TACOCAT));
         assertSame(a, manager.getCurrentPlayer());
     }
 
@@ -603,14 +673,14 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         setUpCats(manager, 3);
         Player a = manager.getCurrentPlayer();
-        int index = indexOfType(a, CardType.Tacocat);
-        final int defusesBefore = countType(a.getHand(), CardType.Defuse);
+        int index = indexOfType(a, CardType.TACOCAT);
+        final int defusesBefore = countType(a.getHand(), CardType.DEFUSE);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n3\nB\nDefuse\nq\n");
 
         assertTrue(outputOf(out).contains("Stole: Defuse"));
-        assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));
+        assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.DEFUSE));
     }
 
     @Test
@@ -619,14 +689,14 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         setUpCats(manager, 3);
         Player a = manager.getCurrentPlayer();
-        removeAllOfType(manager.getPlayers().get(1), CardType.Attack);
-        int index = indexOfType(a, CardType.Tacocat);
+        removeAllOfType(manager.getPlayers().get(1), CardType.ATTACK);
+        int index = indexOfType(a, CardType.TACOCAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n3\nB\nAttack\nq\n");
 
         assertTrue(outputOf(out).contains("Nothing to steal"));
-        assertEquals(3, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(3, countType(manager.getDiscardPile(), CardType.TACOCAT));
     }
 
     @Test
@@ -635,13 +705,13 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         setUpCats(manager, 1);
         Player a = manager.getCurrentPlayer();
-        int index = indexOfType(a, CardType.Tacocat);
+        int index = indexOfType(a, CardType.TACOCAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n2\nq\n");
 
         assertTrue(outputOf(out).contains("You need 2 Tacocat cards"));
-        assertEquals(1, countType(a.getHand(), CardType.Tacocat));
+        assertEquals(1, countType(a.getHand(), CardType.TACOCAT));
     }
 
     @Test
@@ -650,13 +720,13 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         setUpCats(manager, 2);
         Player a = manager.getCurrentPlayer();
-        int index = indexOfType(a, CardType.Tacocat);
+        int index = indexOfType(a, CardType.TACOCAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n2\nZ\nq\n");
 
         assertTrue(outputOf(out).contains("Pick another living player"));
-        assertEquals(2, countType(a.getHand(), CardType.Tacocat));
+        assertEquals(2, countType(a.getHand(), CardType.TACOCAT));
     }
 
     @Test
@@ -665,13 +735,13 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         setUpCats(manager, 2);
         Player a = manager.getCurrentPlayer();
-        int index = indexOfType(a, CardType.Tacocat);
+        int index = indexOfType(a, CardType.TACOCAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n2\nA\nq\n");
 
         assertTrue(outputOf(out).contains("Pick another living player"));
-        assertEquals(2, countType(a.getHand(), CardType.Tacocat));
+        assertEquals(2, countType(a.getHand(), CardType.TACOCAT));
     }
 
     @Test
@@ -680,13 +750,13 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         setUpCats(manager, 3);
         Player a = manager.getCurrentPlayer();
-        int index = indexOfType(a, CardType.Tacocat);
+        int index = indexOfType(a, CardType.TACOCAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n3\nB\nBanana\nq\n");
 
         assertTrue(outputOf(out).contains("No such card"));
-        assertEquals(3, countType(a.getHand(), CardType.Tacocat));
+        assertEquals(3, countType(a.getHand(), CardType.TACOCAT));
     }
 
     @Test
@@ -696,8 +766,8 @@ class GameLoopTest {
         setUpCats(manager, 2);
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        b.addCard(new Card(CardType.Nope));
-        int index = indexOfType(a, CardType.Tacocat);
+        b.addCard(new Card(CardType.NOPE));
+        int index = indexOfType(a, CardType.TACOCAT);
         final int bSizeBefore = b.getHand().size();
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -705,7 +775,7 @@ class GameLoopTest {
 
         assertTrue(outputOf(out).contains("Tacocat was Noped"));
         assertEquals(bSizeBefore - 1, b.getHand().size());
-        assertEquals(2, countType(manager.getDiscardPile(), CardType.Tacocat));
+        assertEquals(2, countType(manager.getDiscardPile(), CardType.TACOCAT));
     }
 
     @Test
@@ -714,13 +784,13 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         setUpCats(manager, 2);
         Player a = manager.getCurrentPlayer();
-        int index = indexOfType(a, CardType.Tacocat);
+        int index = indexOfType(a, CardType.TACOCAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\n5\nq\n");
 
         assertTrue(outputOf(out).contains("Invalid input"));
-        assertEquals(2, countType(a.getHand(), CardType.Tacocat));
+        assertEquals(2, countType(a.getHand(), CardType.TACOCAT));
     }
 
 
@@ -730,10 +800,10 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        ensureInHand(a, CardType.Skip);
-        int index = indexOfType(a, CardType.Skip);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        ensureInHand(a, CardType.SKIP);
+        int index = indexOfType(a, CardType.SKIP);
         final List<Card> pileBefore = manager.getDrawPile();
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -742,7 +812,7 @@ class GameLoopTest {
         assertEquals("B", manager.getCurrentPlayer().getName());
         assertEquals(1, manager.getTurnsRemaining());
         assertEquals(pileBefore, manager.getDrawPile());
-        assertEquals(1, countType(manager.getDiscardPile(), CardType.Skip));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.SKIP));
     }
 
     @Test
@@ -751,11 +821,11 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Skip);
-        int index = indexOfType(a, CardType.Skip);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.SKIP);
+        int index = indexOfType(a, CardType.SKIP);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nB\nq\n");
@@ -773,10 +843,10 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        ensureInHand(a, CardType.Bomb_Squad_Cat);
-        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        ensureInHand(a, CardType.BOMB_SQUAD_CAT);
+        int index = indexOfType(a, CardType.BOMB_SQUAD_CAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nq\n");
@@ -785,7 +855,7 @@ class GameLoopTest {
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, manager.getTurnsRemaining());
         String printed = outputOf(out);
-        assertTrue(printed.contains("Bomb Squad armed for your next draw"));
+        assertEquals(2, occurrences(printed, "Bomb Squad armed for your next draw"));
         assertFalse(printed.contains("Nope?"));
     }
 
@@ -795,17 +865,17 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Bomb_Squad_Cat);
-        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.BOMB_SQUAD_CAT);
+        int index = indexOfType(a, CardType.BOMB_SQUAD_CAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         runTurnsWithInput(manager, out, index + "\nq\n");
 
         assertTrue(manager.isBombSquadArmed());
-        assertEquals(1, countType(b.getHand(), CardType.Nope));
+        assertEquals(1, countType(b.getHand(), CardType.NOPE));
         assertFalse(outputOf(out).contains("Nope?"));
         assertSame(a, manager.getCurrentPlayer());
     }
@@ -816,12 +886,12 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        a.removeCardOfType(CardType.Defuse);
-        ensureInHand(a, CardType.Bomb_Squad_Cat);
-        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
-        Card kitten = new Card(CardType.Exploding_Kitten);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        a.removeCardOfType(CardType.DEFUSE);
+        ensureInHand(a, CardType.BOMB_SQUAD_CAT);
+        int index = indexOfType(a, CardType.BOMB_SQUAD_CAT);
+        Card kitten = new Card(CardType.EXPLODING_KITTEN);
         GameManagerFixtures.putOnTop(manager, kitten);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -829,8 +899,8 @@ class GameLoopTest {
 
         assertSame(kitten, manager.getDrawPile().get(0));
         assertEquals("B", manager.getCurrentPlayer().getName());
-        assertEquals(0, countType(a.getHand(), CardType.Exploding_Kitten));
-        assertEquals(0, countType(manager.getDiscardPile(), CardType.Defuse));
+        assertEquals(0, countType(a.getHand(), CardType.EXPLODING_KITTEN));
+        assertEquals(0, countType(manager.getDiscardPile(), CardType.DEFUSE));
         assertTrue(a.isAlive());
     }
 
@@ -840,10 +910,10 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        ensureInHand(a, CardType.Kitty_Litter);
-        int index = indexOfType(a, CardType.Kitty_Litter);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        ensureInHand(a, CardType.KITTY_LITTER);
+        int index = indexOfType(a, CardType.KITTY_LITTER);
         Card oldTop = manager.getDrawPile().get(0);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -862,11 +932,11 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Kitty_Litter);
-        int index = indexOfType(a, CardType.Kitty_Litter);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.KITTY_LITTER);
+        int index = indexOfType(a, CardType.KITTY_LITTER);
         final List<Card> pileBefore = manager.getDrawPile();
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
@@ -881,16 +951,16 @@ class GameLoopTest {
     }
 
     private static void giveAllSpecialCats(Player player) {
-        player.addCard(new Card(CardType.Special_Cat_1));
-        player.addCard(new Card(CardType.Special_Cat_2));
-        player.addCard(new Card(CardType.Special_Cat_3));
-        player.addCard(new Card(CardType.Special_Cat_4));
+        player.addCard(new Card(CardType.SPECIAL_CAT_1));
+        player.addCard(new Card(CardType.SPECIAL_CAT_2));
+        player.addCard(new Card(CardType.SPECIAL_CAT_3));
+        player.addCard(new Card(CardType.SPECIAL_CAT_4));
     }
 
     private static int countType(List<Card> cards, CardType type) {
         int count = 0;
         for (Card card : cards) {
-            if (card.getTypeofCard() == type) {
+            if (card.getType() == type) {
                 count++;
             }
         }
@@ -912,7 +982,7 @@ class GameLoopTest {
     void runTurns_chinese_invalidInputThenDraw_printsChinese() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.Attack));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.ATTACK));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         chineseLoopWithInput(manager, out, "x\nd\n\nq\n").runTurns();
@@ -928,10 +998,10 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(manager.getPlayers().get(1), CardType.Nope);
-        ensureInHand(a, CardType.Kitty_Litter);
-        int index = indexOfType(a, CardType.Kitty_Litter);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(manager.getPlayers().get(1), CardType.NOPE);
+        ensureInHand(a, CardType.KITTY_LITTER);
+        int index = indexOfType(a, CardType.KITTY_LITTER);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         chineseLoopWithInput(manager, out, index + "\nq\n").runTurns();
@@ -945,10 +1015,10 @@ class GameLoopTest {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(manager.getPlayers().get(1), CardType.Nope);
-        ensureInHand(a, CardType.Bomb_Squad_Cat);
-        int index = indexOfType(a, CardType.Bomb_Squad_Cat);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(manager.getPlayers().get(1), CardType.NOPE);
+        ensureInHand(a, CardType.BOMB_SQUAD_CAT);
+        int index = indexOfType(a, CardType.BOMB_SQUAD_CAT);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         chineseLoopWithInput(manager, out, index + "\nq\n").runTurns();
@@ -962,11 +1032,11 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
-        removeAllOfType(a, CardType.Nope);
-        removeAllOfType(b, CardType.Nope);
-        b.addCard(new Card(CardType.Nope));
-        ensureInHand(a, CardType.Kitty_Litter);
-        int index = indexOfType(a, CardType.Kitty_Litter);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.KITTY_LITTER);
+        int index = indexOfType(a, CardType.KITTY_LITTER);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         chineseLoopWithInput(manager, out, index + "\nB\nq\n").runTurns();
@@ -983,8 +1053,8 @@ class GameLoopTest {
         manager.startNewGame(List.of("A", "B"));
         setUpCats(manager, 3);
         Player a = manager.getCurrentPlayer();
-        int index = indexOfType(a, CardType.Tacocat);
-        final int defusesBefore = countType(a.getHand(), CardType.Defuse);
+        int index = indexOfType(a, CardType.TACOCAT);
+        final int defusesBefore = countType(a.getHand(), CardType.DEFUSE);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         chineseLoopWithInput(manager, out, index + "\n3\nB\n拆弹\nq\n").runTurns();
@@ -993,18 +1063,66 @@ class GameLoopTest {
         assertTrue(printed.contains("输入 2：随机顺走一张牌；输入 3：指定一张牌："));
         assertTrue(printed.contains("要对哪位玩家下手？"));
         assertTrue(printed.contains("顺到了：拆弹"));
-        assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.Defuse));
+        assertEquals(defusesBefore + 1, countType(a.getHand(), CardType.DEFUSE));
     }
 
     @Test
     void runTurns_chinese_drawKittenWithDefuse_printsChineseReinsertPrompt() {
         GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
         manager.startNewGame(List.of("A", "B"));
-        GameManagerFixtures.putOnTop(manager, new Card(CardType.Exploding_Kitten));
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.EXPLODING_KITTEN));
         ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         chineseLoopWithInput(manager, out, "d\n0\n\nq\n").runTurns();
 
         assertTrue(outputOf(out).contains("爆炸猫！还好你有拆弹牌，把它偷偷塞回牌堆吧"));
+    }
+
+    @Test
+    void run_playCatPairBetweenUnluckyDraws_rejectedAndCatsKept() {
+        GameManager manager = GameManagerFixtures.alwaysLastPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        setUpCats(manager, 0);
+        ensureInHand(b, CardType.GAMBLE_CAT);
+        int gambleIndex = indexOfType(b, CardType.GAMBLE_CAT);
+        GameManagerFixtures.putOnTop(manager, new Card(CardType.SEE_THE_FUTURE));
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        runTurnsWithInput(manager, out, gambleIndex + "\nd\n");
+        b.addCard(new Card(CardType.TACOCAT));
+        b.addCard(new Card(CardType.TACOCAT));
+        int catIndex = indexOfType(b, CardType.TACOCAT);
+
+        runTurnsWithInput(manager, out, catIndex + "\n2\nA\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Steal from which player?"));
+        assertTrue(printed.contains("You must finish drawing first."));
+        assertEquals(2, b.countOf(CardType.TACOCAT));
+        assertSame(b, manager.getCurrentPlayer());
+    }
+
+    @Test
+    void run_nopedAttackThenUnplayableCard_onlyAttackReportedNoped() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.ATTACK);
+        int attackIndex = indexOfType(a, CardType.ATTACK);
+        int defuseIndex = indexOfType(a, CardType.DEFUSE);
+        if (defuseIndex > attackIndex) {
+            defuseIndex--;
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, attackIndex + "\nB\n" + defuseIndex + "\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("Cannot play that card now"));
+        assertEquals(1, occurrences(printed, "was Noped"));
     }
 }

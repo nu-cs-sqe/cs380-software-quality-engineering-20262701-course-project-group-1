@@ -10,21 +10,15 @@ import java.util.Random;
  * An ordered pile of cards. Index 0 is the top of the deck.
  */
 public class Deck {
+    private static final String EMPTY = "deck.empty";
+    private static final String PEEK_NEGATIVE = "deck.peek.negative";
+    private static final String PEEK_EMPTY = "deck.peek.empty";
+    private static final String PEEK_NOT_ENOUGH = "deck.peek.notEnough";
+    private static final String INDEX_OUT_OF_RANGE = "deck.insert.indexOutOfRange";
+
     private final List<Card> cards;
 
     private final Random random;
-
-    /**
-     * Creates a full 56-card deck.
-     */
-    public Deck() {
-        this.random = new Random();
-        cards = new ArrayList<>();
-        cards.add(new Card(CardType.Exploding_Kitten));
-        for (int i = 0; i < 55; i++) {
-            cards.add(new Card(CardType.Defuse));
-        }
-    }
 
     // DeckTest Constructors
     Deck(List<Card> cards) {
@@ -36,7 +30,12 @@ public class Deck {
         this.random = random;
     }
 
-    public int getDeckSize() {
+    /**
+     * Returns how many cards are in the deck.
+     *
+     * @return the number of cards
+     */
+    public int size() {
         return cards.size();
     }
 
@@ -53,7 +52,7 @@ public class Deck {
      */
     public Card drawCard() {
         if (cards.isEmpty()) {
-            throw new IllegalStateException("Cannot draw from an empty deck");
+            throw new IllegalStateException(EMPTY);
         }
         return cards.remove(0);
     }
@@ -61,7 +60,7 @@ public class Deck {
     /**
      * Shuffles the deck using this deck's {@link Random}.
      */
-    public void shuffleDeck() {
+    public void shuffle() {
         Collections.shuffle(cards, random);
     }
 
@@ -74,17 +73,16 @@ public class Deck {
      * @throws IllegalStateException if the deck is empty or has fewer than {@code numberOfCards}
      *     cards
      */
-    public List<Card> peekTopofDeck(int numberOfCards) {
+    public List<Card> peekTop(int numberOfCards) {
         if (numberOfCards < 0) {
-            throw new IllegalArgumentException("Cannot peek at a negative number of cards");
+            throw new IllegalArgumentException(PEEK_NEGATIVE);
         }
         if (cards.isEmpty()) {
-            throw new IllegalStateException("Cannot peek at an empty deck");
+            throw new IllegalStateException(PEEK_EMPTY);
         }
 
         if (numberOfCards > cards.size()) {
-            throw new IllegalStateException(
-                    "Not enough cards in the deck to peek at" + numberOfCards);
+            throw new IllegalStateException(PEEK_NOT_ENOUGH);
         }
 
         return new ArrayList<>(cards.subList(0, numberOfCards));
@@ -95,14 +93,11 @@ public class Deck {
      *
      * @param card the card to insert
      * @param index the position to insert at, from 0 to the deck size
-     * @throws IllegalArgumentException if {@code card} is null or {@code index} is out of range
+     * @throws IllegalArgumentException if {@code index} is out of range
      */
     public void insertCardAt(Card card, int index) {
-        if (card == null) {
-            throw new IllegalArgumentException("Card cannot be null");
-        }
         if (index < 0 || index > cards.size()) {
-            throw new IllegalArgumentException("Index out of range: " + index);
+            throw new IllegalArgumentException(INDEX_OUT_OF_RANGE);
         }
         cards.add(index, card);
     }
@@ -112,18 +107,13 @@ public class Deck {
      *
      * @param type the type of card to remove
      * @return the removed cards, in the order they were in the deck
-     * @throws IllegalArgumentException if {@code type} is null
      */
-    public List<Card> removeAllCardsofType(CardType type) {
-        if (type == null) {
-            throw new IllegalArgumentException("Card type cannot be null");
-        }
-
+    public List<Card> removeAllOfType(CardType type) {
         List<Card> removed = new ArrayList<>();
         Iterator<Card> iterator = cards.iterator();
         while (iterator.hasNext()) {
             Card card = iterator.next();
-            if (card.getTypeofCard() == type) {
+            if (card.getType() == type) {
                 removed.add(card);
                 iterator.remove();
             }
@@ -135,7 +125,6 @@ public class Deck {
      * Adds a card to the bottom of the deck.
      *
      * @param card the card to add
-     * @throws IllegalArgumentException if {@code card} is null
      */
     public void addCard(Card card) {
         insertCardAt(card, cards.size());

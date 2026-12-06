@@ -10,16 +10,12 @@ public final class Card {
      * Creates a card of the given type.
      *
      * @param type the type of the card
-     * @throws IllegalArgumentException if {@code type} is null
      */
     public Card(CardType type) {
-        if (type == null) {
-            throw new IllegalArgumentException("Not a valid Card Type, Card Type cannot be null");
-        }
         this.type = type;
     }
 
-    public CardType getTypeofCard() {
+    public CardType getType() {
         return type;
     }
 }

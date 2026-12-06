@@ -76,7 +76,7 @@ public class TerminalPrinting {
             return;
         }
         for (int i = 0; i < hand.size(); i++) {
-            out.println(messages.get("terminal.handCard", i, hand.get(i).getTypeofCard()));
+            out.println(messages.get("terminal.handCard", i, hand.get(i).getType()));
         }
     }
 
@@ -91,7 +91,7 @@ public class TerminalPrinting {
             return;
         }
         Card top = discardPile.get(discardPile.size() - 1);
-        out.println(messages.get("terminal.discardTop", top.getTypeofCard()));
+        out.println(messages.get("terminal.discardTop", top.getType()));
     }
 
     /**
@@ -107,7 +107,7 @@ public class TerminalPrinting {
         }
         for (int i = 0; i < topCards.size(); i++) {
             out.println(messages.get(
-                    "terminal.futureCard", i + 1, topCards.get(i).getTypeofCard()));
+                    "terminal.futureCard", i + 1, topCards.get(i).getType()));
         }
     }
 
