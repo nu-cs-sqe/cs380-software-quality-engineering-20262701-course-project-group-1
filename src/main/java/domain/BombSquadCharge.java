@@ -54,6 +54,7 @@ final class BombSquadCharge {
 
     /** Turns an armed charge into a pending defuse when an Exploding Kitten is drawn. */
     void absorbKitten() {
+        armed = false;
         defusePending = true;
     }
 }
