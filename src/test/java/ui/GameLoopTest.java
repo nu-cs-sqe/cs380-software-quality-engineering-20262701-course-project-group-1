@@ -18,6 +18,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
 
 class GameLoopTest {
@@ -45,6 +46,10 @@ class GameLoopTest {
 
     private static String outputOf(ByteArrayOutputStream out) {
         return out.toString(StandardCharsets.UTF_8);
+    }
+
+    private static int occurrences(String text, String part) {
+        return text.split(Pattern.quote(part), -1).length - 1;
     }
 
     private static int indexOfType(Player player, CardType type) {
@@ -815,7 +820,7 @@ class GameLoopTest {
         assertSame(a, manager.getCurrentPlayer());
         assertEquals(1, manager.getTurnsRemaining());
         String printed = outputOf(out);
-        assertTrue(printed.contains("Bomb Squad armed for your next draw"));
+        assertEquals(2, occurrences(printed, "Bomb Squad armed for your next draw"));
         assertFalse(printed.contains("Nope?"));
     }
 

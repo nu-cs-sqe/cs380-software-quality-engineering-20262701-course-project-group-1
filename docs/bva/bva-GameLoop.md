@@ -65,7 +65,7 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC38 | 2 players, `"A"` plays Kitty Litter by index, `"B"` holds a Nope, input `"B"` | prints `"Kitty_Litter was Noped"` and not `"Moved the top card to the bottom"`; draw pile order unchanged; still `"A"` | yes          |
 | TC39 | 2 players, nobody holds a Nope, `"A"` plays Skip by index | current player is `"B"`; turns remaining `1`; draw pile unchanged; Skip on the discard pile | yes          |
 | TC40 | 2 players, `"A"` plays Skip by index, `"B"` holds a Nope, input `"B"` | prints `"Skip was Noped"`; still `"A"`; turns remaining `1` | yes          |
-| TC41 | 2 players, nobody holds a Nope, `"A"` plays Bomb Squad Cat by index | prints `"Bomb Squad armed for your next draw"`; `isBombSquadArmed()` is `true`; still `"A"`; no Nope prompt | yes          |
+| TC41 | 2 players, nobody holds a Nope, `"A"` plays Bomb Squad Cat by index | prints `"Bomb Squad armed for your next draw"` twice (once after the play, once in the next turn header); `isBombSquadArmed()` is `true`; still `"A"`; no Nope prompt | yes          |
 | TC42 | 2 players, `"A"` plays Bomb Squad Cat by index, `"B"` holds a Nope | no Nope prompt; charge still arms; `"B"` still holds the Nope; still `"A"` | yes          |
 | TC43 | 2 players, `"A"` has no Defuse, plays Bomb Squad Cat by index, draws Exploding Kitten, reinserts at `0` | Kitten is the top of the draw pile; no Defuse on the discard pile; current player is `"B"`; `"A"` alive | yes          |
 | TC44 | Simplified Chinese; input `1` for player count | prints `"请输入玩家人数（2-4）："` and `"人数不对哦"`; returns `false` | yes          |
