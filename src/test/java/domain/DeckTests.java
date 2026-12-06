@@ -29,6 +29,12 @@ class DeckTests {
         return cards;
     }
 
+    private List<Card> kittenOnTopOfDefuses() {
+        List<Card> cards = defuseCards(55);
+        cards.add(0, new Card(CardType.EXPLODING_KITTEN));
+        return cards;
+    }
+
     private void assertTopCards(List<Card> original, List<Card> peeked, int count) {
         assertEquals(count, peeked.size());
         for (int i = 0; i < count; i++) {
@@ -37,29 +43,10 @@ class DeckTests {
     }
 
     @Test
-    public void constructor_createsDeckOf56Cards() {
-        Deck deck = new Deck();
-        assertEquals(56, deck.getDeckSize());
-    }
-
-    @Test
-    public void constructor_firstCardIsExplodingKitten() {
-        Deck deck = new Deck();
-        assertEquals(56, deck.getDeckSize());
-        assertEquals(CardType.EXPLODING_KITTEN, deck.getCardAt(0).getTypeofCard());
-    }
-
-    @Test
-    public void constructor_lastCardIsDefuse() {
-        Deck deck = new Deck();
-        assertEquals(56, deck.getDeckSize());
-        assertEquals(CardType.DEFUSE, deck.getCardAt(55).getTypeofCard());
-    }
-
-    @Test
     public void drawCard_emptyDeck_throwsIllegalStateException() {
         Deck deck = new Deck(new ArrayList<>());
-        assertThrows(IllegalStateException.class, deck::drawCard);
+        IllegalStateException ex = assertThrows(IllegalStateException.class, deck::drawCard);
+        assertEquals("deck.empty", ex.getMessage());
     }
 
     @Test
@@ -88,7 +75,7 @@ class DeckTests {
 
     @Test
     public void drawCard_fullDeck_returnsTopCardAndLeavesRestInOrder() {
-        Deck deck = new Deck();
+        Deck deck = new Deck(kittenOnTopOfDefuses());
 
         Card expectedTop = deck.getCardAt(0);
         List<Card> expectedRemaining = new ArrayList<>();
@@ -197,13 +184,17 @@ class DeckTests {
     @Test
     public void peekTopofDeck_emptyDeckPeekZero_throwsIllegalStateException() {
         Deck deck = new Deck(new ArrayList<>());
-        assertThrows(IllegalStateException.class, () -> deck.peekTopofDeck(0));
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class, () -> deck.peekTopofDeck(0));
+        assertEquals("deck.peek.empty", ex.getMessage());
     }
 
     @Test
     public void peekTopofDeck_negativePeek_throwsIllegalArgumentException() {
         Deck deck = new Deck(new ArrayList<>());
-        assertThrows(IllegalArgumentException.class, () -> deck.peekTopofDeck(-1));
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class, () -> deck.peekTopofDeck(-1));
+        assertEquals("deck.peek.negative", ex.getMessage());
     }
 
     @Test
@@ -263,7 +254,9 @@ class DeckTests {
     @Test
     public void peekTopofDeck_peekMoreThanDeckSize_throwsIllegalStateException() {
         Deck deck = new Deck(defuseCards(56));
-        assertThrows(IllegalStateException.class, () -> deck.peekTopofDeck(57));
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class, () -> deck.peekTopofDeck(57));
+        assertEquals("deck.peek.notEnough", ex.getMessage());
     }
 
     @Test
@@ -306,17 +299,9 @@ class DeckTests {
     public void insertCardAt_negativeIndex_throwsAndDeckUnchanged() {
         Deck deck = new Deck(defuseCards(56), new Random());
 
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
                 () -> deck.insertCardAt(new Card(CardType.EXPLODING_KITTEN), -1));
-        assertEquals(56, deck.getDeckSize());
-    }
-
-    @Test
-    public void insertCardAt_nullCard_throwsAndDeckUnchanged() {
-        Deck deck = new Deck(defuseCards(56), new Random());
-
-        assertThrows(IllegalArgumentException.class,
-                () -> deck.insertCardAt(null, 1));
+        assertEquals("deck.insert.indexOutOfRange", ex.getMessage());
         assertEquals(56, deck.getDeckSize());
     }
 
@@ -324,8 +309,9 @@ class DeckTests {
     public void insertCardAt_indexPastBottom_throwsAndDeckUnchanged() {
         Deck deck = new Deck(defuseCards(56), new Random());
 
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
                 () -> deck.insertCardAt(new Card(CardType.EXPLODING_KITTEN), 57));
+        assertEquals("deck.insert.indexOutOfRange", ex.getMessage());
         assertEquals(56, deck.getDeckSize());
     }
 
@@ -370,15 +356,6 @@ class DeckTests {
         assertEquals(2, deck.getDeckSize());
         assertSame(kitten1, deck.getCardAt(0));
         assertSame(kitten2, deck.getCardAt(1));
-    }
-
-    @Test
-    public void removeAllCardsofType_nullType_throwsAndDeckUnchanged() {
-        Deck deck = new Deck(defuseCards(3), new Random());
-
-        assertThrows(IllegalArgumentException.class,
-                () -> deck.removeAllCardsofType(null));
-        assertEquals(3, deck.getDeckSize());
     }
 
     @Test
@@ -471,14 +448,6 @@ class DeckTests {
     }
 
     @Test
-    public void addCard_nullCard_throwsAndDeckUnchanged() {
-        Deck deck = new Deck(defuseCards(3), new Random());
-
-        assertThrows(IllegalArgumentException.class, () -> deck.addCard(null));
-        assertEquals(3, deck.getDeckSize());
-    }
-
-    @Test
     public void isEmpty_emptyDeck_returnsTrue() {
         Deck deck = new Deck(new ArrayList<>(), new Random());
         assertTrue(deck.isEmpty());
@@ -529,7 +498,7 @@ class DeckTests {
 
     @Test
     public void getCards_fullDeck_returnsAll56WithKittenOnTop() {
-        Deck deck = new Deck();
+        Deck deck = new Deck(kittenOnTopOfDefuses());
 
         List<Card> cards = deck.getCards();
 

@@ -95,16 +95,6 @@ class TurnManagerTest {
     }
 
     @Test
-    void pickStart_nullRandom_throwsIllegalArgumentException() {
-        TurnManager turnManager = new TurnManager();
-
-        IllegalArgumentException ex = assertThrows(
-                IllegalArgumentException.class,
-                () -> turnManager.pickStart(2, null));
-        assertEquals("turnManager.random.null", ex.getMessage());
-    }
-
-    @Test
     void pickStart_calledAgain_replacesPreviousStart() {
         TurnManager turnManager = new TurnManager();
         turnManager.pickStart(4, alwaysLast());

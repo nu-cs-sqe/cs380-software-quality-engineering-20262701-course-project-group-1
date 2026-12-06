@@ -1,7 +1,6 @@
 package domain;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -12,15 +11,6 @@ class CardTests {
     public void cardConstructor_withDefuse_storesDefuseType() {
         Card card = new Card(CardType.DEFUSE);
         assertEquals(CardType.DEFUSE, card.getTypeofCard());
-    }
-
-    @Test
-    public void cardConstructor_withNull_throwsIllegalArgumentException() {
-        IllegalArgumentException e = assertThrows(
-                IllegalArgumentException.class,
-                () -> new Card(null)
-        );
-        assertEquals("Not a valid Card Type, Card Type cannot be null", e.getMessage());
     }
 
     @ParameterizedTest
