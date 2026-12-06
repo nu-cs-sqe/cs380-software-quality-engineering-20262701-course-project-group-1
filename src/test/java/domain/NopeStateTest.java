@@ -35,4 +35,14 @@ class NopeStateTest {
     void wasLastPlayNoped_newState_returnsFalse() {
         assertFalse(new NopeState().wasLastPlayNoped());
     }
+
+    @Test
+    void resolvePlay_afterOneNope_lastPlayWasNoped() {
+        NopeState nope = new NopeState();
+        nope.toggle();
+
+        nope.resolvePlay();
+
+        assertTrue(nope.wasLastPlayNoped());
+    }
 }

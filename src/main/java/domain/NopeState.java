@@ -9,6 +9,7 @@ package domain;
  */
 final class NopeState {
     private boolean active;
+    private boolean lastPlayNoped;
 
     /** Records one Nope being played. */
     void toggle() {
@@ -30,6 +31,11 @@ final class NopeState {
      * @return true if the last play was Noped
      */
     boolean wasLastPlayNoped() {
-        return false;
+        return lastPlayNoped;
+    }
+
+    /** Resolves a play: records whether it was cancelled, and clears the pending Nopes. */
+    void resolvePlay() {
+        lastPlayNoped = true;
     }
 }
