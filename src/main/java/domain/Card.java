@@ -15,7 +15,7 @@ public final class Card {
         this.type = type;
     }
 
-    public CardType getTypeofCard() {
+    public CardType getType() {
         return type;
     }
 }

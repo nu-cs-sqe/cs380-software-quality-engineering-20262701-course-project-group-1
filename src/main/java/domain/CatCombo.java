@@ -98,7 +98,7 @@ final class CatCombo {
             return Optional.empty();
         }
         Card picked = targetHand.get(random.nextInt(targetHand.size()));
-        Card stolen = target.removeCardOfType(picked.getTypeofCard());
+        Card stolen = target.removeCardOfType(picked.getType());
         current.addCard(stolen);
         return Optional.of(stolen);
     }

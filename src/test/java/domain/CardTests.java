@@ -10,13 +10,13 @@ class CardTests {
     @Test
     public void cardConstructor_withDefuse_storesDefuseType() {
         Card card = new Card(CardType.DEFUSE);
-        assertEquals(CardType.DEFUSE, card.getTypeofCard());
+        assertEquals(CardType.DEFUSE, card.getType());
     }
 
     @ParameterizedTest
     @EnumSource(CardType.class)
-    public void getTypeofCard_returnsTypeGivenAtConstruction(CardType type) {
+    public void getType_returnsTypeGivenAtConstruction(CardType type) {
         Card card = new Card(type);
-        assertEquals(type, card.getTypeofCard());
+        assertEquals(type, card.getType());
     }
 }

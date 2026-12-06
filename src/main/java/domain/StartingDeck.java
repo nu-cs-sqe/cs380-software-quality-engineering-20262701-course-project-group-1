@@ -44,15 +44,15 @@ final class StartingDeck {
      */
     Deck deal(List<Player> players) {
         Deck deck = new Deck(supply(), random);
-        List<Card> defuses = deck.removeAllCardsofType(CardType.DEFUSE);
-        deck.shuffleDeck();
+        List<Card> defuses = deck.removeAllOfType(CardType.DEFUSE);
+        deck.shuffle();
         dealHands(deck, players, defuses);
         addAll(deck, defuses);
         addCopies(deck, CardType.EXPLODING_KITTEN, players.size() - 1);
         for (CardType cat : GameRules.SPECIAL_CATS) {
             deck.addCard(new Card(cat));
         }
-        deck.shuffleDeck();
+        deck.shuffle();
         return deck;
     }
 

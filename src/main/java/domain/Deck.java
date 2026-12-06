@@ -30,7 +30,12 @@ public class Deck {
         this.random = random;
     }
 
-    public int getDeckSize() {
+    /**
+     * Returns how many cards are in the deck.
+     *
+     * @return the number of cards
+     */
+    public int size() {
         return cards.size();
     }
 
@@ -55,7 +60,7 @@ public class Deck {
     /**
      * Shuffles the deck using this deck's {@link Random}.
      */
-    public void shuffleDeck() {
+    public void shuffle() {
         Collections.shuffle(cards, random);
     }
 
@@ -68,7 +73,7 @@ public class Deck {
      * @throws IllegalStateException if the deck is empty or has fewer than {@code numberOfCards}
      *     cards
      */
-    public List<Card> peekTopofDeck(int numberOfCards) {
+    public List<Card> peekTop(int numberOfCards) {
         if (numberOfCards < 0) {
             throw new IllegalArgumentException(PEEK_NEGATIVE);
         }
@@ -103,12 +108,12 @@ public class Deck {
      * @param type the type of card to remove
      * @return the removed cards, in the order they were in the deck
      */
-    public List<Card> removeAllCardsofType(CardType type) {
+    public List<Card> removeAllOfType(CardType type) {
         List<Card> removed = new ArrayList<>();
         Iterator<Card> iterator = cards.iterator();
         while (iterator.hasNext()) {
             Card card = iterator.next();
-            if (card.getTypeofCard() == type) {
+            if (card.getType() == type) {
                 removed.add(card);
                 iterator.remove();
             }

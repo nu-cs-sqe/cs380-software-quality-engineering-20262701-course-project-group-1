@@ -262,7 +262,7 @@ class GameManagerTest {
     private static int countType(List<Card> cards, CardType type) {
         int count = 0;
         for (Card card : cards) {
-            if (card.getTypeofCard() == type) {
+            if (card.getType() == type) {
                 count++;
             }
         }
@@ -887,7 +887,7 @@ class GameManagerTest {
         assertFalse(a.getHand().contains(kitten));
         assertEquals(0, countType(a.getHand(), CardType.DEFUSE));
         List<Card> discard = manager.getDiscardPile();
-        assertEquals(CardType.DEFUSE, discard.get(discard.size() - 1).getTypeofCard());
+        assertEquals(CardType.DEFUSE, discard.get(discard.size() - 1).getType());
         assertSame(kitten, manager.getDrawPile().get(0));
         assertEquals("B", manager.getCurrentPlayer().getName());
     }
@@ -906,7 +906,7 @@ class GameManagerTest {
         List<Card> pile = manager.getDrawPile();
         assertSame(kitten, pile.get(pile.size() - 1));
         List<Card> discard = manager.getDiscardPile();
-        assertEquals(CardType.DEFUSE, discard.get(discard.size() - 1).getTypeofCard());
+        assertEquals(CardType.DEFUSE, discard.get(discard.size() - 1).getType());
         assertEquals("B", manager.getCurrentPlayer().getName());
     }
 
@@ -1048,7 +1048,7 @@ class GameManagerTest {
 
         assertTrue(turnEnded);
         List<Card> discard = manager.getDiscardPile();
-        assertEquals(CardType.GAMBLE_CAT, discard.get(discard.size() - 1).getTypeofCard());
+        assertEquals(CardType.GAMBLE_CAT, discard.get(discard.size() - 1).getType());
         assertEquals("B", manager.getCurrentPlayer().getName());
         assertEquals(pileBefore, manager.getDrawPile());
     }
@@ -1325,7 +1325,7 @@ class GameManagerTest {
         manager.startNewGame(List.of("A", "B"));
 
         List<Card> pile = manager.getDrawPile();
-        assertEquals(CardType.ATTACK, pile.get(pile.size() - 1).getTypeofCard());
+        assertEquals(CardType.ATTACK, pile.get(pile.size() - 1).getType());
     }
 
     @Test
@@ -1504,7 +1504,7 @@ class GameManagerTest {
         manager.playNope(b);
 
         List<Card> discard = manager.getDiscardPile();
-        assertEquals(CardType.NOPE, discard.get(discard.size() - 1).getTypeofCard());
+        assertEquals(CardType.NOPE, discard.get(discard.size() - 1).getType());
         assertEquals(nopesBefore - 1, countType(b.getHand(), CardType.NOPE));
         assertTrue(manager.isNoped());
         assertSame(a, manager.getCurrentPlayer());
@@ -1949,14 +1949,14 @@ class GameManagerTest {
         removeAllOfType(b, CardType.TACOCAT);
         a.addCard(new Card(CardType.TACOCAT));
         a.addCard(new Card(CardType.TACOCAT));
-        final CardType firstType = b.getHand().get(0).getTypeofCard();
+        final CardType firstType = b.getHand().get(0).getType();
         final int aHadBefore = countType(a.getHand(), firstType);
         final int bSizeBefore = b.getHand().size();
 
         Optional<Card> stolen = manager.playCatPair(CardType.TACOCAT, b);
 
         assertTrue(stolen.isPresent());
-        assertEquals(firstType, stolen.get().getTypeofCard());
+        assertEquals(firstType, stolen.get().getType());
         assertEquals(aHadBefore + 1, countType(a.getHand(), firstType));
         assertEquals(bSizeBefore - 1, b.getHand().size());
         assertEquals(2, countType(manager.getDiscardPile(), CardType.TACOCAT));
@@ -1976,11 +1976,11 @@ class GameManagerTest {
         b.addCard(new Card(CardType.TACOCAT));
         b.addCard(new Card(CardType.TACOCAT));
         List<Card> handA = a.getHand();
-        final CardType lastType = handA.get(handA.size() - 1).getTypeofCard();
+        final CardType lastType = handA.get(handA.size() - 1).getType();
 
         Optional<Card> stolen = manager.playCatPair(CardType.TACOCAT, a);
 
-        assertEquals(lastType, stolen.get().getTypeofCard());
+        assertEquals(lastType, stolen.get().getType());
     }
 
     @Test
@@ -2008,7 +2008,7 @@ class GameManagerTest {
         Player a = manager.getCurrentPlayer();
         Player b = manager.getPlayers().get(1);
         while (!b.getHand().isEmpty()) {
-            b.removeCardOfType(b.getHand().get(0).getTypeofCard());
+            b.removeCardOfType(b.getHand().get(0).getType());
         }
         removeAllOfType(a, CardType.TACOCAT);
         a.addCard(new Card(CardType.TACOCAT));
@@ -2037,7 +2037,7 @@ class GameManagerTest {
 
         Optional<Card> taken = manager.playCatTriple(CardType.TACOCAT, b, CardType.DEFUSE);
 
-        assertEquals(CardType.DEFUSE, taken.get().getTypeofCard());
+        assertEquals(CardType.DEFUSE, taken.get().getType());
         assertEquals(aDefusesBefore + 1, countType(a.getHand(), CardType.DEFUSE));
         assertEquals(bDefusesBefore - 1, countType(b.getHand(), CardType.DEFUSE));
         assertEquals(3, countType(manager.getDiscardPile(), CardType.TACOCAT));
@@ -3065,7 +3065,7 @@ class GameManagerTest {
         manager.placeOnTopOfDrawPile(new Card(CardType.EXPLODING_KITTEN));
         Card drawn = manager.drawCard();
 
-        assertEquals(CardType.EXPLODING_KITTEN, drawn.getTypeofCard());
+        assertEquals(CardType.EXPLODING_KITTEN, drawn.getType());
         assertTrue(b.getHand().contains(drawn));
         assertTrue(b.isAlive());
         assertSame(b, manager.getCurrentPlayer());

@@ -42,7 +42,7 @@ class CatComboTest {
     private static int countType(List<Card> cards, CardType type) {
         int count = 0;
         for (Card card : cards) {
-            if (card.getTypeofCard() == type) {
+            if (card.getType() == type) {
                 count++;
             }
         }
@@ -183,9 +183,9 @@ class CatComboTest {
 
         Optional<Card> stolen = new CatCombo(alwaysFirst()).stealRandom(a, b);
 
-        assertEquals(CardType.DEFUSE, stolen.orElseThrow().getTypeofCard());
+        assertEquals(CardType.DEFUSE, stolen.orElseThrow().getType());
         assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
-        assertEquals(CardType.ATTACK, b.getHand().get(0).getTypeofCard());
+        assertEquals(CardType.ATTACK, b.getHand().get(0).getType());
         assertEquals(1, b.getHand().size());
     }
 
@@ -196,7 +196,7 @@ class CatComboTest {
 
         Optional<Card> stolen = new CatCombo(alwaysLast()).stealRandom(a, b);
 
-        assertEquals(CardType.ATTACK, stolen.orElseThrow().getTypeofCard());
+        assertEquals(CardType.ATTACK, stolen.orElseThrow().getType());
         assertEquals(1, countType(a.getHand(), CardType.ATTACK));
         assertEquals(1, countType(b.getHand(), CardType.DEFUSE));
     }
@@ -208,7 +208,7 @@ class CatComboTest {
 
         Optional<Card> taken = new CatCombo(new Random()).takeNamed(a, b, CardType.DEFUSE);
 
-        assertEquals(CardType.DEFUSE, taken.orElseThrow().getTypeofCard());
+        assertEquals(CardType.DEFUSE, taken.orElseThrow().getType());
         assertEquals(1, countType(a.getHand(), CardType.DEFUSE));
         assertEquals(1, countType(b.getHand(), CardType.DEFUSE));
         assertEquals(1, countType(b.getHand(), CardType.NOPE));

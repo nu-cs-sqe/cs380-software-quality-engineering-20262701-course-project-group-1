@@ -55,7 +55,7 @@ class GameLoopTest {
     private static int indexOfType(Player player, CardType type) {
         List<Card> hand = player.getHand();
         for (int i = 0; i < hand.size(); i++) {
-            if (hand.get(i).getTypeofCard() == type) {
+            if (hand.get(i).getType() == type) {
                 return i;
             }
         }
@@ -960,7 +960,7 @@ class GameLoopTest {
     private static int countType(List<Card> cards, CardType type) {
         int count = 0;
         for (Card card : cards) {
-            if (card.getTypeofCard() == type) {
+            if (card.getType() == type) {
                 count++;
             }
         }

@@ -29,7 +29,7 @@ class StartingDeckTest {
     private static int countType(List<Card> cards, CardType type) {
         int count = 0;
         for (Card card : cards) {
-            if (card.getTypeofCard() == type) {
+            if (card.getType() == type) {
                 count++;
             }
         }
@@ -139,6 +139,6 @@ class StartingDeckTest {
         Deck pile = new StartingDeck(alwaysFirst()).deal(players);
 
         List<Card> cards = pile.getCards();
-        assertEquals(CardType.ATTACK, cards.get(cards.size() - 1).getTypeofCard());
+        assertEquals(CardType.ATTACK, cards.get(cards.size() - 1).getType());
     }
 }

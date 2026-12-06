@@ -148,7 +148,7 @@ public class GameLoop {
             printer.printMessage("gameLoop.invalidCardIndex");
             return;
         }
-        CardType type = hand.get(index.getAsInt()).getTypeofCard();
+        CardType type = hand.get(index.getAsInt()).getType();
         if (type.isRegularCat()) {
             playCats(type);
             return;
@@ -247,7 +247,7 @@ public class GameLoop {
         if (gameManager.wasLastPlayNoped()) {
             printer.printMessage("gameLoop.cardNoped", cat);
         } else if (stolen.isPresent()) {
-            printer.printMessage("gameLoop.stole", stolen.get().getTypeofCard());
+            printer.printMessage("gameLoop.stole", stolen.get().getType());
         } else {
             printer.printMessage("gameLoop.nothingToSteal");
         }
@@ -384,8 +384,8 @@ public class GameLoop {
     private void drawForCurrentPlayer() {
         Player beforeDraw = gameManager.getCurrentPlayer();
         Card drawn = gameManager.drawCard();
-        printer.printMessage("gameLoop.drew", drawn.getTypeofCard());
-        if (drawn.getTypeofCard() != CardType.EXPLODING_KITTEN) {
+        printer.printMessage("gameLoop.drew", drawn.getType());
+        if (drawn.getType() != CardType.EXPLODING_KITTEN) {
             return;
         }
         if (!beforeDraw.isAlive()) {

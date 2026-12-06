@@ -59,7 +59,7 @@ public class Player {
      */
     public Card removeCardOfType(CardType type) {
         for (int i = 0; i < hand.size(); i++) {
-            if (hand.get(i).getTypeofCard() == type) {
+            if (hand.get(i).getType() == type) {
                 return hand.remove(i);
             }
         }
@@ -85,7 +85,7 @@ public class Player {
     public int countOf(CardType type) {
         int count = 0;
         for (Card card : hand) {
-            if (card.getTypeofCard() == type) {
+            if (card.getType() == type) {
                 count++;
             }
         }

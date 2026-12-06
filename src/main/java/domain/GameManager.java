@@ -126,7 +126,7 @@ public class GameManager {
      */
     public void playShuffle() {
         if (playFromHand(CardType.SHUFFLE)) {
-            deck.shuffleDeck();
+            deck.shuffle();
         }
     }
 
@@ -185,7 +185,7 @@ public class GameManager {
         if (!playFromHand(CardType.SEE_THE_FUTURE)) {
             return new ArrayList<>();
         }
-        return deck.peekTopofDeck(SEE_THE_FUTURE_COUNT);
+        return deck.peekTop(SEE_THE_FUTURE_COUNT);
     }
 
     /**
@@ -203,7 +203,7 @@ public class GameManager {
         requireStarted();
         requireNoKittenPending();
         Card card = deck.drawCard();
-        if (card.getTypeofCard() != CardType.EXPLODING_KITTEN) {
+        if (card.getType() != CardType.EXPLODING_KITTEN) {
             keepDrawnCard(card);
         } else if (canDefuse()) {
             holdKittenForDefuse(card);
@@ -306,7 +306,7 @@ public class GameManager {
      */
     public int getDrawPileSize() {
         requireStarted();
-        return deck.getDeckSize();
+        return deck.size();
     }
 
     /**
@@ -484,7 +484,7 @@ public class GameManager {
     }
 
     private void requireReinsertIndexInRange(int reinsertIndex) {
-        if (reinsertIndex < 0 || reinsertIndex > deck.getDeckSize()) {
+        if (reinsertIndex < 0 || reinsertIndex > deck.size()) {
             throw new IllegalArgumentException(INVALID_REINSERT_INDEX);
         }
     }

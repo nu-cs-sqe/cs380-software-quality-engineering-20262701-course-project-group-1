@@ -57,7 +57,7 @@ class DeckTests {
         Card drawn = deck.drawCard();
 
         assertSame(defuse, drawn);
-        assertEquals(0, deck.getDeckSize());
+        assertEquals(0, deck.size());
     }
 
     @Test
@@ -69,7 +69,7 @@ class DeckTests {
         Card drawn = deck.drawCard();
 
         assertSame(defuse, drawn);
-        assertEquals(1, deck.getDeckSize());
+        assertEquals(1, deck.size());
         assertSame(kitten, deck.getCardAt(0));
     }
 
@@ -79,15 +79,15 @@ class DeckTests {
 
         Card expectedTop = deck.getCardAt(0);
         List<Card> expectedRemaining = new ArrayList<>();
-        for (int i = 1; i < deck.getDeckSize(); i++) {
+        for (int i = 1; i < deck.size(); i++) {
             expectedRemaining.add(deck.getCardAt(i));
         }
 
         Card drawn = deck.drawCard();
 
         assertSame(expectedTop, drawn);
-        assertEquals(CardType.EXPLODING_KITTEN, drawn.getTypeofCard());
-        assertEquals(55, deck.getDeckSize());
+        assertEquals(CardType.EXPLODING_KITTEN, drawn.getType());
+        assertEquals(55, deck.size());
         for (int i = 0; i < expectedRemaining.size(); i++) {
             assertSame(expectedRemaining.get(i), deck.getCardAt(i));
         }
@@ -95,37 +95,37 @@ class DeckTests {
 
     @ParameterizedTest
     @ValueSource(ints = {0, 1, 3, 56})
-    public void getDeckSize_returnsNumberOfCardsInDeck(int size) {
+    public void size_returnsNumberOfCardsInDeck(int size) {
         List<Card> cards = new ArrayList<>();
         for (int i = 0; i < size; i++) {
             cards.add(new Card(CardType.DEFUSE));
         }
         Deck deck = new Deck(cards);
 
-        assertEquals(size, deck.getDeckSize());
+        assertEquals(size, deck.size());
     }
 
     @Test
-    public void shuffleDeck_emptyDeck_remainsEmpty() {
+    public void shuffle_emptyDeck_remainsEmpty() {
         Deck deck = new Deck(new ArrayList<>());
 
-        assertDoesNotThrow(deck::shuffleDeck);
-        assertEquals(0, deck.getDeckSize());
+        assertDoesNotThrow(deck::shuffle);
+        assertEquals(0, deck.size());
     }
 
     @Test
-    public void shuffleDeck_oneCard_sameCardRemains() {
+    public void shuffle_oneCard_sameCardRemains() {
         Card defuse = new Card(CardType.DEFUSE);
         Deck deck = new Deck(List.of(defuse));
 
-        deck.shuffleDeck();
+        deck.shuffle();
 
-        assertEquals(1, deck.getDeckSize());
+        assertEquals(1, deck.size());
         assertSame(defuse, deck.getCardAt(0));
     }
 
     @Test
-    public void shuffleDeck_twoCards_reordersUsingRandom() {
+    public void shuffle_twoCards_reordersUsingRandom() {
         Card defuse = new Card(CardType.DEFUSE);
         Card kitten = new Card(CardType.EXPLODING_KITTEN);
 
@@ -134,9 +134,9 @@ class DeckTests {
         replay(random);
 
         Deck deck = new Deck(List.of(defuse, kitten), random);
-        deck.shuffleDeck();
+        deck.shuffle();
 
-        assertEquals(2, deck.getDeckSize());
+        assertEquals(2, deck.size());
         assertSame(kitten, deck.getCardAt(0));
         assertSame(defuse, deck.getCardAt(1));
         verify(random);
@@ -144,7 +144,7 @@ class DeckTests {
 
 
     @Test
-    public void shuffleDeck_fullDeck_sameCardsNewOrder() {
+    public void shuffle_fullDeck_sameCardsNewOrder() {
         List<Card> original = new ArrayList<>();
         original.add(new Card(CardType.EXPLODING_KITTEN));
         for (int i = 0; i < 55; i++) {
@@ -158,10 +158,10 @@ class DeckTests {
         replay(random);
 
         Deck deck = new Deck(original, random);
-        deck.shuffleDeck();
+        deck.shuffle();
 
         // same size
-        assertEquals(56, deck.getDeckSize());
+        assertEquals(56, deck.size());
 
         // new order: rotated by one, top card moved to the bottom
         for (int i = 0; i < 55; i++) {
@@ -171,8 +171,8 @@ class DeckTests {
 
         // duplicates still present
         int defuseCount = 0;
-        for (int i = 0; i < deck.getDeckSize(); i++) {
-            if (deck.getCardAt(i).getTypeofCard() == CardType.DEFUSE) {
+        for (int i = 0; i < deck.size(); i++) {
+            if (deck.getCardAt(i).getType() == CardType.DEFUSE) {
                 defuseCount++;
             }
         }
@@ -182,80 +182,80 @@ class DeckTests {
     }
 
     @Test
-    public void peekTopofDeck_emptyDeckPeekZero_throwsIllegalStateException() {
+    public void peekTop_emptyDeckPeekZero_throwsIllegalStateException() {
         Deck deck = new Deck(new ArrayList<>());
         IllegalStateException ex = assertThrows(
-                IllegalStateException.class, () -> deck.peekTopofDeck(0));
+                IllegalStateException.class, () -> deck.peekTop(0));
         assertEquals("deck.peek.empty", ex.getMessage());
     }
 
     @Test
-    public void peekTopofDeck_negativePeek_throwsIllegalArgumentException() {
+    public void peekTop_negativePeek_throwsIllegalArgumentException() {
         Deck deck = new Deck(new ArrayList<>());
         IllegalArgumentException ex = assertThrows(
-                IllegalArgumentException.class, () -> deck.peekTopofDeck(-1));
+                IllegalArgumentException.class, () -> deck.peekTop(-1));
         assertEquals("deck.peek.negative", ex.getMessage());
     }
 
     @Test
-    public void peekTopofDeck_oneCardPeekZero_returnsEmptyList() {
+    public void peekTop_oneCardPeekZero_returnsEmptyList() {
         Deck deck = new Deck(defuseCards(1));
 
-        List<Card> peeked = deck.peekTopofDeck(0);
+        List<Card> peeked = deck.peekTop(0);
 
         assertTrue(peeked.isEmpty());
-        assertEquals(1, deck.getDeckSize());
+        assertEquals(1, deck.size());
     }
 
     @Test
-    public void peekTopofDeck_twoCardsPeekOne_returnsTopCard() {
+    public void peekTop_twoCardsPeekOne_returnsTopCard() {
         List<Card> cards = defuseCards(2);
         Deck deck = new Deck(cards);
 
-        List<Card> peeked = deck.peekTopofDeck(1);
+        List<Card> peeked = deck.peekTop(1);
 
         assertTopCards(cards, peeked, 1);
-        assertEquals(2, deck.getDeckSize());
+        assertEquals(2, deck.size());
     }
 
     @Test
-    public void peekTopofDeck_fullDeckPeekThree_returnsTopThree() {
+    public void peekTop_fullDeckPeekThree_returnsTopThree() {
         List<Card> cards = defuseCards(56);
         Deck deck = new Deck(cards);
 
-        List<Card> peeked = deck.peekTopofDeck(3);
+        List<Card> peeked = deck.peekTop(3);
 
         assertTopCards(cards, peeked, 3);
-        assertEquals(56, deck.getDeckSize());
+        assertEquals(56, deck.size());
     }
 
     @Test
-    public void peekTopofDeck_fullDeckPeekAllButOne_returnsTop55() {
+    public void peekTop_fullDeckPeekAllButOne_returnsTop55() {
         List<Card> cards = defuseCards(56);
         Deck deck = new Deck(cards);
 
-        List<Card> peeked = deck.peekTopofDeck(55);
+        List<Card> peeked = deck.peekTop(55);
 
         assertTopCards(cards, peeked, 55);
-        assertEquals(56, deck.getDeckSize());
+        assertEquals(56, deck.size());
     }
 
     @Test
-    public void peekTopofDeck_fullDeckPeekAll_returnsWholeDeck() {
+    public void peekTop_fullDeckPeekAll_returnsWholeDeck() {
         List<Card> cards = defuseCards(56);
         Deck deck = new Deck(cards);
 
-        List<Card> peeked = deck.peekTopofDeck(56);
+        List<Card> peeked = deck.peekTop(56);
 
         assertTopCards(cards, peeked, 56);
-        assertEquals(56, deck.getDeckSize());
+        assertEquals(56, deck.size());
     }
 
     @Test
-    public void peekTopofDeck_peekMoreThanDeckSize_throwsIllegalStateException() {
+    public void peekTop_peekMoreThanDeckSize_throwsIllegalStateException() {
         Deck deck = new Deck(defuseCards(56));
         IllegalStateException ex = assertThrows(
-                IllegalStateException.class, () -> deck.peekTopofDeck(57));
+                IllegalStateException.class, () -> deck.peekTop(57));
         assertEquals("deck.peek.notEnough", ex.getMessage());
     }
 
@@ -266,7 +266,7 @@ class DeckTests {
 
         deck.insertCardAt(kitten, 0);
 
-        assertEquals(57, deck.getDeckSize());
+        assertEquals(57, deck.size());
         assertSame(kitten, deck.getCardAt(0));
     }
 
@@ -278,7 +278,7 @@ class DeckTests {
 
         deck.insertCardAt(kitten, 1);
 
-        assertEquals(57, deck.getDeckSize());
+        assertEquals(57, deck.size());
         assertSame(original.get(0), deck.getCardAt(0));
         assertSame(kitten, deck.getCardAt(1));
         assertSame(original.get(1), deck.getCardAt(2));
@@ -291,7 +291,7 @@ class DeckTests {
 
         deck.insertCardAt(kitten, 56);
 
-        assertEquals(57, deck.getDeckSize());
+        assertEquals(57, deck.size());
         assertSame(kitten, deck.getCardAt(56));
     }
 
@@ -302,7 +302,7 @@ class DeckTests {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
                 () -> deck.insertCardAt(new Card(CardType.EXPLODING_KITTEN), -1));
         assertEquals("deck.insert.indexOutOfRange", ex.getMessage());
-        assertEquals(56, deck.getDeckSize());
+        assertEquals(56, deck.size());
     }
 
     @Test
@@ -312,54 +312,54 @@ class DeckTests {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
                 () -> deck.insertCardAt(new Card(CardType.EXPLODING_KITTEN), 57));
         assertEquals("deck.insert.indexOutOfRange", ex.getMessage());
-        assertEquals(56, deck.getDeckSize());
+        assertEquals(56, deck.size());
     }
 
     @Test
-    public void removeAllCardsofType_emptyDeck_returnsEmptyList() {
+    public void removeAllOfType_emptyDeck_returnsEmptyList() {
         Deck deck = new Deck(new ArrayList<>(), new Random());
 
-        List<Card> removed = deck.removeAllCardsofType(CardType.DEFUSE);
+        List<Card> removed = deck.removeAllOfType(CardType.DEFUSE);
 
         assertTrue(removed.isEmpty());
-        assertEquals(0, deck.getDeckSize());
+        assertEquals(0, deck.size());
     }
 
     @Test
-    public void removeAllCardsofType_noMatches_returnsEmptyListDeckUnchanged() {
+    public void removeAllOfType_noMatches_returnsEmptyListDeckUnchanged() {
         List<Card> original = List.of(
                 new Card(CardType.EXPLODING_KITTEN),
                 new Card(CardType.EXPLODING_KITTEN),
                 new Card(CardType.EXPLODING_KITTEN));
         Deck deck = new Deck(original, new Random());
 
-        List<Card> removed = deck.removeAllCardsofType(CardType.DEFUSE);
+        List<Card> removed = deck.removeAllOfType(CardType.DEFUSE);
 
         assertTrue(removed.isEmpty());
-        assertEquals(3, deck.getDeckSize());
+        assertEquals(3, deck.size());
         for (int i = 0; i < 3; i++) {
             assertSame(original.get(i), deck.getCardAt(i));
         }
     }
 
     @Test
-    public void removeAllCardsofType_oneMatch_returnsItAndRemovesFromDeck() {
+    public void removeAllOfType_oneMatch_returnsItAndRemovesFromDeck() {
         Card kitten1 = new Card(CardType.EXPLODING_KITTEN);
         Card defuse = new Card(CardType.DEFUSE);
         Card kitten2 = new Card(CardType.EXPLODING_KITTEN);
         Deck deck = new Deck(List.of(kitten1, defuse, kitten2), new Random());
 
-        List<Card> removed = deck.removeAllCardsofType(CardType.DEFUSE);
+        List<Card> removed = deck.removeAllOfType(CardType.DEFUSE);
 
         assertEquals(1, removed.size());
         assertSame(defuse, removed.get(0));
-        assertEquals(2, deck.getDeckSize());
+        assertEquals(2, deck.size());
         assertSame(kitten1, deck.getCardAt(0));
         assertSame(kitten2, deck.getCardAt(1));
     }
 
     @Test
-    public void removeAllCardsofType_fullDeckKittensAtTopAndBottom_removesBoth() {
+    public void removeAllOfType_fullDeckKittensAtTopAndBottom_removesBoth() {
         Card kitten1 = new Card(CardType.EXPLODING_KITTEN);
         Card kitten2 = new Card(CardType.EXPLODING_KITTEN);
         List<Card> defuses = defuseCards(54);
@@ -370,19 +370,19 @@ class DeckTests {
         original.add(kitten2);
         Deck deck = new Deck(original, new Random());
 
-        List<Card> removed = deck.removeAllCardsofType(CardType.EXPLODING_KITTEN);
+        List<Card> removed = deck.removeAllOfType(CardType.EXPLODING_KITTEN);
 
         assertEquals(2, removed.size());
         assertSame(kitten1, removed.get(0));
         assertSame(kitten2, removed.get(1));
-        assertEquals(54, deck.getDeckSize());
+        assertEquals(54, deck.size());
         for (int i = 0; i < 54; i++) {
             assertSame(defuses.get(i), deck.getCardAt(i));
         }
     }
 
     @Test
-    public void removeAllCardsofType_fullDeckTwoAdjacentKittens_removesBoth() {
+    public void removeAllOfType_fullDeckTwoAdjacentKittens_removesBoth() {
         Card kitten1 = new Card(CardType.EXPLODING_KITTEN);
         Card kitten2 = new Card(CardType.EXPLODING_KITTEN);
         List<Card> defuses = defuseCards(54);
@@ -393,12 +393,12 @@ class DeckTests {
         original.addAll(defuses);
         Deck deck = new Deck(original, new Random());
 
-        List<Card> removed = deck.removeAllCardsofType(CardType.EXPLODING_KITTEN);
+        List<Card> removed = deck.removeAllOfType(CardType.EXPLODING_KITTEN);
 
         assertEquals(2, removed.size());
         assertSame(kitten1, removed.get(0));
         assertSame(kitten2, removed.get(1));
-        assertEquals(54, deck.getDeckSize());
+        assertEquals(54, deck.size());
         for (int i = 0; i < 54; i++) {
             assertSame(defuses.get(i), deck.getCardAt(i));
         }
@@ -411,7 +411,7 @@ class DeckTests {
 
         deck.addCard(defuse);
 
-        assertEquals(1, deck.getDeckSize());
+        assertEquals(1, deck.size());
         assertSame(defuse, deck.getCardAt(0));
     }
 
@@ -423,7 +423,7 @@ class DeckTests {
 
         deck.addCard(defuse);
 
-        assertEquals(4, deck.getDeckSize());
+        assertEquals(4, deck.size());
         for (int i = 0; i < 3; i++) {
             assertSame(original.get(i), deck.getCardAt(i));
         }
@@ -440,8 +440,8 @@ class DeckTests {
 
         deck.addCard(newKitten);
 
-        assertEquals(57, deck.getDeckSize());
-        List<Card> kittens = deck.removeAllCardsofType(CardType.EXPLODING_KITTEN);
+        assertEquals(57, deck.size());
+        List<Card> kittens = deck.removeAllOfType(CardType.EXPLODING_KITTEN);
         assertEquals(2, kittens.size());
         assertSame(existingKitten, kittens.get(0));
         assertSame(newKitten, kittens.get(1));
@@ -493,7 +493,7 @@ class DeckTests {
 
         deck.getCards().clear();
 
-        assertEquals(3, deck.getDeckSize());
+        assertEquals(3, deck.size());
     }
 
     @Test
@@ -503,6 +503,6 @@ class DeckTests {
         List<Card> cards = deck.getCards();
 
         assertEquals(56, cards.size());
-        assertEquals(CardType.EXPLODING_KITTEN, cards.get(0).getTypeofCard());
+        assertEquals(CardType.EXPLODING_KITTEN, cards.get(0).getType());
     }
 }

@@ -19,7 +19,7 @@ The public no-argument constructor built 1 Exploding Kitten and 55 Defuse cards,
 | ~~Test Case 3~~  |         ~~new Deck()~~        |        ~~Deck Size == 56 cards, Last Card Defuse~~      | Removed (test-only constructor: nothing outside the tests used it; tests now build decks with `Deck(List<Card>)`) |
 
 
-### Method under test: `shuffleDeck()`
+### Method under test: `shuffle()`
 
 |              | Input | Expected output | 
 |--------------|---------------------|-----------------|
@@ -49,7 +49,7 @@ The public no-argument constructor built 1 Exploding Kitten and 55 Defuse cards,
 | Test Case 3  |         Deck w/ 2 card, [Defuse, Exploding_Kitten], Top Card Defuse             |         Defuse, Deck [Exploding_Kitten]        | :white_check_mark:|
 | Test Case 4  |         Deck w/ 56 cards, Defuse at top              |         Defuse, Deck remains same w/ Defuse removed       | :white_check_mark:|
 
-### Method under test: `getDeckSize()`
+### Method under test: `size()`
 
 |              | Input | Expected output | 
 |--------------|---------------------|-----------------|
@@ -64,7 +64,7 @@ The public no-argument constructor built 1 Exploding Kitten and 55 Defuse cards,
 | Test Case 3  |         Deck w/ 3 cards           |         16        | :white_check_mark: |
 | Test Case 4  |         Deck w/ 56 cards     |         37      | :white_check_mark:|
 
-### Method under test: `peekTopofDeck()`
+### Method under test: `peekTop()`
 
 |              | Input | Expected output | 
 |--------------|---------------------|-----------------|
@@ -102,18 +102,18 @@ The public no-argument constructor built 1 Exploding Kitten and 55 Defuse cards,
 |--------------|---------------------|-----------------|---------------------------|
 | Test Case 1  |          empty deck, addCard(new Card(Defuse))       |      Deck Size == 1          | :white_check_mark: |
 | Test Case 2  |          deck w/ 3 cards, addCard(new Card(Defuse))            |        Deck Size == 4, added card present all original cards remain         |:white_check_mark:|
-| Test Case 3  |         deck w/ 56 and a Exploding Kitten Present, addCard(new Card(Exploding Kitten))               |         Deck Size == 16, removeAllCardsofType.size() == 2       | :white_check_mark: |
+| Test Case 3  |         deck w/ 56 and a Exploding Kitten Present, addCard(new Card(Exploding Kitten))               |         Deck Size == 16, removeAllOfType.size() == 2       | :white_check_mark: |
 | ~~Test Case 4~~  |          ~~deck w/ 3 cards, addCard(null)~~            |        ~~IllegalArgumentException~~        | Removed (Week 6 instructor feedback: no null checks; null is not passed around) |
 
 
-### Method under test: `removeAllCardsofType()`
+### Method under test: `removeAllOfType()`
 
 |              | State of the System | Expected output | Implemented?              |
 |--------------|---------------------|-----------------|---------------------------|
 | Test Case 1  |          empty deck, Defuse      |      empty list      | :white_check_mark: |
 | Test Case 2  |          deck w/ 3 cards but no Defuse, Defuse          |        empty list       | :white_check_mark:  |
 | Test Case 3  |         deck containing a defuse, Defuse            |        List of a Single Defuse Card      | :white_check_mark:|
-| ~~Test Case 4~~  |          ~~deck w/ 3 cards, removeAllCardsofType(null)~~            |        ~~IllegalArgumentException~~        | Removed (Week 6 instructor feedback: no null checks; null is not passed around) |
+| ~~Test Case 4~~  |          ~~deck w/ 3 cards, removeAllOfType(null)~~            |        ~~IllegalArgumentException~~        | Removed (Week 6 instructor feedback: no null checks; null is not passed around) |
 | Test Case 5  |          deck w/ 56 cards contains two exploding kittens top and bottom of deck, Exploding_Kitten       |       List of two exploding kittens       |:white_check_mark:  |
 | Test Case 6  |          deck w/ 56 cards contains two exploding kittens next to each other at top, Exploding_Kitten       |       List of two exploding kittens       |:white_check_mark:  |
 
@@ -131,5 +131,5 @@ The public no-argument constructor built 1 Exploding Kitten and 55 Defuse cards,
 |--------------|---------------------|-----------------|---------------------------|
 | Test Case 1  |          empty deck          |      empty list      | :white_check_mark: |
 | Test Case 2  |          deck w/ 3 cards [Defuse, Exploding_Kitten, See_The_Future]          |      same 3 cards, same order (top first)      | :white_check_mark: |
-| Test Case 3  |          deck w/ 3 cards, getCards().clear()          |      getDeckSize() still 3      | :white_check_mark: |
+| Test Case 3  |          deck w/ 3 cards, getCards().clear()          |      size() still 3      | :white_check_mark: |
 | Test Case 4  |          deck w/ 56 cards (Exploding_Kitten on top of 55 Defuse)          |      list of 56 cards, first is Exploding_Kitten      | :white_check_mark: |
