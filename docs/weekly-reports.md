@@ -73,8 +73,17 @@
 3. [done] Yutong: Cat cards, merged ([#59](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/59)), Nope card, merged ([#58](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/58]))
 4. [50%] Ethan: Reviewed ([#59](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/59)), Custom Card Bomb Squad Cat in progress
 
-# One section per week until the last week of class (the week before the Finals week)
+# Week 10 (11/30/2026-12/06/2026)
 
+**Progress**:
+1. [done] Ethan: Skip merged ([#60](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/60)); custom card Bomb Squad Cat with BVA and TDD, merged ([#67](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/67)); hooked Skip and Bomb Squad Cat into `GameLoop` with GameLoop tests ([#69](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/69)); reviewed and merged i18n ([#66](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/66))
+2. [done] Yutong: custom card Kitty Litter with BVA and TDD, merged ([#64](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/64)); i18n with Simplified Chinese: `Messages`, `LanguageMenu`, Chinese output for `TerminalPrinting` and `GameLoop`, translated card names, fallback to English ([#66](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/66)); reviewed and merged [#62](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/62), [#69](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/69), [#70](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/70), [#71](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/71)
+3. [done] Connor: killed the `cancelExtraDraw` mutant ([#62](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/62)); README and docs update: full rules, house rules, alternate win condition, coverage/mutation/SpotBugs exceptions ([#70](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/70)); big Clean Code refactor of `GameManager` and `GameLoop`, pulling logic out into `CatCombo`, `BombSquadCharge`, and `NopeState` with BVA and TDD, plus Checkstyle/SpotBugs fixes ([#71](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-1/pull/71))
+4. [not started] Yutong: integration tests for at least 2 main features
+
+**Other**: All planned cards (base cards and all three custom cards) and both win conditions are now on main, and the game can be played in English or Simplified Chinese. Tomorrow we will focus on integration testing, a last pass on Clean Code, and checking that Checkstyle, SpotBugs, JaCoCo, and PIT are all clean before the final submission.
+
+# One section per week until the last week of class (the week before the Finals week)
 
 # Week X (XX/XX/2026-XX/XX/2026) TEMPLATE (You can change the format to whatever the team likes better)
 **Planning and Progress Tracking**:
