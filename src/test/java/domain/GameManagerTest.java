@@ -3351,7 +3351,7 @@ class GameManagerTest {
     }
 
     @Test
-    void playReverse_thenReverseFromD_returnsToAAndRestoresClockwise() {
+    void playReverse_thenReverseFromD_returnsToFirstPlayerAndRestoresClockwise() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C", "D"));
         manager.getCurrentPlayer().addCard(new Card(CardType.REVERSE));
@@ -3382,7 +3382,7 @@ class GameManagerTest {
     }
 
     @Test
-    void playReverse_fromCWithBEliminated_skipsDeadSeatToA() {
+    void playReverse_fromThirdPlayer_whenMiddleSeatEliminated_skipsDeadSeatToFirstPlayer() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B", "C"));
         eliminateSecondPlayerThroughPlay(manager);
