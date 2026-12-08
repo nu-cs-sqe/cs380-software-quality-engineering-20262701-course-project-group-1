@@ -3266,4 +3266,67 @@ class GameManagerTest {
         assertEquals(-1, manager.getDirection());
         assertEquals(pileBefore, manager.getDrawPile());
     }
+
+    @Test
+    void playReverse_fourPlayersFromD_passesToC() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B", "C", "D"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.REVERSE));
+
+        manager.playReverse();
+
+        assertEquals("C", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(-1, manager.getDirection());
+    }
+
+    @Test
+    void playReverse_twoReversesInHand_removesOnlyOne() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.REVERSE));
+        a.addCard(new Card(CardType.REVERSE));
+
+        manager.playReverse();
+
+        assertEquals(1, countType(a.getHand(), CardType.REVERSE));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.REVERSE));
+    }
+
+    @Test
+    void playReverse_whileUnderAttack_cancelsOneOwedTurnAndFlips() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
+        manager.playAttack();
+        manager.getCurrentPlayer().addCard(new Card(CardType.REVERSE));
+
+        manager.playReverse();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(-1, manager.getDirection());
+    }
+
+    @Test
+    void playReverse_twiceWhileUnderAttack_advancesAfterSecondAndFlipsBack() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.ATTACK));
+        manager.playAttack();
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.REVERSE));
+        b.addCard(new Card(CardType.REVERSE));
+
+        manager.playReverse();
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(-1, manager.getDirection());
+
+        manager.playReverse();
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(1, manager.getDirection());
+    }
 }
