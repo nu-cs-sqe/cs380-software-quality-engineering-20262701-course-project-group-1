@@ -145,4 +145,11 @@ class MessagesTest {
 
         assertEquals("攻击", messages.cardName(CardType.ATTACK));
     }
+
+    @Test
+    void cardName_chineseReverse_returnsChineseName() {
+        Messages messages = new Messages("testmessages", Locale.SIMPLIFIED_CHINESE);
+
+        assertEquals("逆转", messages.cardName(CardType.REVERSE));
+    }
 }

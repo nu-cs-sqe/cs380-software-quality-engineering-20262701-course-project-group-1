@@ -42,7 +42,7 @@ Tests use a separate test bundle (`src/test/resources/testmessages*.properties`)
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
 | TC15 | Simplified Chinese; `CardType.ATTACK` | `"攻击"` | yes          |
-| TC16 | Simplified Chinese; `CardType.REVERSE` | `"逆转"` | no |
+| TC16 | Simplified Chinese; `CardType.REVERSE` | `"逆转"` | yes |
 
 ---
 

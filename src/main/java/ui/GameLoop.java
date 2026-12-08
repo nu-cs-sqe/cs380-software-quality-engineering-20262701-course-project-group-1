@@ -335,6 +335,9 @@ public class GameLoop {
             case SKIP:
                 gameManager.playSkip();
                 break;
+            case REVERSE:
+                gameManager.playReverse();
+                break;
             case SHUFFLE:
                 gameManager.playShuffle();
                 break;
