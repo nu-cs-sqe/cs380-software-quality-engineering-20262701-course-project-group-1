@@ -33,6 +33,5 @@ PIT targets the `domain` package (`targetClasses = domain.*`). All 254 mutants a
 The `ui` package (View layer) is not mutation tested, for the same reason it is excluded from the coverage requirement.
 
 ### Others
-SpotBugs findings excluded on purpose (`config/spotbugs/excludeFilter.xml`):
-- **`EI_EXPOSE_REP2` in the `ui` package:** `GameLoop` and `TerminalPrinting` keep the `GameManager`, `Scanner` and `PrintStream` they are given. This is dependency injection by design, so tests can pass in their own objects.
-- **`RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT` in test classes:** `assertThrows(..., () -> obj.method())` calls a method only to check that it throws, so its return value is ignored on purpose.
+SpotBugs finding excluded on purpose (`config/spotbugs/excludeFilter.xml`):
+- **`EI_EXPOSE_REP2` in the `ui` package:** `GameLoop`, `TerminalPrinting` and `LanguageMenu` keep the `Scanner` and `PrintStream` they are given. This is dependency injection by design, so tests can pass in their own objects.
