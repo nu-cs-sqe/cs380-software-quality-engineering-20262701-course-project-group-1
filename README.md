@@ -15,20 +15,20 @@
 
 ## Exceptions
 ### Code Coverage
-Every class in the `domain` package (the game logic: `Card`, `CardType`, `Deck`, `GameManager`, `GameRules`, `Player`, `TurnManager`) has 100% branch and line coverage.
+Every class in the `domain` package (the game logic: `BombSquadCharge`, `Card`, `CardType`, `CatCombo`, `Deck`, `GameManager`, `GameRules`, `NopeState`, `Player`, `StartingDeck`, `TurnManager`) has 100% branch and line coverage.
 
-The `ui` package is the View layer (terminal input and output), so it is excluded from the 100% requirement. It is still tested by `GameLoopTest`, `TerminalPrintingTest`, `LanguageMenuTest` and `MessagesTest`:
+The `ui` package is the View layer (terminal input and output), so it is excluded from the 100% requirement. It is still tested by `GameLoopTest`, `TerminalPrintingTest`, `LanguageMenuTest` and `MessagesTest`, and by the integration tests `PlayRoundIntegrationTest` and `ChineseFullGameIntegrationTest`:
 
 | Class | Branch coverage | Not covered |
 | --- | --- | --- |
-| `ui.LanguageMenu` | 14/14 (100%) | — |
+| `ui.LanguageMenu` | 18/18 (100%) | — |
 | `ui.Messages` | 8/8 (100%) | — |
-| `ui.GameLoop` | 120/133 (90%) | A non-number or too-large player count; a negative card index; input ending early at the name, hot-seat, Nope and reinsert prompts; a non-number or rejected reinsert index; naming an eliminated player as a cat-combo target |
+| `ui.GameLoop` | 114/125 (91%) | A non-number or too-large player count; input ending early at the name, hot-seat, cat-combo, Nope and reinsert prompts; naming an eliminated player as a cat-combo target; an eliminated player holding a Nope; naming a card by its constant name instead of its display name |
 | `ui.TerminalPrinting` | 15/16 (94%) | `printSetup` printing an eliminated player |
 | `ui.Main` | no branches; 6/7 lines | `main(String[])` itself, which only calls `run(System.in, System.out)`; `run` is tested |
 
 ### Mutation Testing
-PIT targets the `domain` package (`targetClasses = domain.*`). All 230 mutants are killed (100%), so no equivalent mutants are excluded.
+PIT targets the `domain` package (`targetClasses = domain.*`). All 254 mutants are killed (100%), so no equivalent mutants are excluded.
 
 The `ui` package (View layer) is not mutation tested, for the same reason it is excluded from the coverage requirement.
 
