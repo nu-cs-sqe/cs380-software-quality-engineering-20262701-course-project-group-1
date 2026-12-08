@@ -526,10 +526,10 @@ Deck supply: **4 Reverse** cards in `startingCards()`, dealt like Skip.
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC221 | `playReverse()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | no |
-| TC222 | 3 players, current player `"A"` has no Reverse, `playReverse()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, discard pile, current player and direction unchanged | no |
-| TC223 | 2 players, `"A"` holds 1 Reverse, `playReverse()` | Reverse removed from `"A"`'s hand and is the last card of the discard pile; current player is `"B"`; turns remaining is `1`; draw pile unchanged; direction is `-1` | no |
-| TC224 | 4 players, `Random` always `0` (`"A"` starts), `"A"` holds 1 Reverse, `playReverse()` | current player is `"D"` (counter-clockwise next, not `"B"`); turns remaining is `1`; direction is `-1`; draw pile unchanged | no |
+| TC221 | `playReverse()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes |
+| TC222 | 3 players, current player `"A"` has no Reverse, `playReverse()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, discard pile, current player and direction unchanged | yes |
+| TC223 | 2 players, `"A"` holds 1 Reverse, `playReverse()` | Reverse removed from `"A"`'s hand and is the last card of the discard pile; current player is `"B"`; turns remaining is `1`; draw pile unchanged; direction is `-1` | yes |
+| TC224 | 4 players, `Random` always `0` (`"A"` starts), `"A"` holds 1 Reverse, `playReverse()` | current player is `"D"` (counter-clockwise next, not `"B"`); turns remaining is `1`; direction is `-1`; draw pile unchanged | yes |
 | TC225 | 4 players, `Random` always `bound - 1` (`"D"` starts), `"D"` holds 1 Reverse, `playReverse()` | current player is `"C"`; turns remaining is `1`; direction is `-1` | no |
 | TC226 | 3 players, `"A"` holds 2 Reverses, `playReverse()` | exactly one Reverse removed; one still in `"A"`'s hand; one Reverse on the discard pile | no |
 | TC227 | 2 players, `"A"` attacks `"B"`, `"B"` holds Reverse, `playReverse()` | current player is still `"B"`; turns remaining is `1`; direction is `-1` (flip even while staying for the remaining owed turn) | no |

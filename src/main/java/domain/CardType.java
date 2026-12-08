@@ -13,6 +13,7 @@ public enum CardType {
     SEE_THE_FUTURE,
     ATTACK,
     SKIP,
+    REVERSE,
     SHUFFLE,
     GAMBLE_CAT,
     NOPE,
