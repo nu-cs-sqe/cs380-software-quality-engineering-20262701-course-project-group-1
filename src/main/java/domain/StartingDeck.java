@@ -16,6 +16,7 @@ final class StartingDeck {
     private static final int SEE_THE_FUTURE_SUPPLY = 10;
     private static final int ATTACK_SUPPLY = 5;
     private static final int SKIP_SUPPLY = 4;
+    private static final int REVERSE_SUPPLY = 4;
     private static final int SHUFFLE_SUPPLY = 5;
     private static final int GAMBLE_CAT_SUPPLY = 4;
     private static final int NOPE_SUPPLY = 4;
@@ -70,6 +71,7 @@ final class StartingDeck {
         addCopies(cards, CardType.SEE_THE_FUTURE, SEE_THE_FUTURE_SUPPLY);
         addCopies(cards, CardType.ATTACK, ATTACK_SUPPLY);
         addCopies(cards, CardType.SKIP, SKIP_SUPPLY);
+        addCopies(cards, CardType.REVERSE, REVERSE_SUPPLY);
         addCopies(cards, CardType.SHUFFLE, SHUFFLE_SUPPLY);
         addCopies(cards, CardType.GAMBLE_CAT, GAMBLE_CAT_SUPPLY);
         addCopies(cards, CardType.NOPE, NOPE_SUPPLY);
