@@ -153,7 +153,7 @@ Flips seating direction between clockwise (`+1`) and counter-clockwise (`-1`). D
 
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
-| TC52 | `new TurnManager().reverseDirection()` | throws `IllegalStateException` with message `"turnManager.notStarted"` | no |
+| TC52 | `new TurnManager().reverseDirection()` | throws `IllegalStateException` with message `"turnManager.notStarted"` | yes |
 | TC53 | 4 players, index `0`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `3` (wraps counter-clockwise); `getTurnsRemaining()` is `1`; `getDirection()` is `-1` | no |
 | TC54 | 4 players, index `3`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `2`; `getDirection()` is `-1` | no |
 | TC55 | 4 players, index `0`, `reverseDirection()` twice, then `endTurn()` | `getCurrentIndex()` is `1` (back to clockwise); `getDirection()` is `+1` | no |

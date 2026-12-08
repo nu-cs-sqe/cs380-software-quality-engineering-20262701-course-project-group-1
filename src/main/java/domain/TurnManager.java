@@ -125,6 +125,15 @@ public class TurnManager {
     }
 
     /**
+     * Flips seating direction between clockwise and counter-clockwise.
+     *
+     * @throws IllegalStateException if {@link #pickStart} has not been called
+     */
+    public void reverseDirection() {
+        requireStarted();
+    }
+
+    /**
      * Returns whether the current player has started drawing but still owes another draw.
      *
      * @return true if the player is between the two draws of a double-draw turn

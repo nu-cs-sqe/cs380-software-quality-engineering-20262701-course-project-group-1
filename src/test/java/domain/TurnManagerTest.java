@@ -556,4 +556,14 @@ class TurnManagerTest {
         assertFalse(turnManager.isMidDraw());
         assertEquals(0, turnManager.getCurrentIndex());
     }
+
+    @Test
+    void reverseDirection_beforePickStart_throwsIllegalStateException() {
+        TurnManager turnManager = new TurnManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                turnManager::reverseDirection);
+        assertEquals("turnManager.notStarted", ex.getMessage());
+    }
 }
