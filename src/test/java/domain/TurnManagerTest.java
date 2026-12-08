@@ -666,4 +666,54 @@ class TurnManagerTest {
         assertEquals(2, turnManager.getTurnsRemaining());
         assertEquals(-1, turnManager.getDirection());
     }
+
+    @Test
+    void reverseDirection_fourPlayersFromSeatOne_attackGoesCounterClockwise() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(4, alwaysFirst());
+        turnManager.endTurn();                  // index 1
+
+        turnManager.reverseDirection();
+        turnManager.attackNextPlayer();
+
+        assertEquals(0, turnManager.getCurrentIndex());
+        assertEquals(2, turnManager.getTurnsRemaining());
+        assertEquals(-1, turnManager.getDirection());
+    }
+
+    @Test
+    void pickStart_afterReverse_resetsDirectionToClockwise() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(4, alwaysFirst());
+        turnManager.reverseDirection();
+
+        turnManager.pickStart(4, alwaysFirst());
+
+        assertEquals(0, turnManager.getCurrentIndex());
+        assertEquals(1, turnManager.getDirection());
+    }
+
+    @Test
+    void reverseDirection_whileOwingTwo_flipsButStaysCurrent() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(3, alwaysLast()); // index 2
+        turnManager.attackNextPlayer();         // index 0, owes 2
+
+        turnManager.reverseDirection();
+        turnManager.endTurn();
+
+        assertEquals(0, turnManager.getCurrentIndex());
+        assertEquals(1, turnManager.getTurnsRemaining());
+        assertEquals(-1, turnManager.getDirection());
+    }
+
+    @Test
+    void getDirection_beforePickStart_throwsIllegalStateException() {
+        TurnManager turnManager = new TurnManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                turnManager::getDirection);
+        assertEquals("turnManager.notStarted", ex.getMessage());
+    }
 }
