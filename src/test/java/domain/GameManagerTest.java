@@ -3329,4 +3329,71 @@ class GameManagerTest {
         assertEquals(1, manager.getTurnsRemaining());
         assertEquals(1, manager.getDirection());
     }
+
+    @Test
+    void playReverse_thenReverseFromD_returnsToAAndRestoresClockwise() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C", "D"));
+        manager.getCurrentPlayer().addCard(new Card(CardType.REVERSE));
+        manager.playReverse();
+        assertEquals("D", manager.getCurrentPlayer().getName());
+        assertEquals(-1, manager.getDirection());
+
+        manager.getCurrentPlayer().addCard(new Card(CardType.REVERSE));
+        manager.playReverse();
+
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getDirection());
+    }
+
+    @Test
+    void playReverse_skipsEliminatedPlayerGoingCounterClockwise() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        eliminateSecondPlayerThroughPlay(manager);
+        manager.getCurrentPlayer().addCard(new Card(CardType.REVERSE));
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playReverse();
+
+        assertEquals("C", manager.getCurrentPlayer().getName());
+        assertEquals(-1, manager.getDirection());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
+
+    @Test
+    void playReverse_fromCWithBEliminated_skipsDeadSeatToA() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B", "C"));
+        eliminateSecondPlayerThroughPlay(manager);
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
+        manager.drawCard(); // A ends; C's turn (B is dead)
+        manager.getCurrentPlayer().addCard(new Card(CardType.REVERSE));
+
+        manager.playReverse();
+
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(-1, manager.getDirection());
+    }
+
+    @Test
+    void playReverse_unluckyMidDraw_throwsMustFinishDrawing() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        b.addCard(new Card(CardType.REVERSE));
+        manager.playGambleCat();
+        manager.placeOnTopOfDrawPile(new Card(CardType.SEE_THE_FUTURE));
+        manager.drawCard();
+        final int directionBefore = manager.getDirection();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::playReverse);
+        assertEquals("gameManager.play.mustFinishDrawing", ex.getMessage());
+        assertSame(b, manager.getCurrentPlayer());
+        assertEquals(1, countType(b.getHand(), CardType.REVERSE));
+        assertEquals(directionBefore, manager.getDirection());
+    }
 }
