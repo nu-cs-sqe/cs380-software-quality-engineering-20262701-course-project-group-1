@@ -70,7 +70,7 @@ class StartingDeckTest {
         for (CardType cat : GameRules.SPECIAL_CATS) {
             assertEquals(1, countType(cards, cat));
         }
-        assertEquals(53, cards.size());
+        assertEquals(57, cards.size());
     }
 
     @Test
@@ -82,7 +82,7 @@ class StartingDeckTest {
         List<Card> cards = pile.getCards();
         assertEquals(3, countType(cards, CardType.EXPLODING_KITTEN));
         assertEquals(2, countType(cards, CardType.DEFUSE));
-        assertEquals(43, cards.size());
+        assertEquals(47, cards.size());
     }
 
     @Test
@@ -111,6 +111,7 @@ class StartingDeckTest {
         assertEquals(10, countType(all, CardType.SEE_THE_FUTURE));
         assertEquals(5, countType(all, CardType.ATTACK));
         assertEquals(4, countType(all, CardType.SKIP));
+        assertEquals(4, countType(all, CardType.REVERSE));
         assertEquals(5, countType(all, CardType.SHUFFLE));
         assertEquals(4, countType(all, CardType.GAMBLE_CAT));
         assertEquals(4, countType(all, CardType.NOPE));

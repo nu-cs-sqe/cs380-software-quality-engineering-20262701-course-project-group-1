@@ -1125,4 +1125,89 @@ class GameLoopTest {
         assertTrue(printed.contains("Cannot play that card now"));
         assertEquals(1, occurrences(printed, "was Noped"));
     }
+
+    @Test
+    void run_playReverse_byIndex_endsTurnWithoutDrawing() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        ensureInHand(a, CardType.REVERSE);
+        int index = indexOfType(a, CardType.REVERSE);
+        final List<Card> pileBefore = manager.getDrawPile();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n\nq\n");
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(pileBefore, manager.getDrawPile());
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.REVERSE));
+        assertFalse(outputOf(out).contains("was Noped"));
+    }
+
+    @Test
+    void run_playReverse_otherPlayerNopes_turnAndDirectionUnchanged() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.REVERSE);
+        int index = indexOfType(a, CardType.REVERSE);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\nB\nq\n");
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("B played Nope"));
+        assertTrue(printed.contains("Reverse was Noped"));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(1, manager.getDirection());
+    }
+
+    @Test
+    void run_playReverse_fourPlayers_passesCounterClockwiseToD() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B", "C", "D"));
+        Player a = manager.getCurrentPlayer();
+        for (Player player : manager.getPlayers()) {
+            removeAllOfType(player, CardType.NOPE);
+        }
+        ensureInHand(a, CardType.REVERSE);
+        int index = indexOfType(a, CardType.REVERSE);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        runTurnsWithInput(manager, out, index + "\n\nq\n");
+
+        assertEquals("D", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.REVERSE));
+    }
+
+    @Test
+    void runTurns_chinese_playReverseNoped_printsChinese() {
+        GameManager manager = GameManagerFixtures.alwaysFirstPlayer();
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        removeAllOfType(a, CardType.NOPE);
+        removeAllOfType(b, CardType.NOPE);
+        b.addCard(new Card(CardType.NOPE));
+        ensureInHand(a, CardType.REVERSE);
+        int index = indexOfType(a, CardType.REVERSE);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        chineseLoopWithInput(manager, out, index + "\nB\nq\n").runTurns();
+
+        String printed = outputOf(out);
+        assertTrue(printed.contains("有人要 Nope 吗？"));
+        assertTrue(printed.contains("B 大喊一声：Nope！"));
+        assertTrue(printed.contains("逆转 被 Nope 了，白打！"));
+    }
 }

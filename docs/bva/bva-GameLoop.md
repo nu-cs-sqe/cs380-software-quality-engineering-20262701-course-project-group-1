@@ -81,3 +81,7 @@ Full interactive session. Tests feed scripted `Scanner` input and assert on prin
 | TC52 | 2 players, `"A"` enters a hand index equal to their hand size (one past the last card) | prints `"Invalid card index"`; hand unchanged; still `"A"`; no crash | yes |
 | TC53 | 2 players, `"A"` enters hand index `-1` (one below the first card) | prints `"Invalid card index"`; hand unchanged; still `"A"`; no crash | yes |
 | TC56 | 2 players, `"A"` plays Attack, `"B"` Nopes it, then `"A"` chooses their Defuse (a card that cannot be played) | prints `"Cannot play that card now"`; `"was Noped"` printed only once (for the Attack, not again for the Defuse) | yes |
+| TC57 | 2 players, nobody holds a Nope, `"A"` plays Reverse by index | current player is `"B"`; turns remaining `1`; draw pile unchanged; Reverse on the discard pile; no special success banner (silent like Skip) | yes |
+| TC58 | 2 players, `"A"` plays Reverse by index, `"B"` holds a Nope, input `"B"` | prints `"Reverse was Noped"`; still `"A"`; turns remaining `1`; direction unchanged | yes |
+| TC59 | 4 players, `"A"` starts, nobody holds a Nope, `"A"` plays Reverse by index | current player is `"D"` (counter-clockwise); turns remaining `1`; Reverse on the discard pile | yes |
+| TC60 | Simplified Chinese; `"A"` plays Reverse, `"B"` Nopes it | prints `"有人要 Nope 吗？"`, `"B 大喊一声：Nope！"`, and a line that names `逆转` as Noped | yes |

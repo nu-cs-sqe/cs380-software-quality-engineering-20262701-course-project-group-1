@@ -20,7 +20,7 @@ Made with assistance from GenAI.
 
 ## Method 2: `public void startNewGame(List<String> playerNames)`
 
-Starting cards: 10 See_The_Future, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 each of Tacocat, Cattermelon, Beard_Cat and Hairy_Potato_Cat, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse  5 non-EK cards.
+Starting cards: 10 See_The_Future, 5 Attack, 4 Skip, 4 Reverse, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 each of Tacocat, Cattermelon, Beard_Cat and Hairy_Potato_Cat, 6 Defuse, then (n-1) Exploding Kittens and one of each of the four special cats (Special_Cat_1 to Special_Cat_4) inserted after dealing, so the special cats are never in a starting hand. Each player still receives 1 Defuse + 5 non-EK cards.
 
 Dealing is done by `StartingDeck` (see `bva-StartingDeck.md`). The rows below stay as end-to-end checks that `startNewGame` uses it.
 
@@ -28,8 +28,8 @@ Dealing is done by `StartingDeck` (see `bva-StartingDeck.md`). The rows below st
 
 | Test Case # | System under test | Expected output                                                                                                                                                                                                                                                                                                                                                          | Implemented? |
 |-------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
-| TC2 | `startNewGame(List.of("A", "B"))` | 2 alive players named `"A"`, `"B"`; each hand is 6 cards (1 Defuse  5 non-EK from {See_The_Future, Attack, Skip, Shuffle, Gamble_Cat, Nope, Kitty_Litter, Bomb_Squad_Cat, Tacocat, Cattermelon, Beard_Cat, Hairy_Potato_Cat}, no EK); pile has 1 EK and 4 Defuse; across handspile: 10 STF, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 of each regular cat, 6 Defuse, 1 EK | yes          |
-| TC3 | `startNewGame(List.of("A", "B", "C", "D"))` | 4 alive players; each hand same shape as TC2; pile has 3 EK and 2 Defuse; across handspile: 10 STF, 5 Attack, 4 Skip, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 of each regular cat, 6 Defuse, 3 EK | yes          |
+| TC2 | `startNewGame(List.of("A", "B"))` | 2 alive players named `"A"`, `"B"`; each hand is 6 cards (1 Defuse + 5 non-EK from {See_The_Future, Attack, Skip, Reverse, Shuffle, Gamble_Cat, Nope, Kitty_Litter, Bomb_Squad_Cat, Tacocat, Cattermelon, Beard_Cat, Hairy_Potato_Cat}, no EK); pile has 1 EK and 4 Defuse; across hands+pile: 10 STF, 5 Attack, 4 Skip, 4 Reverse, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 of each regular cat, 6 Defuse, 1 EK | yes |
+| TC3 | `startNewGame(List.of("A", "B", "C", "D"))` | 4 alive players; each hand same shape as TC2; pile has 3 EK and 2 Defuse; across hands+pile: 10 STF, 5 Attack, 4 Skip, 4 Reverse, 5 Shuffle, 4 Gamble_Cat, 4 Nope, 4 Kitty_Litter, 2 Bomb_Squad_Cat, 4 of each regular cat, 6 Defuse, 3 EK | yes |
 | TC4 | `startNewGame(List.of("A"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
 | TC5 | `startNewGame(List.of("A", "B", "C", "D", "E"))` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
 | TC6 | `startNewGame(List.of())` | throws `IllegalArgumentException` with message `"gameManager.playerCount.outOfRange"`                                                                                                                                                                                                                                                                                    | yes          |
@@ -148,8 +148,8 @@ Dealing is done by `StartingDeck` (see `bva-StartingDeck.md`). The rows below st
 |-------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|
 | TC41 | `playSeeTheFuture()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"`                                                                                                                  | yes          |
 | TC42 | 3 players, current player `"A"` has no See the Future (all 5 removed), `playSeeTheFuture()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, draw pile and discard pile unchanged                                                                  | yes          |
-| TC43 | 2 players, `"A"` holds 5 See the Future, `playSeeTheFuture()` | returns the top 3 cards of the draw pile, top first; draw pile unchanged (same 47 cards, same order); See the Future is the last card of the discard pile; `"A"` holds 4 See the Future | yes          |
-| TC44 | 4 players, `Random` always `bound - 1` (`"D"` starts), draw pile has 43 cards (39 plus the 4 special cats), `playSeeTheFuture()` | returns the top 3 of the 43 cards; current player is still `"D"`; turns remaining is still `1`                                                                                          | yes          |
+| TC43 | 2 players, `"A"` holds 5 See the Future, `playSeeTheFuture()` | returns the top 3 cards of the draw pile, top first; draw pile unchanged (same size and order); See the Future is the last card of the discard pile; `"A"` holds 4 See the Future | yes |
+| TC44 | 4 players, `Random` always `bound - 1` (`"D"` starts), draw pile has 47 cards (43 plus the 4 special cats), `playSeeTheFuture()` | returns the top 3 of the 47 cards; current player is still `"D"`; turns remaining is still `1`                                                                                          | yes |
 | TC45 | 2 players, `"A"` attacks `"B"`, `"B"` plays See the Future | current player is still `"B"`; turns remaining is still `2`                                                                                                                             | yes          |
 | TC46 | 2 players, `"A"` plays See the Future, then `.clear()` on the returned list | later `getDrawPile()` unchanged                                                                                                                                                         | yes          |
 | TC47 | draw pile has fewer than 3 cards, `playSeeTheFuture()` | CAN'T SET: no way to draw from the pile through `GameManager` yet; add once a draw method exists (expected: returns all remaining cards)                                                | no           |
@@ -455,7 +455,7 @@ Deck supply: **2 Bomb_Squad_Cat** cards in `startingCards()`, dealt like the oth
 |------|-------------------|-----------------|
 | Step 1 | current player holds Bomb Squad Cat; game started; no charge armed; no kitten waiting; not mid-draw | Bomb Squad Cat discarded; charge armed; turn continues |
 | Step 2 | game state ( later `drawCard()` / `playDefuse(int)` / turn-ending plays) | void / `IllegalStateException` / `IllegalArgumentException` on bad reinsert index |
-| Step 3 | not started; no Bomb Squad Cat; already armed; kitten waiting (normal or Bomb-Squad-triggered); mid unlucky draw; pending Nope; next draw normal / Exploding Kitten with 0 or ≥1 Defuse; reinsert at top / bottom / out of range; expiry by Skip / Attack / lucky Gamble Cat; no expiry by Shuffle / See the Future; second Bomb Squad Cat after expiry; under Attack (2 draws); unlucky Gamble Cat before / between draws; 4 players; new game | see Step 4 |
+| Step 3 | not started; no Bomb Squad Cat; already armed; kitten waiting (normal or Bomb-Squad-triggered); mid unlucky draw; pending Nope; next draw normal / Exploding Kitten with 0 or ≥1 Defuse; reinsert at top / bottom / out of range; expiry by Skip / Reverse / Attack / lucky Gamble Cat; no expiry by Shuffle / See the Future; second Bomb Squad Cat after expiry; under Attack (2 draws); unlucky Gamble Cat before / between draws; 4 players; new game | see Step 4 |
 
 ##### All-combination or each-choice: each-choice
 
@@ -505,3 +505,54 @@ Returns whether the current player has an armed Bomb Squad Cat charge (for the U
 |-------------|-------------------|-----------------|--------------|
 | TC208 | `isBombSquadArmed()` before `startNewGame` | `false` | yes |
 | TC209 | `isBombSquadArmed()` after `startNewGame(List.of("A", "B"))`, no Bomb Squad Cat played | `false` | yes |
+
+---
+
+## Method 26: `public void playReverse()`
+
+Plays a Reverse from the current player's hand. The Reverse goes to the discard pile, **seating direction flips immediately**, then **one owed turn ends without drawing** (same turn-end path as Skip: `cancelExtraDraw()` + `endTurnWithoutDrawing(turnManager::endTurn)`). If the player still owes turns (e.g. under Attack), they stay current with one fewer turn and the flipped direction applies to later advances; otherwise the next **living** player in the new direction becomes current. A Noped Reverse is discarded but neither flips direction nor ends a turn. Rejected between the two draws of an unlucky Gamble Cat (`mustFinishDrawing`).
+
+Deck supply: **4 Reverse** cards in `startingCards()`, dealt like Skip.
+
+##### Steps 1–3 (intermediate)
+
+| Step | Input / partition | Output / effect |
+|------|-------------------|-----------------|
+| Step 1 | current player holds Reverse; game started | Reverse discarded; direction flipped; one owed turn ended; no draw |
+| Step 2 | game state | void / `IllegalStateException` |
+| Step 3 | not started; no Reverse; normal turn (owe 1); under Attack (owe 2); wrap in new direction; next seat dead in new direction; 2 Reverses in hand; double Reverse; Noped / Nope-on-Nope; mid unlucky draw; unlucky extra-draw set but not yet mid-draw; Bomb Squad armed | see Step 4 |
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC221 | `playReverse()` before `startNewGame` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes |
+| TC222 | 3 players, current player `"A"` has no Reverse, `playReverse()` | throws `IllegalStateException` with message `"gameManager.play.notInHand"`; hand, discard pile, current player and direction unchanged | yes |
+| TC223 | 2 players, `"A"` holds 1 Reverse, `playReverse()` | Reverse removed from `"A"`'s hand and is the last card of the discard pile; current player is `"B"`; turns remaining is `1`; draw pile unchanged; direction is `-1` | yes |
+| TC224 | 4 players, `Random` always `0` (`"A"` starts), `"A"` holds 1 Reverse, `playReverse()` | current player is `"D"` (counter-clockwise next, not `"B"`); turns remaining is `1`; direction is `-1`; draw pile unchanged | yes |
+| TC225 | 4 players, `Random` always `bound - 1` (`"D"` starts), `"D"` holds 1 Reverse, `playReverse()` | current player is `"C"`; turns remaining is `1`; direction is `-1` | yes |
+| TC226 | 3 players, `"A"` holds 2 Reverses, `playReverse()` | exactly one Reverse removed; one still in `"A"`'s hand; one Reverse on the discard pile | yes |
+| TC227 | 2 players, `"A"` attacks `"B"`, `"B"` holds Reverse, `playReverse()` | current player is still `"B"`; turns remaining is `1`; direction is `-1` (flip even while staying for the remaining owed turn) | yes |
+| TC228 | 2 players, `"A"` attacks `"B"`, `"B"` plays Reverse then Reverse again | after first Reverse: still `"B"`, turns remaining `1`, direction `-1`; after second Reverse: current player is `"A"`; turns remaining `1`; direction is `+1` | yes |
+| TC229 | 4 players, `"A"` plays Reverse (current becomes `"D"`, direction `-1`), then `"D"` plays Reverse | after second Reverse: current player is `"A"`; direction is `+1` | yes |
+| TC230 | 3 players, `"B"` eliminated earlier by drawing an Exploding Kitten with no Defuse, back to `"A"`, `"A"` holds Reverse, `playReverse()` | current player is `"C"` (from `"A"`, counter-clockwise wraps to `"C"`, skipping dead `"B"` if needed); draw pile unchanged; direction is `-1` | yes |
+| TC231 | 3 players, `"B"` eliminated, `"C"` is current and holds Reverse, `playReverse()` | current player is `"A"` (from `"C"`, step `-1` lands on dead `"B"`, then skips to `"A"`); direction is `-1` | yes |
+| TC232 | 2 players, `"B"` unlucky Gamble Cat and has drawn once, `"B"` holds Reverse, `playReverse()` | throws `IllegalStateException` with message `"gameManager.play.mustFinishDrawing"`; Reverse still in hand; still `"B"`; direction unchanged | yes |
+| TC233 | 2 players, `"B"` unlucky Gamble Cat (extra draw set, no draw yet), `"B"` holds Reverse, `playReverse()` | Reverse on discard pile; extra-draw / mid-draw cleared; turn ends like a normal Reverse (current player is `"A"`; turns remaining `1`); direction is `-1`; draw pile unchanged | yes |
+| TC234 | 2 players, `"A"` holds Reverse, `"B"` plays a Nope, then `playReverse()` | Reverse is on the discard pile and not in `"A"`'s hand; current player is still `"A"`; turns remaining is `1`; direction is still `+1` (Noped Reverse never flips); `isNoped()` is `false` | yes |
+| TC235 | 2 players, `"A"` holds Reverse, `"B"` plays a Nope, `"A"` plays a Nope back, then `playReverse()` | the Reverse happens: current player is `"B"`; turns remaining is `1`; direction is `-1`; `isNoped()` is `false` | yes |
+| TC236 | 2 players, `"A"` arms Bomb Squad Cat and holds Reverse, `playReverse()` | current player is `"B"`; `isBombSquadArmed()` is `false` (turn ended without drawing); direction is `-1` | yes |
+
+---
+
+## Method 27: `public int getDirection()`
+
+Returns the seating step: `+1` clockwise (default after `startNewGame`), `-1` after an odd number of successful Reverse plays since start.
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC237 | `new GameManager().getDirection()` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes |
+| TC238 | `getDirection()` after `startNewGame(List.of("A", "B"))` | `+1` | yes |
+| TC239 | `getDirection()` after a successful `playReverse()` | `-1` | yes (implemented in TC223) |

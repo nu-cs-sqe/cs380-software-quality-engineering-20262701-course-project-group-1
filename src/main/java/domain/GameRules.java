@@ -28,6 +28,7 @@ public final class GameRules {
     static final List<CardType> NOPEABLE = List.of(
             CardType.ATTACK,
             CardType.SKIP,
+            CardType.REVERSE,
             CardType.SHUFFLE,
             CardType.SEE_THE_FUTURE,
             CardType.GAMBLE_CAT,

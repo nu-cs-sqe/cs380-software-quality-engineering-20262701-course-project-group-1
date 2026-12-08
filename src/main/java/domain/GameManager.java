@@ -117,6 +117,23 @@ public class GameManager {
     }
 
     /**
+     * Plays a Reverse card from the current player's hand.
+     *
+     * <p>The card goes to the discard pile, seating direction flips, and one owed turn ends
+     * without drawing. A Noped Reverse has no effect.
+     *
+     * @throws IllegalStateException if the game has not started or the current player has no
+     *     Reverse card
+     */
+    public void playReverse() {
+        if (playFromHand(CardType.REVERSE)) {
+            turnManager.reverseDirection();
+            turnManager.cancelExtraDraw();
+            endTurnWithoutDrawing(turnManager::endTurn);
+        }
+    }
+
+    /**
      * Plays a Shuffle card from the current player's hand and shuffles the draw pile.
      *
      * <p>The current player keeps their turn. A Noped Shuffle has no effect.
@@ -249,6 +266,17 @@ public class GameManager {
     public int getTurnsRemaining() {
         requireStarted();
         return turnManager.getTurnsRemaining();
+    }
+
+    /**
+     * Returns the seating direction: {@code +1} clockwise, {@code -1} counter-clockwise.
+     *
+     * @return the current direction
+     * @throws IllegalStateException if the game has not started
+     */
+    public int getDirection() {
+        requireStarted();
+        return turnManager.getDirection();
     }
 
     /**
