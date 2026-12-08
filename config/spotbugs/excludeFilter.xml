@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FindBugsFilter>
-    <!-- assertThrows(..., () -> obj.method()) ignores a return value on purpose. -->
-    <Match>
-        <Class name="~.*Tests?"/>
-        <Bug pattern="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT"/>
-    </Match>
     <!-- UI stores injected GameManager/Scanner/PrintStream by design. -->
     <Match>
         <Package name="ui"/>
