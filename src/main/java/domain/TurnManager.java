@@ -12,9 +12,11 @@ public class TurnManager {
     private static final int NOT_STARTED_INDEX = -1;
     private static final int TURNS_FROM_ATTACK = 2;
     private static final int NORMAL_TURNS = 1;
+    private static final int CLOCKWISE = 1;
     private int turnsRemaining = NORMAL_TURNS;
     private int playerCount;
     private int currentIndex = NOT_STARTED_INDEX;
+    private int direction = CLOCKWISE;
     private boolean underAttack = false;
     private boolean extraDraw = false;
     private boolean midDraw = false;
@@ -35,6 +37,7 @@ public class TurnManager {
         eliminated = new boolean[playerCount];
         currentIndex = random.nextInt(playerCount);
         turnsRemaining = NORMAL_TURNS;
+        direction = CLOCKWISE;
         underAttack = false;
         extraDraw = false;
         midDraw = false;
@@ -131,6 +134,18 @@ public class TurnManager {
      */
     public void reverseDirection() {
         requireStarted();
+        direction = -direction;
+    }
+
+    /**
+     * Returns the seating step: {@code +1} clockwise, {@code -1} counter-clockwise.
+     *
+     * @return the current direction
+     * @throws IllegalStateException if {@link #pickStart} has not been called
+     */
+    public int getDirection() {
+        requireStarted();
+        return direction;
     }
 
     /**
@@ -168,7 +183,7 @@ public class TurnManager {
 
     private void advanceToNextPlayer() {
         for (int step = 0; step < playerCount; step++) {
-            currentIndex = (currentIndex + 1) % playerCount;
+            currentIndex = Math.floorMod(currentIndex + direction, playerCount);
             if (!eliminated[currentIndex]) {
                 break;
             }

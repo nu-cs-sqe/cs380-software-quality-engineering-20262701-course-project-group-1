@@ -154,9 +154,9 @@ Flips seating direction between clockwise (`+1`) and counter-clockwise (`-1`). D
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
 | TC52 | `new TurnManager().reverseDirection()` | throws `IllegalStateException` with message `"turnManager.notStarted"` | yes |
-| TC53 | 4 players, index `0`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `3` (wraps counter-clockwise); `getTurnsRemaining()` is `1`; `getDirection()` is `-1` | no |
-| TC54 | 4 players, index `3`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `2`; `getDirection()` is `-1` | no |
-| TC55 | 4 players, index `0`, `reverseDirection()` twice, then `endTurn()` | `getCurrentIndex()` is `1` (back to clockwise); `getDirection()` is `+1` | no |
+| TC53 | 4 players, index `0`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `3` (wraps counter-clockwise); `getTurnsRemaining()` is `1`; `getDirection()` is `-1` | yes |
+| TC54 | 4 players, index `3`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `2`; `getDirection()` is `-1` | yes |
+| TC55 | 4 players, index `0`, `reverseDirection()` twice, then `endTurn()` | `getCurrentIndex()` is `1` (back to clockwise); `getDirection()` is `+1` | yes |
 | TC56 | 3 players, seat `1` eliminated, index `0`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `2` (from `0`, step `-1` wraps to `2`); `getDirection()` is `-1` | no |
 | TC57 | 3 players, seat `1` eliminated, index `2`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `0` (step `-1` from `2` lands on dead `1`, then skips to `0`) | no |
 | TC58 | 2 players, index `0`, owes 1, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `1` (same neighbor either way with 2 seats); `getDirection()` is `-1` | no |
@@ -176,5 +176,5 @@ Returns the current seating step: `+1` clockwise (default after `pickStart`), `-
 | Test Case # | System under test | Expected output | Implemented? |
 |-------------|-------------------|-----------------|--------------|
 | TC63 | `new TurnManager().getDirection()` | throws `IllegalStateException` with message `"turnManager.notStarted"` | no |
-| TC64 | `getDirection()` after `pickStart(2, random)` | `+1` | no |
-| TC65 | after `pickStart`, `reverseDirection()`, `getDirection()` | `-1` | no (covered in TC53) |
+| TC64 | `getDirection()` after `pickStart(2, random)` | `+1` | yes |
+| TC65 | after `pickStart`, `reverseDirection()`, `getDirection()` | `-1` | yes (implemented in TC53) |

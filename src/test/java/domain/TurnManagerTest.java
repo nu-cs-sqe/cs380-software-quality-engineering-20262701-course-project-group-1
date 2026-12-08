@@ -566,4 +566,50 @@ class TurnManagerTest {
                 turnManager::reverseDirection);
         assertEquals("turnManager.notStarted", ex.getMessage());
     }
+
+    @Test
+    void reverseDirection_fourPlayersFromFirst_endTurnWrapsCounterClockwise() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(4, alwaysFirst());
+
+        turnManager.reverseDirection();
+        turnManager.endTurn();
+
+        assertEquals(3, turnManager.getCurrentIndex());
+        assertEquals(1, turnManager.getTurnsRemaining());
+        assertEquals(-1, turnManager.getDirection());
+    }
+
+    @Test
+    void reverseDirection_fourPlayersFromLast_endTurnGoesToPreviousSeat() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(4, alwaysLast());
+
+        turnManager.reverseDirection();
+        turnManager.endTurn();
+
+        assertEquals(2, turnManager.getCurrentIndex());
+        assertEquals(-1, turnManager.getDirection());
+    }
+
+    @Test
+    void reverseDirection_twice_restoresClockwiseAdvance() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(4, alwaysFirst());
+
+        turnManager.reverseDirection();
+        turnManager.reverseDirection();
+        turnManager.endTurn();
+
+        assertEquals(1, turnManager.getCurrentIndex());
+        assertEquals(1, turnManager.getDirection());
+    }
+
+    @Test
+    void getDirection_afterPickStart_isClockwise() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(2, alwaysFirst());
+
+        assertEquals(1, turnManager.getDirection());
+    }
 }
