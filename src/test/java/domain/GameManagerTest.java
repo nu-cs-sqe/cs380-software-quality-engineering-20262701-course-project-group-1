@@ -3396,4 +3396,82 @@ class GameManagerTest {
         assertEquals(1, countType(b.getHand(), CardType.REVERSE));
         assertEquals(directionBefore, manager.getDirection());
     }
+
+    @Test
+    void playReverse_afterUnluckyBeforeDrawing_cancelsExtraDrawAndEndsTurn() {
+        GameManager manager = new GameManager(alwaysLast());
+        manager.startNewGame(List.of("A", "B"));
+        Player b = manager.getCurrentPlayer();
+        b.addCard(new Card(CardType.GAMBLE_CAT));
+        Card reverse = new Card(CardType.REVERSE);
+        b.addCard(reverse);
+        manager.playGambleCat();
+        final List<Card> pileBefore = manager.getDrawPile();
+
+        manager.playReverse();
+
+        List<Card> discard = manager.getDiscardPile();
+        assertSame(reverse, discard.get(discard.size() - 1));
+        assertEquals(0, countType(b.getHand(), CardType.REVERSE));
+        assertEquals("A", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(-1, manager.getDirection());
+        assertEquals(pileBefore, manager.getDrawPile());
+    }
+
+    @Test
+    void playReverse_noped_reverseDiscardedWithoutFlipping() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.REVERSE));
+        b.addCard(new Card(CardType.NOPE));
+        manager.playNope(b);
+
+        manager.playReverse();
+
+        assertEquals(0, countType(a.getHand(), CardType.REVERSE));
+        assertEquals(1, countType(manager.getDiscardPile(), CardType.REVERSE));
+        assertSame(a, manager.getCurrentPlayer());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(1, manager.getDirection());
+        assertFalse(manager.isNoped());
+    }
+
+    @Test
+    void playReverse_nopeOnNope_reverseHappens() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        Player b = manager.getPlayers().get(1);
+        a.addCard(new Card(CardType.REVERSE));
+        a.addCard(new Card(CardType.NOPE));
+        b.addCard(new Card(CardType.NOPE));
+        manager.playNope(b);
+        manager.playNope(a);
+
+        manager.playReverse();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertEquals(1, manager.getTurnsRemaining());
+        assertEquals(-1, manager.getDirection());
+        assertFalse(manager.isNoped());
+    }
+
+    @Test
+    void playReverse_armedBombSquad_chargeExpires() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+        Player a = manager.getCurrentPlayer();
+        a.addCard(new Card(CardType.BOMB_SQUAD_CAT));
+        a.addCard(new Card(CardType.REVERSE));
+        manager.playBombSquadCat();
+
+        manager.playReverse();
+
+        assertEquals("B", manager.getCurrentPlayer().getName());
+        assertFalse(manager.isBombSquadArmed());
+        assertEquals(-1, manager.getDirection());
+    }
 }
