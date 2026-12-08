@@ -19,6 +19,11 @@ it — pick where the Kitten goes back, just like a Defuse, and you don't spend 
 that draw isn't a Kitten, or your turn ends before you draw, the effect fades. Only one can be
 active at a time, and it can't be Noped.
 
+### Reverse
+Play Reverse to flip the seating direction and end one owed turn without drawing (like Skip). If
+you still owe turns from an Attack, you stay current with one fewer turn, and later advances use
+the new direction. It can be Noped.
+
 ### Elemental Catastrophe (Alternate Win Condition)
 When Air Cat, Earth Cat, Fire Cat and Water Cat are played together when there is only two players remaining, the
 other player is eliminated and the playee wins the game. These cards can only be found in the draw pile, and cannot be

@@ -16,7 +16,7 @@ The rest of this document is the complete set of rules **as our team implemented
 | Ways to win | Last player alive | Last player alive, **or** play the four Elemental cats when two players remain (see [Alternate win](#alternate-win-the-elemental-catastrophe)) |
 | Custom cards | none | **Gamble Cat**, **Kitty Litter**, **Bomb Squad Cat**, and the four **Elemental cats** |
 | Not included | | Favor, and the "five different cats" combo |
-| Turn order | Clockwise | Seat order (player 1, 2, 3, …), wrapping around and skipping eliminated players |
+| Turn order | Clockwise | Seat order starting clockwise (player 1, 2, 3, …), wrapping and skipping eliminated players; **Reverse** flips the direction |
 | Language | English | Choose **English** or **简体中文 (Simplified Chinese)** at the start |
 
 ## Goal
@@ -33,6 +33,7 @@ Avoid drawing an Exploding Kitten. A player who draws one and can't Defuse it is
 | Attack | 5 | |
 | Shuffle | 5 | |
 | Skip | 4 | |
+| Reverse | 4 | Flips seating direction |
 | Nope | 4 | |
 | Gamble Cat | 4 | Custom card |
 | Kitty Litter | 4 | Custom card |
@@ -70,6 +71,7 @@ Avoid drawing an Exploding Kitten. A player who draws one and can't Defuse it is
 | --- | --- | --- |
 | **Attack** | End your turn without drawing. The next player must take **2 turns**. If you were attacked and still owe turns, those are passed on too (attacks stack). | Yes, without drawing |
 | **Skip** | End one owed turn without drawing. If you owe 2 turns from an Attack, a Skip ends only one of them. | Yes (one turn), without drawing |
+| **Reverse** | Flip the seating direction, then end one owed turn without drawing (same turn-end as Skip). If you still owe turns, you stay current; later advances use the new direction. | Yes (one turn), without drawing |
 | **Shuffle** | Shuffle the draw pile. | No |
 | **See the Future** | Privately look at the top 3 cards of the draw pile without changing their order. | No |
 | **Nope** | Cancel another player's action (see [Nope](#nope)). | No |
@@ -82,20 +84,20 @@ Avoid drawing an Exploding Kitten. A player who draws one and can't Defuse it is
 - The result is 50/50.
 - After an unlucky flip, you **cannot play any cards between your two draws**.
 - A defused Exploding Kitten counts as one of the two draws.
-- Before your first draw you may still play Attack or Skip. Either one ends your turn as usual and cancels the extra draw.
+- Before your first draw you may still play Attack, Skip, or Reverse. Each ends your turn as usual and cancels the extra draw.
 - Extra draws don't stack. Two unlucky Gamble Cats in one turn still mean two draws.
 
 ### Bomb Squad Cat (custom)
 
 - Play it **before you draw**. If the next card you draw is an Exploding Kitten, the charge defuses it: you choose where the Kitten goes back, exactly like a Defuse, but **no Defuse card is spent**.
-- If that draw is not an Exploding Kitten, or your turn ends before you draw (for example by Attack or Skip), the charge is used up with no effect.
+- If that draw is not an Exploding Kitten, or your turn ends before you draw (for example by Attack, Skip, or Reverse), the charge is used up with no effect.
 - Only one charge can be armed at a time.
 - It cannot be played while you are holding a drawn Exploding Kitten that still needs defusing, or between the two draws of an unlucky Gamble Cat.
 - It **cannot be Noped**.
 
 ### Nope
 
-- Before an Attack, Skip, Shuffle, See the Future, Gamble Cat, Kitty Litter, or a cat pair or triple takes effect, any **living** player who holds a Nope can play it by entering their name.
+- Before an Attack, Skip, Reverse, Shuffle, See the Future, Gamble Cat, Kitty Litter, or a cat pair or triple takes effect, any **living** player who holds a Nope can play it by entering their name.
 - A Nope cancels the action. The card that was Noped still goes to the discard pile.
 - A Nope can itself be Noped. Each additional Nope flips the result back and forth.
 - Nope **cannot** stop a drawn Exploding Kitten, a Defuse, a draw, a Bomb Squad Cat, or the Elemental Catastrophe.
