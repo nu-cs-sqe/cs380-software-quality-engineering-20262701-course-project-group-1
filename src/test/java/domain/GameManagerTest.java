@@ -356,6 +356,24 @@ class GameManagerTest {
     }
 
     @Test
+    void getDirection_beforeStart_throwsIllegalStateException() {
+        GameManager manager = new GameManager();
+
+        IllegalStateException ex = assertThrows(
+                IllegalStateException.class,
+                manager::getDirection);
+        assertEquals("gameManager.notStarted", ex.getMessage());
+    }
+
+    @Test
+    void getDirection_afterStart_isClockwise() {
+        GameManager manager = new GameManager(alwaysFirst());
+        manager.startNewGame(List.of("A", "B"));
+
+        assertEquals(1, manager.getDirection());
+    }
+
+    @Test
     void playAttack_twoPlayers_attackDiscardedAndNextPlayerOwesTwo() {
         GameManager manager = new GameManager(alwaysFirst());
         manager.startNewGame(List.of("A", "B"));

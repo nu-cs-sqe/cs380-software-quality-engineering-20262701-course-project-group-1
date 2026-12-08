@@ -542,3 +542,17 @@ Deck supply: **4 Reverse** cards in `startingCards()`, dealt like Skip.
 | TC234 | 2 players, `"A"` holds Reverse, `"B"` plays a Nope, then `playReverse()` | Reverse is on the discard pile and not in `"A"`'s hand; current player is still `"A"`; turns remaining is `1`; direction is still `+1` (Noped Reverse never flips); `isNoped()` is `false` | yes |
 | TC235 | 2 players, `"A"` holds Reverse, `"B"` plays a Nope, `"A"` plays a Nope back, then `playReverse()` | the Reverse happens: current player is `"B"`; turns remaining is `1`; direction is `-1`; `isNoped()` is `false` | yes |
 | TC236 | 2 players, `"A"` arms Bomb Squad Cat and holds Reverse, `playReverse()` | current player is `"B"`; `isBombSquadArmed()` is `false` (turn ended without drawing); direction is `-1` | yes |
+
+---
+
+## Method 27: `public int getDirection()`
+
+Returns the seating step: `+1` clockwise (default after `startNewGame`), `-1` after an odd number of successful Reverse plays since start.
+
+##### All-combination or each-choice: each-choice
+
+| Test Case # | System under test | Expected output | Implemented? |
+|-------------|-------------------|-----------------|--------------|
+| TC237 | `new GameManager().getDirection()` | throws `IllegalStateException` with message `"gameManager.notStarted"` | yes |
+| TC238 | `getDirection()` after `startNewGame(List.of("A", "B"))` | `+1` | yes |
+| TC239 | `getDirection()` after a successful `playReverse()` | `-1` | yes (implemented in TC223) |

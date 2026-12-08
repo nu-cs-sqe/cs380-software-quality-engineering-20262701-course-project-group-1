@@ -116,8 +116,8 @@ public class TurnManager {
     /**
      * Clears a pending extra-draw penalty so the next {@link #endTurn()} ends the turn normally.
      *
-     * <p>Used when Skip is played after an unlucky Gamble Cat but before the first of the two
-     * draws, so Skip ends the turn without drawing instead of entering mid-draw.
+     * <p>Used when Skip or Reverse is played after an unlucky Gamble Cat but before the first of
+     * the two draws, so the play ends the turn without drawing instead of entering mid-draw.
      *
      * @throws IllegalStateException if {@link #pickStart} has not been called
      */
