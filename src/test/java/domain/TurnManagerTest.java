@@ -612,4 +612,58 @@ class TurnManagerTest {
 
         assertEquals(1, turnManager.getDirection());
     }
+
+    @Test
+    void reverseDirection_fromFirstWithMiddleEliminated_wrapsToLastLiving() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(3, alwaysFirst());
+        turnManager.endTurn();                  // index 1
+        turnManager.eliminateCurrentPlayer();   // seat 1 out, index 2
+        turnManager.endTurn();                  // index 0
+
+        turnManager.reverseDirection();
+        turnManager.endTurn();
+
+        assertEquals(2, turnManager.getCurrentIndex());
+        assertEquals(-1, turnManager.getDirection());
+    }
+
+    @Test
+    void reverseDirection_fromLastWithMiddleEliminated_skipsDeadSeat() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(3, alwaysFirst());
+        turnManager.endTurn();                  // index 1
+        turnManager.eliminateCurrentPlayer();   // seat 1 out, index 2
+
+        turnManager.reverseDirection();
+        turnManager.endTurn();
+
+        assertEquals(0, turnManager.getCurrentIndex());
+        assertEquals(-1, turnManager.getDirection());
+    }
+
+    @Test
+    void reverseDirection_twoPlayers_endTurnStillPassesToOther() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(2, alwaysFirst());
+
+        turnManager.reverseDirection();
+        turnManager.endTurn();
+
+        assertEquals(1, turnManager.getCurrentIndex());
+        assertEquals(-1, turnManager.getDirection());
+    }
+
+    @Test
+    void reverseDirection_thenAttackNextPlayer_usesNewDirection() {
+        TurnManager turnManager = new TurnManager();
+        turnManager.pickStart(2, alwaysFirst());
+
+        turnManager.reverseDirection();
+        turnManager.attackNextPlayer();
+
+        assertEquals(1, turnManager.getCurrentIndex());
+        assertEquals(2, turnManager.getTurnsRemaining());
+        assertEquals(-1, turnManager.getDirection());
+    }
 }

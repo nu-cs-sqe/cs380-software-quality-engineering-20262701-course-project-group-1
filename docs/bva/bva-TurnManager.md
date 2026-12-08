@@ -157,10 +157,10 @@ Flips seating direction between clockwise (`+1`) and counter-clockwise (`-1`). D
 | TC53 | 4 players, index `0`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `3` (wraps counter-clockwise); `getTurnsRemaining()` is `1`; `getDirection()` is `-1` | yes |
 | TC54 | 4 players, index `3`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `2`; `getDirection()` is `-1` | yes |
 | TC55 | 4 players, index `0`, `reverseDirection()` twice, then `endTurn()` | `getCurrentIndex()` is `1` (back to clockwise); `getDirection()` is `+1` | yes |
-| TC56 | 3 players, seat `1` eliminated, index `0`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `2` (from `0`, step `-1` wraps to `2`); `getDirection()` is `-1` | no |
-| TC57 | 3 players, seat `1` eliminated, index `2`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `0` (step `-1` from `2` lands on dead `1`, then skips to `0`) | no |
-| TC58 | 2 players, index `0`, owes 1, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `1` (same neighbor either way with 2 seats); `getDirection()` is `-1` | no |
-| TC59 | 2 players, index `0`, owes 1, `reverseDirection()`, then `attackNextPlayer()` | `getCurrentIndex()` is `1`; `getTurnsRemaining()` is `2`; `getDirection()` is `-1` | no |
+| TC56 | 3 players, seat `1` eliminated, index `0`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `2` (from `0`, step `-1` wraps to `2`); `getDirection()` is `-1` | yes |
+| TC57 | 3 players, seat `1` eliminated, index `2`, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `0` (step `-1` from `2` lands on dead `1`, then skips to `0`) | yes |
+| TC58 | 2 players, index `0`, owes 1, `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is `1` (same neighbor either way with 2 seats); `getDirection()` is `-1` | yes |
+| TC59 | 2 players, index `0`, owes 1, `reverseDirection()`, then `attackNextPlayer()` | `getCurrentIndex()` is `1`; `getTurnsRemaining()` is `2`; `getDirection()` is `-1` | yes |
 | TC60 | 4 players, index `1`, owes 1, `reverseDirection()`, then `attackNextPlayer()` | `getCurrentIndex()` is `0`; `getTurnsRemaining()` is `2`; `getDirection()` is `-1` | no |
 | TC61 | 4 players, index `0`, `reverseDirection()`, then `pickStart(4, random)` with `Random` always `0` | `getCurrentIndex()` is `0`; `getDirection()` is `+1` (new game clears reverse) | no |
 | TC62 | 3 players, index `0`, owes 2 (after attack onto them), `reverseDirection()`, then `endTurn()` | `getCurrentIndex()` is still `0`; `getTurnsRemaining()` is `1`; `getDirection()` is `-1` (flip happens even while staying for owed turns) | no |
